@@ -483,6 +483,47 @@
       }
     }
 
+
+    /* Tight two-card layout: match the smaller game tiles in the reference */
+    .modes-container.event-games{
+      display:flex!important;flex:1 1 auto!important;
+      justify-content:center!important;align-items:center!important;
+      gap:14px!important;width:100%!important;min-width:0!important;
+    }
+    .modes-container.event-games .event-game-card{
+      display:block!important;
+      width:190px!important;height:235px!important;
+      min-width:190px!important;max-width:190px!important;
+      flex:0 0 190px!important;aspect-ratio:auto!important;
+      margin:0!important;padding:0!important;
+      border:0!important;border-radius:18px!important;
+      overflow:hidden!important;background:transparent!important;
+      box-shadow:0 7px 18px rgba(0,0,0,.32)!important;
+    }
+    .modes-container.event-games .event-game-card img{
+      display:block!important;width:100%!important;height:100%!important;
+      object-fit:fill!important;
+    }
+    @media(max-width:900px){
+      .modes-container.event-games{gap:10px!important}
+      .modes-container.event-games .event-game-card{
+        width:clamp(145px,27vw,190px)!important;
+        min-width:0!important;max-width:190px!important;
+        height:clamp(175px,31vw,225px)!important;
+        flex:0 1 clamp(145px,27vw,190px)!important;
+      }
+    }
+    @media(max-width:520px){
+      .modes-container.event-games{gap:8px!important}
+      .modes-container.event-games .event-game-card{
+        width:calc((100vw - 130px)/2)!important;
+        min-width:0!important;max-width:170px!important;
+        height:calc((100vw - 130px)*.62)!important;
+        max-height:180px!important;
+        flex:0 1 calc((100vw - 130px)/2)!important;
+      }
+    }
+
   </style>
 </head>
 <body>
