@@ -382,6 +382,27 @@
       background:transparent!important;border:0!important;box-shadow:none!important;
     }
 
+
+    /* Slightly larger transparent glass avatar + refreshed premium lobby backdrop */
+    .profile-avatar-wrap{
+      width:50px!important;height:50px!important;flex-basis:50px!important;
+    }
+    @media(max-width:650px){
+      .profile-avatar-wrap{width:44px!important;height:44px!important;flex-basis:44px!important}
+    }
+    @media(max-width:390px){
+      .profile-avatar-wrap{width:40px!important;height:40px!important;flex-basis:40px!important}
+    }
+    body{
+      background:
+        radial-gradient(ellipse at 50% 38%,rgba(78,55,160,.34) 0%,transparent 46%),
+        radial-gradient(ellipse at 8% 15%,rgba(0,196,210,.17) 0%,transparent 34%),
+        radial-gradient(ellipse at 92% 18%,rgba(100,70,230,.18) 0%,transparent 32%),
+        radial-gradient(ellipse at 50% 105%,rgba(0,105,150,.20) 0%,transparent 48%),
+        linear-gradient(135deg,#050b1c 0%,#101b3b 48%,#080d22 100%)!important;
+      background-color:#080d22!important;
+    }
+
   </style>
 </head>
 <body>
