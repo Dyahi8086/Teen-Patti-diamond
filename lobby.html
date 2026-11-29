@@ -403,6 +403,28 @@
       background-color:#080d22!important;
     }
 
+
+    /* Refined lobby atmosphere and a slightly wider circular glass avatar */
+    .profile-avatar-wrap{
+      width:56px!important;height:56px!important;flex-basis:56px!important;
+      padding:3px!important;
+    }
+    @media(max-width:650px){
+      .profile-avatar-wrap{width:49px!important;height:49px!important;flex-basis:49px!important}
+    }
+    @media(max-width:390px){
+      .profile-avatar-wrap{width:44px!important;height:44px!important;flex-basis:44px!important}
+    }
+    body{
+      background:
+        radial-gradient(ellipse at 50% 45%,rgba(91,52,170,.30) 0%,transparent 42%),
+        radial-gradient(ellipse at 12% 12%,rgba(0,205,220,.16) 0%,transparent 30%),
+        radial-gradient(ellipse at 88% 16%,rgba(255,175,65,.10) 0%,transparent 27%),
+        radial-gradient(ellipse at 50% 100%,rgba(28,95,160,.22) 0%,transparent 45%),
+        linear-gradient(145deg,#050817 0%,#111b38 48%,#080d20 100%)!important;
+      background-color:#080d20!important;
+    }
+
   </style>
 </head>
 <body>
