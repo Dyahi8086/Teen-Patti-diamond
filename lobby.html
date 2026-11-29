@@ -226,6 +226,64 @@
       .edit-profile,.copy-id{width:20px;height:20px;font-size:10px}
     }
 
+
+    /* Compact royal profile: small footprint, matching the supplied red-gold frame */
+    .profile-banner{
+      width:300px;max-width:calc(100vw - 170px);flex:0 1 300px;
+      height:54px;min-height:54px;gap:4px;padding:0;overflow:visible;
+    }
+    .profile-avatar-wrap{
+      width:46px;height:46px;flex:0 0 46px;padding:2px;
+      background:linear-gradient(135deg,#fff6a5,#ffb300 42%,#8e2800 70%,#ffe47b);
+      box-shadow:0 0 0 1px #6f1600,0 0 7px #ffb90088;
+    }
+    .profile-avatar{font-size:22px;border:1px solid #fff0a0}
+    .profile-level{bottom:-4px;font-size:7px;padding:1px 5px;border-width:1px}
+    .profile-pill{
+      height:46px;min-height:46px;padding:3px 6px;gap:4px;border-radius:9px;
+      border:1px solid #ffcf43;
+      background:
+        linear-gradient(110deg,rgba(105,0,0,.97),rgba(65,0,0,.96) 62%,rgba(35,0,0,.98)),
+        repeating-linear-gradient(135deg,transparent 0 7px,rgba(255,190,45,.08) 7px 9px);
+      box-shadow:inset 0 0 0 1px #9d4a08,inset 0 0 9px #ffb00022,0 2px 7px #0008;
+    }
+    .profile-name-row{gap:4px;padding-bottom:2px}
+    .profile-star{font-size:14px}
+    .profile-name-row h4{font-size:10px;line-height:1}
+    .edit-profile,.copy-id{width:21px;height:20px;font-size:11px;border-radius:5px}
+    .profile-id-row{gap:3px;padding-top:2px;font-size:7px;line-height:1}
+    .mini-xp{gap:2px;margin-top:2px;font-size:5px}
+    .mini-rank{flex:0 0 23px;gap:0}
+    .mini-rank span{font-size:14px}
+    .mini-rank small{font-size:4px}
+    @media(max-width:650px){
+      .profile-banner{width:auto;max-width:calc(100vw - 125px);flex:0 1 250px;height:48px;min-height:48px;gap:3px}
+      .profile-avatar-wrap{width:40px;height:40px;flex-basis:40px}
+      .profile-avatar{font-size:19px}
+      .profile-pill{height:40px;min-height:40px;padding:2px 4px;gap:2px}
+      .profile-name-row h4{font-size:9px}
+      .profile-star{font-size:12px}
+      .profile-id-row{font-size:6px}
+      .mini-xp{font-size:4px}
+      .mini-rank{flex-basis:19px}
+      .mini-rank span{font-size:12px}
+      .mini-rank small{font-size:3.5px}
+      .edit-profile,.copy-id{width:18px;height:18px;font-size:9px}
+    }
+    @media(max-width:390px){
+      .profile-banner{max-width:calc(100vw - 112px);height:43px;min-height:43px;gap:2px}
+      .profile-avatar-wrap{width:36px;height:36px;flex-basis:36px}
+      .profile-avatar{font-size:17px}
+      .profile-pill{height:36px;min-height:36px;padding:2px 3px}
+      .profile-name-row h4{font-size:8px}
+      .profile-id-row{font-size:5.5px}
+      .mini-xp{font-size:3.5px}
+      .mini-rank{flex-basis:17px}
+      .mini-rank span{font-size:10px}
+      .mini-rank small{font-size:3px}
+      .edit-profile,.copy-id{width:16px;height:16px;font-size:8px}
+    }
+
   </style>
 </head>
 <body>
