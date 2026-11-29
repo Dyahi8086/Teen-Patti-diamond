@@ -524,6 +524,31 @@
       }
     }
 
+
+    /* Slightly smaller featured Teen Patti and Rummy tiles */
+    .modes-container.event-games .event-game-card{
+      width:180px!important;height:220px!important;
+      min-width:180px!important;max-width:180px!important;
+      flex:0 0 180px!important;
+    }
+    @media(max-width:900px){
+      .modes-container.event-games .event-game-card{
+        width:clamp(138px,25vw,180px)!important;
+        min-width:0!important;max-width:180px!important;
+        height:clamp(165px,29vw,210px)!important;
+        flex:0 1 clamp(138px,25vw,180px)!important;
+      }
+    }
+    @media(max-width:520px){
+      .modes-container.event-games .event-game-card{
+        width:calc((100vw - 140px)/2)!important;
+        min-width:0!important;max-width:160px!important;
+        height:calc((100vw - 140px)*.59)!important;
+        max-height:170px!important;
+        flex:0 1 calc((100vw - 140px)/2)!important;
+      }
+    }
+
   </style>
 </head>
 <body>
