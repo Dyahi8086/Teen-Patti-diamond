@@ -549,6 +549,39 @@
       }
     }
 
+
+    /* Seven game frames in a compact horizontal carousel */
+    .modes-container.event-games{
+      display:flex!important;flex:0 1 760px!important;
+      width:min(760px,calc(100vw - 270px))!important;
+      max-width:760px!important;min-width:0!important;
+      justify-content:flex-start!important;align-items:center!important;
+      gap:12px!important;overflow-x:auto!important;overflow-y:hidden!important;
+      padding:8px 3px 12px!important;scroll-snap-type:x mandatory;
+      overscroll-behavior-x:contain;scrollbar-width:none;
+    }
+    .modes-container.event-games::-webkit-scrollbar{display:none}
+    .modes-container.event-games .event-game-card{
+      display:block!important;width:165px!important;height:202px!important;
+      min-width:165px!important;max-width:165px!important;
+      flex:0 0 165px!important;aspect-ratio:auto!important;
+      margin:0!important;padding:0!important;border:0!important;
+      border-radius:17px!important;overflow:hidden!important;
+      background:transparent!important;scroll-snap-align:center;
+      filter:drop-shadow(0 6px 12px rgba(0,0,0,.34));
+    }
+    .modes-container.event-games .event-game-card img{
+      display:block!important;width:100%!important;height:100%!important;object-fit:fill!important;
+    }
+    @media(max-width:900px){
+      .modes-container.event-games{flex:0 1 calc(100vw - 170px)!important;width:calc(100vw - 170px)!important;gap:10px!important}
+      .modes-container.event-games .event-game-card{width:clamp(135px,24vw,165px)!important;min-width:clamp(135px,24vw,165px)!important;max-width:165px!important;height:clamp(165px,30vw,202px)!important;flex-basis:clamp(135px,24vw,165px)!important}
+    }
+    @media(max-width:520px){
+      .modes-container.event-games{flex:1 1 100%!important;width:calc(100vw - 28px)!important;max-width:calc(100vw - 28px)!important;gap:9px!important}
+      .modes-container.event-games .event-game-card{width:clamp(125px,39vw,155px)!important;min-width:clamp(125px,39vw,155px)!important;max-width:155px!important;height:clamp(155px,49vw,190px)!important;flex-basis:clamp(125px,39vw,155px)!important}
+    }
+
   </style>
 </head>
 <body>
@@ -573,12 +606,13 @@
       <button class="side-card" id="rankBtn"><span class="emoji">🏆</span><p>Rank #14</p></button>
     </div>
     <section class="modes-container event-games" aria-label="Game modes">
-      <button class="event-game-card teen-patti-event" id="classicBtn" aria-label="Teen Patti">
-        <img src="./assets/images/teen-patti-event-frame.webp" alt="Teen Patti" loading="eager">
-      </button>
-      <button class="event-game-card rummy-event" id="privateBtn" aria-label="Rummy">
-        <img src="./assets/images/rummy-event-frame.webp" alt="Rummy" loading="eager">
-      </button>
+      <button class="event-game-card" id="classicBtn" aria-label="Teen Patti"><img src="./assets/images/teen-patti-event-frame.webp" alt="Teen Patti" loading="eager"></button>
+      <button class="event-game-card" id="privateBtn" aria-label="Rummy"><img src="./assets/images/rummy-event-frame.webp" alt="Rummy" loading="eager"></button>
+      <button class="event-game-card" id="pokerBtn" aria-label="Poker"><img src="./assets/images/poker-event-frame.webp" alt="Poker" loading="lazy"></button>
+      <button class="event-game-card" id="jokerBtn" aria-label="Joker"><img src="./assets/images/joker-event-frame.webp" alt="Joker" loading="lazy"></button>
+      <button class="event-game-card" id="noLimitBtn" aria-label="No Limit"><img src="./assets/images/no-limit-event-frame.webp" alt="No Limit" loading="lazy"></button>
+      <button class="event-game-card" id="blindBtn" aria-label="Blind"><img src="./assets/images/blind-event-frame.webp" alt="Blind" loading="lazy"></button>
+      <button class="event-game-card" id="andarBaharBtn" aria-label="Andar Bahar"><img src="./assets/images/andar-bahar-event-frame.webp" alt="Andar Bahar" loading="lazy"></button>
     </section>
   </main>
   <footer class="bottom-bar">
@@ -618,7 +652,11 @@
     $('rankBtn').addEventListener('click',()=>feature('Weekly League','Friendly rankings are coming soon.'));
     $('classicBtn').addEventListener('click',()=>openSoon('Classic Teen Patti'));
     $('privateBtn').addEventListener('click',()=>openSoon('Rummy'));
-    $('variationsBtn').addEventListener('click',()=>openSoon('Royal Variations'));
+    $('pokerBtn').addEventListener('click',()=>openSoon('Poker'));
+    $('jokerBtn').addEventListener('click',()=>openSoon('Joker'));
+    $('noLimitBtn').addEventListener('click',()=>openSoon('No Limit'));
+    $('blindBtn').addEventListener('click',()=>openSoon('Blind'));
+    $('andarBaharBtn').addEventListener('click',()=>openSoon('Andar Bahar'));
     $('missionsBtn').addEventListener('click',()=>feature('Daily Missions','Practice missions are coming soon.'));
     $('leaderboardBtn').addEventListener('click',()=>feature('Global Leaderboard','Friendly leaderboard is coming soon.'));
     $('saveBtn').addEventListener('click',()=>feature('Save Progress','Your sign-in is active. Account linking options are coming soon.'));
