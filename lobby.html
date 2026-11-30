@@ -722,6 +722,26 @@
     @media(max-width:900px){.modes-container.event-games{column-gap:14px!important;gap:14px!important}}
     @media(max-width:520px){.modes-container.event-games{column-gap:12px!important;gap:12px!important}}
 
+    /* Soft inflated, cushion-like finish for all seven game boxes */
+    .modes-container.event-games .event-game-card{
+      border:1px solid rgba(255,239,174,.72)!important;
+      border-radius:16px!important;
+      background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.02) 42%,rgba(0,0,0,.22))!important;
+      box-shadow:
+        inset 0 3px 7px rgba(255,255,255,.55),
+        inset 0 -6px 10px rgba(0,0,0,.32),
+        0 2px 0 rgba(255,255,255,.24),
+        0 7px 13px rgba(0,0,0,.42),
+        0 13px 20px rgba(0,0,0,.22)!important;
+      filter:drop-shadow(0 5px 4px rgba(0,0,0,.28))!important;
+    }
+    .modes-container.event-games .event-game-card img{
+      border-radius:inherit!important;
+    }
+    .modes-container.event-games .event-game-card:active{
+      transform:perspective(700px) translateY(2px) scale(.97)!important;
+    }
+
   </style>
 </head>
 <body>
