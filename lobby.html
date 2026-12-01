@@ -1124,6 +1124,72 @@
       #profileAvatarTap.profile-avatar-wrap{width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;flex-basis:46px!important}
     }
 
+
+    /* Reference-matched wide rectangular gold HUD with circular avatar opening */
+    .profile-banner{
+      position:relative!important;isolation:isolate!important;
+      display:flex!important;align-items:center!important;
+      width:520px!important;max-width:calc(100vw - 320px)!important;
+      height:124px!important;min-height:124px!important;
+      flex:0 1 520px!important;gap:14px!important;
+      padding:12px 18px 12px 18px!important;
+      border:0!important;border-radius:0!important;
+      background:transparent!important;box-shadow:none!important;overflow:visible!important;
+    }
+    .profile-banner:before{
+      content:"";position:absolute;z-index:-2;
+      left:32px;right:0;top:18px;bottom:8px;
+      border:7px solid transparent;
+      border-radius:18px 34px 34px 18px;
+      background:
+        linear-gradient(100deg,rgba(18,5,0,.95),rgba(38,12,0,.92) 48%,rgba(12,4,0,.96)) padding-box,
+        linear-gradient(180deg,#fff6ae 0%,#ffcf26 12%,#a94a00 25%,#ffe66b 39%,#9b3900 57%,#ffdf54 72%,#8d3100 87%,#fff0a0 100%) border-box;
+      box-shadow:inset 0 0 0 2px #7b2b00,inset 0 0 13px #ffbd1c55,0 3px 12px #000b,0 0 14px #ffb00055;
+      clip-path:polygon(0 0,92% 0,96% 5%,100% 5%,100% 82%,96% 100%,0 100%,0 82%);
+    }
+    .profile-banner:after{
+      content:"♛";position:absolute;z-index:4;left:40px;top:-13px;
+      width:66px;height:39px;display:grid;place-items:center;
+      color:#ffdc38;font:900 43px Georgia,serif;line-height:1;
+      -webkit-text-stroke:1px #8c3b00;
+      text-shadow:0 1px 0 #fff6a6,0 3px 0 #8c3900,0 0 9px #ffb000;
+      pointer-events:none;
+    }
+    #profileAvatarTap.profile-avatar-wrap{
+      position:relative!important;z-index:3!important;
+      width:104px!important;height:104px!important;
+      min-width:104px!important;min-height:104px!important;
+      flex:0 0 104px!important;padding:6px!important;
+      border:5px solid #ffca27!important;border-radius:50%!important;
+      background:linear-gradient(135deg,#fff7ad 0%,#ffb000 22%,#8e3600 48%,#ffe66b 70%,#a74700 88%,#fff0a0 100%)!important;
+      box-shadow:0 0 0 3px #712600, inset 0 0 0 2px #fff1a0,0 0 13px #ffb000aa!important;
+      overflow:hidden!important;
+    }
+    #profileAvatarTap .profile-avatar,
+    #profileAvatarTap #profileAvatarImage{
+      width:100%!important;height:100%!important;border-radius:50%!important;
+      overflow:hidden!important;object-fit:cover!important;
+    }
+    .profile-banner .profile-pill{display:none!important}
+    @media(max-width:900px){
+      .profile-banner{width:390px!important;max-width:calc(100vw - 260px)!important;height:104px!important;min-height:104px!important;gap:8px!important}
+      .profile-banner:before{left:25px;top:16px;bottom:7px;border-width:6px}
+      .profile-banner:after{left:31px;top:-10px;font-size:36px;width:55px;height:32px}
+      #profileAvatarTap.profile-avatar-wrap{width:84px!important;height:84px!important;min-width:84px!important;min-height:84px!important;flex-basis:84px!important;padding:5px!important;border-width:4px!important}
+    }
+    @media(max-width:650px){
+      .top-bar{gap:4px!important}
+      .profile-banner{width:calc(100vw - 128px)!important;max-width:calc(100vw - 128px)!important;height:78px!important;min-height:78px!important;flex:0 1 auto!important;padding:5px 6px!important}
+      .profile-banner:before{left:20px;right:0;top:13px;bottom:5px;border-width:4px;border-radius:12px 23px 23px 12px}
+      .profile-banner:after{left:25px;top:-8px;width:42px;height:25px;font-size:28px}
+      #profileAvatarTap.profile-avatar-wrap{width:62px!important;height:62px!important;min-width:62px!important;min-height:62px!important;flex-basis:62px!important;padding:4px!important;border-width:3px!important}
+      .top-right-group{gap:4px!important}
+    }
+    @media(max-width:380px){
+      .profile-banner{width:calc(100vw - 112px)!important;max-width:calc(100vw - 112px)!important}
+      #profileAvatarTap.profile-avatar-wrap{width:54px!important;height:54px!important;min-width:54px!important;min-height:54px!important;flex-basis:54px!important}
+    }
+
 </style>
 </head>
 <body>
