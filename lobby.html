@@ -1704,6 +1704,104 @@
       }
     }
 
+
+    /* Compact responsive header correction: profile and balances share one row */
+    .top-bar{
+      display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+      align-items:center!important;justify-content:space-between!important;
+      gap:8px!important;padding:6px 10px!important;min-height:0!important;
+      box-sizing:border-box!important;
+    }
+    .top-bar>.profile-banner{
+      width:clamp(230px,34vw,390px)!important;max-width:none!important;
+      flex:0 1 clamp(230px,34vw,390px)!important;
+      height:92px!important;min-height:92px!important;
+      padding:9px 12px 8px 17px!important;gap:10px!important;
+      box-sizing:border-box!important;
+    }
+    .top-bar>.profile-banner:before{
+      inset:13px 0 3px!important;border-width:7px!important;
+      clip-path:polygon(0 19px,10px 9px,34px 9px,45px 0,
+        calc(100% - 46px) 0,calc(100% - 35px) 9px,calc(100% - 9px) 9px,
+        100% 19px,100% calc(100% - 17px),calc(100% - 17px) 100%,
+        17px 100%,0 calc(100% - 16px))!important;
+    }
+    .top-bar>.profile-banner:after{
+      left:22px!important;top:-1px!important;width:52px!important;
+      height:29px!important;font-size:34px!important;
+    }
+    .top-bar #profileAvatarTap.profile-avatar-wrap{
+      width:66px!important;height:66px!important;min-width:66px!important;
+      min-height:66px!important;flex:0 0 66px!important;border-width:5px!important;
+    }
+    .top-bar>.profile-banner .profile-name-row h4{font-size:clamp(11px,1.4vw,17px)!important}
+    .top-bar>.profile-banner .profile-id-row{font-size:9px!important;padding-top:2px!important}
+    .top-bar>.top-right-group{
+      width:auto!important;max-width:none!important;flex:1 1 auto!important;
+      min-width:0!important;display:flex!important;flex-direction:row!important;
+      align-items:center!important;justify-content:flex-end!important;
+      gap:7px!important;padding:5px 7px!important;margin:0!important;
+      box-sizing:border-box!important;
+    }
+    .top-right-group .top-currency-group{display:flex!important;flex-direction:row!important;gap:5px!important}
+    .top-right-group .top-currency{min-width:0!important;padding:4px 6px!important;gap:4px!important}
+    .top-right-group .currency-symbol{font-size:18px!important}
+    .top-right-group .top-currency strong{font-size:clamp(10px,1.25vw,15px)!important}
+    .top-right-group .balance-add{width:18px!important;height:18px!important;font-size:15px!important}
+    .top-right-group .top-actions{display:flex!important;gap:4px!important;margin:0!important}
+    .top-right-group .vip-btn{font-size:9px!important;padding:6px 8px!important}
+    .top-right-group .icon-btn{width:28px!important;height:28px!important;font-size:13px!important}
+    @media(max-width:650px){
+      .top-bar{
+        flex-direction:row!important;flex-wrap:nowrap!important;
+        align-items:center!important;gap:5px!important;padding:5px!important;
+      }
+      .top-bar>.profile-banner{
+        width:43%!important;max-width:43%!important;flex:0 1 43%!important;
+        height:78px!important;min-height:78px!important;
+        padding:8px 7px 6px 9px!important;gap:5px!important;
+      }
+      .top-bar>.profile-banner:before{
+        inset:12px 0 3px!important;border-width:6px!important;
+        clip-path:polygon(0 15px,8px 7px,27px 7px,35px 0,
+          calc(100% - 36px) 0,calc(100% - 27px) 7px,calc(100% - 7px) 7px,
+          100% 15px,100% calc(100% - 14px),calc(100% - 14px) 100%,
+          14px 100%,0 calc(100% - 13px))!important;
+      }
+      .top-bar>.profile-banner:after{
+        left:14px!important;top:0!important;width:42px!important;
+        height:24px!important;font-size:27px!important;
+      }
+      .top-bar #profileAvatarTap.profile-avatar-wrap{
+        width:51px!important;height:51px!important;min-width:51px!important;
+        min-height:51px!important;flex-basis:51px!important;border-width:4px!important;
+      }
+      .top-bar #profileAvatarTap:after{font-size:8px!important;line-height:10px!important;padding:0 3px!important}
+      .top-bar>.profile-banner .profile-name-row{gap:3px!important}
+      .top-bar>.profile-banner .profile-name-row:before{font-size:13px!important}
+      .top-bar>.profile-banner .profile-name-row h4{font-size:10px!important;letter-spacing:0!important}
+      .top-bar>.profile-banner .profile-id-row{font-size:7px!important;padding-top:1px!important}
+      .top-bar>.top-right-group{
+        width:57%!important;max-width:57%!important;flex:0 0 57%!important;
+        padding:3px!important;gap:3px!important;justify-content:flex-end!important;
+      }
+      .top-right-group .top-currency-group{gap:3px!important}
+      .top-right-group .top-currency{padding:3px!important;gap:2px!important}
+      .top-right-group .currency-symbol{font-size:13px!important}
+      .top-right-group .top-currency strong{font-size:9px!important;letter-spacing:0!important}
+      .top-right-group .balance-add{display:none!important}
+      .top-right-group .vip-btn{font-size:7px!important;padding:4px 5px!important;white-space:nowrap!important}
+      .top-right-group .icon-btn{width:22px!important;height:22px!important;font-size:10px!important}
+      .top-right-group .top-actions{gap:2px!important}
+    }
+    @media(max-width:380px){
+      .top-bar>.profile-banner{width:41%!important;max-width:41%!important;flex-basis:41%!important}
+      .top-bar>.top-right-group{width:59%!important;max-width:59%!important;flex-basis:59%!important}
+      .top-bar>.profile-banner .profile-name-row h4{font-size:9px!important}
+      .top-right-group .top-currency strong{font-size:8px!important}
+      .top-right-group .vip-btn{font-size:6px!important;padding:3px!important}
+    }
+
 </style>
 </head>
 <body>
