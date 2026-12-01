@@ -750,13 +750,27 @@
     .profile-avatar-wrap:focus-visible{outline:2px solid #fff2a1;outline-offset:4px}
     @media(max-width:650px){.profile-avatar-wrap{width:58px!important;height:58px!important;flex-basis:58px!important}}
     @media(max-width:390px){.profile-avatar-wrap{width:52px!important;height:52px!important;flex-basis:52px!important}}
+    /* In-game avatar gallery */
+    .avatar-gallery-backdrop{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.76);backdrop-filter:blur(7px)}
+    .avatar-gallery-backdrop.open{display:flex}
+    .avatar-gallery{width:min(92vw,430px);max-height:min(82vh,620px);overflow:auto;padding:18px;border:2px solid #e9b83e;border-radius:20px;background:linear-gradient(145deg,#062c20,#03170f 70%,#102b20);box-shadow:0 18px 55px #000b,inset 0 0 20px #d5a62b22}
+    .avatar-gallery-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+    .avatar-gallery-head h3{font:900 18px Cinzel,serif;color:#ffe18a}
+    .avatar-gallery-close{width:32px;height:32px;border:1px solid #e9c45b;border-radius:50%;background:#3a170b;color:#fff;font-size:20px}
+    .avatar-gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .avatar-choice{aspect-ratio:1;border:2px solid #b88728;border-radius:50%;padding:3px;background:linear-gradient(145deg,#fce7a0,#9c620c);overflow:hidden;box-shadow:0 4px 12px #0008}
+    .avatar-choice img{width:100%;height:100%;display:block;object-fit:cover;border-radius:50%}
+    .avatar-choice.selected{border:3px solid #70f0a5;box-shadow:0 0 0 3px #1b9e5b,0 0 18px #42ff9a88}
+    .avatar-gallery-note{margin-top:12px;text-align:center;color:#d7c99b;font-size:11px}
+    .profile-avatar-wrap{border:0;cursor:pointer;font:inherit}
+    @media(max-width:390px){.avatar-gallery{padding:14px}.avatar-gallery-grid{gap:9px}}
   </style>
 </head>
 <body>
   <div class="bg-glow" aria-hidden="true"></div>
   <header class="top-bar">
     <section class="profile-banner" aria-label="Player profile">
-      <label class="profile-avatar-wrap" id="profileAvatarTap" for="profileAvatarInput" aria-label="Tap to choose profile photo"><div class="profile-avatar" aria-label="Player avatar"><img id="profileAvatarImage" src="./assets/images/1000049624-512x512.png" alt="Player avatar"></div><span class="profile-level">LV 5</span><input id="profileAvatarInput" type="file" accept="image/*" hidden></label>
+      <button class="profile-avatar-wrap" id="profileAvatarTap" type="button" aria-label="Choose an in-game avatar"><div class="profile-avatar" aria-label="Player avatar"><img id="profileAvatarImage" src="./assets/images/1000049624-512x512.png" alt="Player avatar"></div><span class="profile-level">LV 5</span></button>
       <div class="profile-pill">
         <div class="profile-details">
           <div class="profile-name-row"><span class="profile-star">★</span><h4 id="playerName">DEMO PLAYER</h4><button class="edit-profile" id="editProfileBtn" aria-label="Edit profile">✎</button></div>
@@ -794,6 +808,13 @@
   <div class="modal-overlay" id="customModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-box"><h2 id="modalTitle">Title</h2><p id="modalBody">Message</p><button class="modal-close" id="modalClose">AWESOME</button></div>
   </div>
+  <div class="avatar-gallery-backdrop" id="avatarGalleryBackdrop" aria-hidden="true">
+    <section class="avatar-gallery" role="dialog" aria-modal="true" aria-labelledby="avatarGalleryTitle">
+      <div class="avatar-gallery-head"><h3 id="avatarGalleryTitle">Choose Your Avatar</h3><button class="avatar-gallery-close" id="closeAvatarGallery" type="button" aria-label="Close">×</button></div>
+      <div class="avatar-gallery-grid" id="avatarGalleryGrid"></div>
+      <p class="avatar-gallery-note">Choose from the avatars available in Teen Patti Diamond</p>
+    </section>
+  </div>
   <script>
     const config=window.TPD_SUPABASE_CONFIG||{};
     const configured=!!(config.url&&config.publishableKey&&!String(config.url).includes('YOUR_')&&!String(config.publishableKey).includes('YOUR_'));
@@ -828,22 +849,43 @@
     $('missionsBtn').addEventListener('click',()=>feature('Daily Missions','Practice missions are coming soon.'));
     $('leaderboardBtn').addEventListener('click',()=>feature('Global Leaderboard','Friendly leaderboard is coming soon.'));
     $('saveBtn').addEventListener('click',()=>feature('Save Progress','Your sign-in is active. Account linking options are coming soon.'));
-    // Let the player choose a profile photo; save it on this device for the next visit.
-    (function setupProfileAvatarPicker(){
-      const frame=$('profileAvatarTap'),input=$('profileAvatarInput'),img=$('profileAvatarImage');
-      if(!frame||!input||!img)return;
-      try{const saved=localStorage.getItem('tpd_profile_avatar');if(saved)img.src=saved}catch(e){console.warn('Saved avatar could not be loaded',e)}
-      // The label's native for= link opens Android's image picker on tap.
-      input.addEventListener('change',()=>{
-        const file=input.files&&input.files[0];if(!file)return;
-        if(!file.type.startsWith('image/')){modal('Invalid Photo','Please choose an image file.');input.value='';return}
-        if(file.size>4*1024*1024){modal('Photo Too Large','Please choose an image smaller than 4 MB.');input.value='';return}
-        const reader=new FileReader();
-        reader.onload=()=>{if(typeof reader.result!=='string')return;img.src=reader.result;try{localStorage.setItem('tpd_profile_avatar',reader.result)}catch(e){modal('Storage Full','This photo could not be saved on this device. Try a smaller image.')}};
-        reader.onerror=()=>modal('Photo Error','Could not read this image. Please try another one.');
-        reader.readAsDataURL(file);
-        input.value='';
-      });
+    // In-app gallery: only avatars bundled in this game are shown.
+    (function setupInGameAvatarGallery(){
+      const frame=$('profileAvatarTap'),img=$('profileAvatarImage'),backdrop=$('avatarGalleryBackdrop');
+      const grid=$('avatarGalleryGrid'),close=$('closeAvatarGallery');
+      if(!frame||!img||!backdrop||!grid||!close)return;
+      const avatars=[
+        '1000049125-512x512.png',
+        '1000049126-512x512.png',
+        '1000049370-512x512.png',
+        '1000049372-512x512.png',
+        '1000049373-512x512.png',
+        '1000049624-512x512.png'
+      ].map(file=>'./assets/images/'+file);
+      const saved=localStorage.getItem('tpd_profile_avatar');
+      if(saved&&avatars.includes(saved))img.src=saved;
+      function renderGallery(){
+        grid.innerHTML='';
+        avatars.forEach(src=>{
+          const choice=document.createElement('button');choice.type='button';
+          choice.className='avatar-choice'+(img.getAttribute('src')===src?' selected':'');
+          choice.setAttribute('aria-label','Select avatar');
+          const photo=document.createElement('img');photo.src=src;photo.alt='Game avatar';
+          choice.appendChild(photo);
+          choice.addEventListener('click',()=>{
+            img.src=src;
+            localStorage.setItem('tpd_profile_avatar',src);
+            closeGallery();
+          });
+          grid.appendChild(choice);
+        });
+      }
+      function openGallery(){renderGallery();backdrop.classList.add('open');backdrop.setAttribute('aria-hidden','false')}
+      function closeGallery(){backdrop.classList.remove('open');backdrop.setAttribute('aria-hidden','true')}
+      frame.addEventListener('click',openGallery);
+      close.addEventListener('click',closeGallery);
+      backdrop.addEventListener('click',e=>{if(e.target===backdrop)closeGallery()});
+      document.addEventListener('keydown',e=>{if(e.key==='Escape')closeGallery()});
     })();
     updateCurrency();initPlayer();
     if('serviceWorker'in navigator){let reloading=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)return;reloading=true;location.reload()});window.addEventListener('load',async()=>{try{const reg=await navigator.serviceWorker.register('./sw.js?v=40',{updateViaCache:'none'});await reg.update();if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}catch(e){console.warn('Service worker update check failed',e)}})}
