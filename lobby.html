@@ -1508,43 +1508,38 @@
     }
 
 
-    /* Remove horizontal nameplate; retain only a clean circular avatar */
+    /* Avatar only — hide the entire profile nameplate and all player text */
     .top-bar{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;padding:8px 14px!important}
     .top-bar>.profile-banner{
-      position:relative!important;display:flex!important;align-items:center!important;
-      width:auto!important;max-width:none!important;min-width:0!important;flex:0 0 auto!important;
-      height:auto!important;min-height:0!important;aspect-ratio:auto!important;
-      padding:0!important;gap:8px!important;border:0!important;border-radius:0!important;
+      position:relative!important;display:block!important;width:66px!important;height:66px!important;
+      min-width:66px!important;max-width:66px!important;flex:0 0 66px!important;
+      padding:0!important;margin:0!important;border:0!important;border-radius:50%!important;
       background:transparent!important;box-shadow:none!important;overflow:visible!important
     }
     .top-bar>.profile-banner:before,.top-bar>.profile-banner:after{content:none!important;display:none!important}
+    .top-bar>.profile-banner .profile-pill,.top-bar>.profile-banner .profile-details,
+    .top-bar>.profile-banner .profile-name-row,.top-bar>.profile-banner .profile-id-row,
+    .top-bar>.profile-banner .profile-meta-row{display:none!important}
     .top-bar #profileAvatarTap.profile-avatar-wrap{
-      position:relative!important;z-index:5!important;left:auto!important;top:auto!important;transform:none!important;
+      position:absolute!important;display:block!important;left:0!important;top:0!important;transform:none!important;
       width:66px!important;height:66px!important;min-width:66px!important;min-height:66px!important;
-      padding:3px!important;border:2px solid #d6aa45!important;border-radius:50%!important;overflow:hidden!important;
-      background:transparent!important;box-shadow:0 0 0 1px #78551d,0 0 7px #c99a35!important
+      padding:3px!important;margin:0!important;border:2px solid #d6aa45!important;border-radius:50%!important;
+      overflow:hidden!important;background:transparent!important;box-shadow:0 0 0 1px #78551d,0 0 7px #c99a35!important
     }
-    .top-bar #profileAvatarTap .profile-avatar{position:relative!important;display:block!important;width:100%!important;height:100%!important;
-      min-width:0!important;min-height:0!important;border:1px solid #e8c36a!important;border-radius:50%!important;overflow:hidden!important;background:transparent!important}
+    .top-bar #profileAvatarTap .profile-avatar{display:block!important;width:100%!important;height:100%!important;
+      min-width:0!important;min-height:0!important;border:1px solid #e8c36a!important;border-radius:50%!important;
+      overflow:hidden!important;background:transparent!important}
     .top-bar #profileAvatarTap #profileAvatarImage{display:block!important;width:100%!important;height:100%!important;
-      min-width:0!important;min-height:0!important;border:0!important;border-radius:50%!important;object-fit:cover!important;object-position:center!important}
+      min-width:0!important;min-height:0!important;border:0!important;border-radius:50%!important;
+      object-fit:cover!important;object-position:center!important}
     .top-bar #profileAvatarTap .badge-crown,.top-bar #profileAvatarTap:before,.top-bar #profileAvatarTap:after,
     .top-bar #profileAvatarTap .badge-ruby{display:none!important;content:none!important}
-    .top-bar>.profile-banner .profile-pill{position:relative!important;z-index:2!important;display:flex!important;flex:0 1 auto!important;
-      min-width:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
-    .top-bar>.profile-banner .profile-details{display:block!important;min-width:0!important;width:auto!important}
-    .top-bar>.profile-banner .profile-name-row{display:flex!important;align-items:center!important;gap:5px!important}
-    .top-bar>.profile-banner .profile-name-row h4{font-size:clamp(12px,1.2vw,18px)!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
-    .top-bar>.profile-banner .profile-id-row{font-size:8px!important;padding-top:2px!important}
-    .top-bar>.profile-banner .profile-meta-row{font-size:7px!important;gap:6px!important;margin-top:3px!important}
-    .top-bar>.top-right-group{display:flex!important;flex:1 1 auto!important;width:auto!important;max-width:none!important;min-width:0!important;justify-content:flex-end!important;gap:6px!important}
+    .top-bar>.top-right-group{display:flex!important;flex:1 1 auto!important;width:auto!important;max-width:none!important;
+      min-width:0!important;justify-content:flex-end!important;gap:6px!important}
     @media(max-width:650px){
-      .top-bar{flex-direction:row!important;align-items:center!important;gap:5px!important;padding:5px!important}
-      .top-bar #profileAvatarTap.profile-avatar-wrap{width:54px!important;height:54px!important;min-width:54px!important;min-height:54px!important}
-      .top-bar>.profile-banner .profile-name-row h4{font-size:clamp(11px,3vw,16px)!important}
-      .top-bar>.profile-banner .profile-id-row{font-size:7px!important}
-      .top-bar>.profile-banner .profile-meta-row{font-size:6px!important;gap:4px!important}
-      .top-bar>.top-right-group{width:auto!important;max-width:none!important;flex:1 1 auto!important;justify-content:flex-end!important}
+      .top-bar{gap:5px!important;padding:5px!important}
+      .top-bar>.profile-banner,.top-bar #profileAvatarTap.profile-avatar-wrap{
+        width:54px!important;height:54px!important;min-width:54px!important;max-width:54px!important;min-height:54px!important;flex-basis:54px!important}
     }
 </style>
 </head>
