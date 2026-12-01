@@ -988,6 +988,40 @@
       .mini-xp{max-width:190px!important}
     }
 
+
+    /* Keep the player profile photo exactly circular */
+    #profileAvatarTap.profile-avatar-wrap{
+      display:block!important;position:relative!important;
+      width:66px!important;height:66px!important;
+      min-width:66px!important;min-height:66px!important;
+      flex:0 0 66px!important;aspect-ratio:1/1!important;
+      border-radius:50%!important;overflow:hidden!important;
+      padding:2px!important;
+    }
+    #profileAvatarTap .profile-avatar,
+    #profileAvatarTap #profileAvatarImage{
+      display:block!important;width:100%!important;height:100%!important;
+      min-width:0!important;min-height:0!important;
+      border-radius:50%!important;overflow:hidden!important;
+      object-fit:cover!important;object-position:center!important;
+    }
+    #profileAvatarTap #profileAvatarImage{
+      position:absolute!important;inset:0!important;
+      max-width:none!important;max-height:none!important;
+    }
+    @media(max-width:650px){
+      #profileAvatarTap.profile-avatar-wrap{
+        width:46px!important;height:46px!important;
+        min-width:46px!important;min-height:46px!important;flex-basis:46px!important;
+      }
+    }
+    @media(max-width:380px){
+      #profileAvatarTap.profile-avatar-wrap{
+        width:40px!important;height:40px!important;
+        min-width:40px!important;min-height:40px!important;flex-basis:40px!important;
+      }
+    }
+
 </style>
 </head>
 <body>
