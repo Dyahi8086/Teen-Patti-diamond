@@ -742,14 +742,19 @@
 
   
     /* Player avatar image: keep the existing circular gold frame unchanged */
-    .profile-avatar img{width:100%;height:100%;display:block;object-fit:cover;border-radius:50%;}
+    .profile-avatar img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 58%;border-radius:50%;transform:translateY(2px) scale(1.06);}
+    /* Larger, slightly lower, tappable profile photo */
+    .profile-avatar-wrap{width:64px!important;height:64px!important;flex:0 0 64px!important;transform:translateY(4px);cursor:pointer;touch-action:manipulation}
+    .profile-avatar-wrap:focus-visible{outline:2px solid #fff2a1;outline-offset:4px}
+    @media(max-width:650px){.profile-avatar-wrap{width:55px!important;height:55px!important;flex-basis:55px!important}}
+    @media(max-width:390px){.profile-avatar-wrap{width:49px!important;height:49px!important;flex-basis:49px!important}}
   </style>
 </head>
 <body>
   <div class="bg-glow" aria-hidden="true"></div>
   <header class="top-bar">
     <section class="profile-banner" aria-label="Player profile">
-      <div class="profile-avatar-wrap"><div class="profile-avatar" aria-label="Player avatar"><img src="./assets/images/1000049624-512x512.png" alt="Player avatar"></div><span class="profile-level">LV 5</span></div>
+      <div class="profile-avatar-wrap" id="profileAvatarTap" role="button" tabindex="0" aria-label="Choose profile photo"><div class="profile-avatar" aria-label="Player avatar"><img id="profileAvatarImage" src="./assets/images/1000049624-512x512.png" alt="Player avatar"></div><span class="profile-level">LV 5</span><input id="profileAvatarInput" type="file" accept="image/*" hidden></div>
       <div class="profile-pill">
         <div class="profile-details">
           <div class="profile-name-row"><span class="profile-star">★</span><h4 id="playerName">DEMO PLAYER</h4><button class="edit-profile" id="editProfileBtn" aria-label="Edit profile">✎</button></div>
@@ -821,6 +826,24 @@
     $('missionsBtn').addEventListener('click',()=>feature('Daily Missions','Practice missions are coming soon.'));
     $('leaderboardBtn').addEventListener('click',()=>feature('Global Leaderboard','Friendly leaderboard is coming soon.'));
     $('saveBtn').addEventListener('click',()=>feature('Save Progress','Your sign-in is active. Account linking options are coming soon.'));
+    // Let the player choose a profile photo; save it on this device for the next visit.
+    (function setupProfileAvatarPicker(){
+      const frame=$('profileAvatarTap'),input=$('profileAvatarInput'),img=$('profileAvatarImage');
+      if(!frame||!input||!img)return;
+      try{const saved=localStorage.getItem('tpd_profile_avatar');if(saved)img.src=saved}catch(e){console.warn('Saved avatar could not be loaded',e)}
+      const openPicker=()=>input.click();
+      frame.addEventListener('click',e=>{if(e.target!==input)openPicker()});
+      frame.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPicker()}});
+      input.addEventListener('change',()=>{
+        const file=input.files&&input.files[0];if(!file)return;
+        if(!file.type.startsWith('image/')){modal('Invalid Photo','Please choose an image file.');input.value='';return}
+        if(file.size>4*1024*1024){modal('Photo Too Large','Please choose an image smaller than 4 MB.');input.value='';return}
+        const reader=new FileReader();
+        reader.onload=()=>{if(typeof reader.result!=='string')return;img.src=reader.result;try{localStorage.setItem('tpd_profile_avatar',reader.result)}catch(e){modal('Storage Full','This photo could not be saved on this device. Try a smaller image.')}};
+        reader.onerror=()=>modal('Photo Error','Could not read this image. Please try another one.');
+        reader.readAsDataURL(file);
+      });
+    })();
     updateCurrency();initPlayer();
     if('serviceWorker'in navigator){let reloading=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)return;reloading=true;location.reload()});window.addEventListener('load',async()=>{try{const reg=await navigator.serviceWorker.register('./sw.js?v=40',{updateViaCache:'none'});await reg.update();if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}catch(e){console.warn('Service worker update check failed',e)}})}
   </script>
