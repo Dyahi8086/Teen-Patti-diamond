@@ -1395,6 +1395,51 @@
       .profile-banner .profile-name-row h4{font-size:10px!important}
     }
 
+
+    /* Corner-cut silver bevels: layered metallic rails, not a plain rounded border */
+    .profile-banner:before{
+      inset:7px 0 3px 0!important;
+      border:0!important;
+      border-radius:0!important;
+      background:
+        linear-gradient(180deg,rgba(255,255,255,.16),transparent 18%,transparent 78%,rgba(255,255,255,.12)) padding-box,
+        linear-gradient(110deg,#680000 0%,#d30b0b 20%,#850000 52%,#c90000 100%) padding-box,
+        linear-gradient(145deg,
+          #ffffff 0%,#8c939a 5%,#f8fbff 10%,#6c737a 15%,
+          #f4f7fa 22%,#858c93 29%,#ffffff 36%,#737a82 43%,
+          #f8fbff 50%,#777e86 57%,#ffffff 64%,#747b82 71%,
+          #f8fbff 78%,#777e86 85%,#ffffff 92%,#777e86 100%) border-box!important;
+      background-clip:padding-box,border-box!important;
+      background-origin:border-box!important;
+      border:8px solid transparent!important;
+      clip-path:polygon(
+        0 22px, 8px 14px, 42px 14px, 57px 0,
+        calc(100% - 62px) 0, calc(100% - 47px) 14px,
+        calc(100% - 13px) 14px, 100% 29px,
+        100% calc(100% - 27px), calc(100% - 27px) 100%,
+        26px 100%, 0 calc(100% - 25px)
+      )!important;
+      box-shadow:inset 0 0 0 2px #4b4e53,inset 0 0 14px #ff383866,
+        0 0 0 1px #f7f9ff,0 0 12px #000c!important;
+    }
+    /* Fine inner red keyline and metallic corner facets */
+    .profile-banner{
+      filter:drop-shadow(0 2px 2px rgba(0,0,0,.7))!important;
+    }
+    #profileAvatarTap.profile-avatar-wrap{
+      border:5px solid transparent!important;
+      background:
+        linear-gradient(#650000,#a00000) padding-box,
+        linear-gradient(135deg,#fff 0%,#737a82 13%,#f9fcff 28%,#737a82 44%,#fff 60%,#777e86 76%,#fff 90%,#747b82 100%) border-box!important;
+      box-shadow:0 0 0 2px #4d0000,0 0 0 4px #d9dde2,0 0 12px #ffae36!important;
+    }
+    @media(max-width:650px){
+      .profile-banner:before{
+        border-width:6px!important;
+        clip-path:polygon(0 15px,6px 9px,28px 9px,39px 0,calc(100% - 43px) 0,calc(100% - 33px) 9px,calc(100% - 8px) 9px,100% 18px,100% calc(100% - 17px),calc(100% - 17px) 100%,17px 100%,0 calc(100% - 16px))!important;
+      }
+    }
+
 </style>
 </head>
 <body>
