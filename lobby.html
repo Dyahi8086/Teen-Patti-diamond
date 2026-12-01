@@ -1043,6 +1043,18 @@
       #profileAvatarTap.profile-avatar-wrap{width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;flex-basis:46px!important}
     }
 
+
+    /* Simple original avatar circle only — remove all level / VIP / XP labels */
+    #profileAvatarTap .profile-level,
+    #profileAvatarTap .level-badge,
+    .profile-banner .profile-level,
+    .profile-banner .mini-xp,
+    .profile-banner .mini-rank,
+    .profile-banner .profile-id-row{
+      display:none!important;
+      visibility:hidden!important;
+    }
+
 </style>
 </head>
 <body>
@@ -1054,7 +1066,7 @@
         <div class="profile-details">
           <div class="profile-name-row"><h4 id="playerName">DEMO PLAYER</h4></div>
           <div class="profile-id-row"><span>ID: <b id="playerId">123456789</b></span><button class="copy-id" id="copyIdBtn" type="button" aria-label="Copy player ID">⧉</button></div>
-          <div class="mini-xp"><span>LV. 8</span><i><b></b></i><strong>VIP 2</strong></div>
+          
         </div>
       </div>
     </section>
