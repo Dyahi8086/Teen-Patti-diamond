@@ -1055,6 +1055,10 @@
       visibility:hidden!important;
     }
 
+
+    /* Hide player name text beside the round avatar */
+    .profile-name-row{display:none!important}
+
 </style>
 </head>
 <body>
@@ -1064,7 +1068,7 @@
       <button class="profile-avatar-wrap" id="profileAvatarTap" type="button" aria-label="Choose an in-game avatar"><div class="profile-avatar" aria-label="Player avatar"><img id="profileAvatarImage" src="./assets/images/1000049624-512x512.png" alt="Player avatar"></div></button>
       <div class="profile-pill">
         <div class="profile-details">
-          <div class="profile-name-row"><h4 id="playerName">DEMO PLAYER</h4></div>
+          <div class="profile-name-row"><h4 id="playerName" aria-label="Player name"></h4></div>
           <div class="profile-id-row"><span>ID: <b id="playerId">123456789</b></span><button class="copy-id" id="copyIdBtn" type="button" aria-label="Copy player ID">⧉</button></div>
           
         </div>
