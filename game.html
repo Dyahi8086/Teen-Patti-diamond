@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0d041a"><title>Teen Patti Diamond | Royal Table</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#ffd700;--gold2:#b8860b;--glass:rgba(35,15,65,.78);--edge:rgba(255,215,0,.42);--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{min-height:100svh;overflow:hidden;color:#fff;font-family:Poppins,sans-serif;background:linear-gradient(135deg,#1a0933,#0d041a 75%);display:flex;flex-direction:column}
+button{font:inherit;color:inherit;cursor:pointer}
+.top{height:58px;display:flex;align-items:center;justify-content:space-between;padding:6px 14px;background:rgba(13,4,26,.72);border-bottom:1px solid #ffd70025}
+.back{border:1px solid var(--edge);border-radius:20px;padding:7px 13px;background:var(--glass)}
+.brand{font:900 17px Cinzel,serif;color:var(--gold);letter-spacing:1px}
+.balance{padding:6px 12px;border:1px solid var(--edge);border-radius:18px;background:var(--glass);font-size:12px}
+main{flex:1;display:grid;place-items:center;padding:12px;min-height:0}
+.table{position:relative;width:min(100%,980px);height:min(66vh,520px);min-height:300px;border-radius:48%/42%;background:radial-gradient(ellipse at 50% 38%,#17635d,#073d3a 62%,#032522);border:8px solid #8d6410;box-shadow:inset 0 0 0 3px #f7d66a,inset 0 0 38px #001b18,0 15px 45px #0009}
+.table:before{content:"";position:absolute;inset:12px;border:1px solid #e6c35b99;border-radius:48%/42%;pointer-events:none}
+.dealer{position:absolute;top:5%;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:var(--glass);border:1px solid var(--edge);border-radius:28px;padding:5px 12px;font-size:11px}
+.dealer .face{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ffd700,#7b4b09);font-size:20px}
+.pot{position:absolute;top:27%;left:50%;transform:translateX(-50%);padding:7px 18px;border-radius:20px;background:#071e1d;border:1px solid var(--gold);text-align:center;box-shadow:0 0 18px #ffd70055;white-space:nowrap}
+.pot small{display:block;color:#e7d5a0;font-size:9px;letter-spacing:1px}.pot strong{color:#ffe477;font-size:20px}
+.seat{position:absolute;display:flex;align-items:center;gap:6px;padding:5px 9px;border:1px solid var(--edge);border-radius:28px;background:var(--glass);font-size:10px}
+.seat .avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#34204f;border:2px solid var(--gold);font-size:19px}
+.seat .cards{display:flex;margin-left:2px}.mini-card{width:23px;height:32px;border-radius:4px;background:#fff;color:#a00;display:grid;place-items:center;font:900 12px Georgia;border:1px solid #d8c48b;margin-left:-6px;box-shadow:0 2px 5px #0008}
+.seat1{left:4%;top:39%}.seat2{right:4%;top:39%}.seat3{left:20%;bottom:7%}.seat4{right:20%;bottom:7%}
+.timer{position:absolute;inset:-3px;border:2px solid #25e06c;border-radius:50%;pointer-events:none;box-shadow:0 0 9px #25e06c55}
+.seat.active .timer{border-color:#ffb21a;box-shadow:0 0 12px #ffb21a}
+.you{position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);font-size:9px;background:#ffd700;color:#24123b;padding:1px 7px;border-radius:8px;font-weight:900}
+.hand{position:absolute;bottom:16%;left:50%;transform:translateX(-50%);display:flex;gap:0}
+.card{width:clamp(55px,8vw,82px);height:clamp(82px,12vw,118px);background:linear-gradient(145deg,#fff,#e9e2d5);color:#bd122c;border:2px solid #e4c66b;border-radius:9px;display:flex;flex-direction:column;justify-content:space-between;padding:7px;font:900 19px Georgia;box-shadow:0 6px 15px #0008;transform:rotate(var(--r)) translateY(var(--y));margin:0 -5px}
+.card:nth-child(2){--r:0deg;--y:-7px}.card:nth-child(1){--r:-10deg;--y:0}.card:nth-child(3){--r:10deg;--y:0}
+.actions{width:min(100%,980px);display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 14px 14px;margin:auto}
+.left-actions,.right-actions{display:flex;align-items:center;gap:7px}
+.action{border:1px solid var(--edge);border-radius:13px;background:var(--glass);padding:10px 13px;font-size:11px;font-weight:800}
+.action.gold{background:linear-gradient(135deg,#ffd700,#b8860b);color:#24123b;border:1px solid #ffe99b}
+.action.red{background:linear-gradient(135deg,#a92245,#5c1029);border-color:#f36b89}
+.bet{display:flex;align-items:center;gap:7px;background:var(--glass);border:1px solid var(--edge);border-radius:14px;padding:5px}
+.bet button{width:28px;height:28px;border:0;border-radius:9px;background:#ffffff18;font-weight:900}
+.bet strong{font-size:12px;min-width:42px;text-align:center}
+.note{font-size:9px;color:#cbb9df;text-align:center;padding:0 8px 5px}
+@media(max-width:650px){.top{height:48px;padding:5px 8px}.brand{font-size:13px}.table{height:57vh;min-height:270px;border-width:6px}.seat{padding:4px 6px;font-size:8px}.seat .avatar{width:28px;height:28px;font-size:16px}.seat1{left:1%;top:41%}.seat2{right:1%;top:41%}.seat3{left:8%;bottom:7%}.seat4{right:8%;bottom:7%}.pot{top:26%}.pot strong{font-size:16px}.dealer{font-size:9px}.hand{bottom:17%}.card{width:52px;height:77px;font-size:16px}.actions{padding:7px 7px 10px;gap:5px}.left-actions,.right-actions{gap:4px}.action{padding:9px 8px;font-size:9px}.bet{gap:3px;padding:4px}.bet button{width:24px;height:26px}.bet strong{min-width:32px;font-size:10px}}
+@media(max-height:440px) and (orientation:landscape){.top{height:40px}.table{height:66vh;min-height:230px}.actions{padding:3px 8px 5px}.action{padding:6px 9px}.note{display:none}.hand{bottom:14%}.pot{top:25%}}
+</style>
+</head>
+<body>
+<header class="top"><button class="back" id="back">← Lobby</button><div class="brand">TEEN PATTI DIAMOND</div><div class="balance">🪙 <b id="balance">500,000</b></div></header>
+<main><section class="table" aria-label="Practice Teen Patti table">
+<div class="dealer"><span class="face">👑</span><span>ROYAL DEALER</span></div>
+<div class="pot"><small>TOTAL POT</small><strong id="pot">1,000</strong></div>
+<div class="seat seat1"><span class="avatar">🦁<i class="timer"></i></span><span>RoyalAce<br>1,000</span><span class="cards"><i class="mini-card">A</i><i class="mini-card">K</i></span></div>
+<div class="seat seat2"><span class="avatar">🦊<i class="timer"></i></span><span>Diamond<br>1,000</span><span class="cards"><i class="mini-card">Q</i><i class="mini-card">J</i></span></div>
+<div class="seat seat3"><span class="avatar">🐯<i class="timer"></i></span><span>LuckyStar<br>1,000</span></div>
+<div class="seat seat4 active"><span class="avatar">😎<i class="timer"></i></span><span>You<br><b id="youBet">100</b></span><span class="you">YOUR TURN</span></div>
+<div class="hand" id="hand"><div class="card">A<span>♠</span></div><div class="card">K<span>♦</span></div><div class="card">Q<span>♣</span></div></div>
+</section></main>
+<div class="actions"><div class="left-actions"><button class="action" id="blind">BLIND</button><button class="action" id="seen">SEEN</button></div><div class="right-actions"><div class="bet"><button id="minus">−</button><strong id="betValue">100</strong><button id="plus">+</button></div><button class="action gold" id="chaal">CHAAL</button><button class="action red" id="pack">PACK</button></div></div>
+<div class="note">Practice table only · No real-money play or cash prizes</div>
+<script>
+const $=id=>document.getElementById(id);let balance=Number(localStorage.getItem('tpd_chips')||500000),pot=1000,bet=100,seen=false;
+function render(){$('balance').textContent=balance.toLocaleString('en-IN');$('pot').textContent=pot.toLocaleString('en-IN');$('betValue').textContent=bet;$('youBet').textContent=bet;localStorage.setItem('tpd_chips',String(balance))}
+$('back').onclick=()=>location.href='./lobby.html';$('minus').onclick=()=>{bet=Math.max(100,bet-100);render()};$('plus').onclick=()=>{bet=Math.min(10000,bet+100);render()};
+$('blind').onclick=()=>{seen=false;$('blind').classList.add('gold');$('seen').classList.remove('gold')};$('seen').onclick=()=>{seen=true;$('seen').classList.add('gold');$('blind').classList.remove('gold')};
+$('chaal').onclick=()=>{if(balance<bet){alert('Not enough practice chips');return}balance-=bet;pot+=bet;render();$('chaal').textContent='PLAYED ✓';setTimeout(()=>$('chaal').textContent='CHAAL',650)};
+$('pack').onclick=()=>{alert('You packed this practice hand. Returning to lobby.');location.href='./lobby.html'};render();
+</script>
+</body></html>
