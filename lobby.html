@@ -1456,6 +1456,53 @@
     }
     }
 
+
+    /* Frame.webp is the complete horizontal nameplate artwork; only portrait is circular */
+    .top-bar>.profile-banner{
+      position:relative!important;isolation:isolate!important;display:flex!important;align-items:center!important;
+      width:62%!important;max-width:62%!important;min-width:0!important;flex:0 1 62%!important;
+      aspect-ratio:3/1!important;height:auto!important;min-height:0!important;
+      padding:0 3% 0 29%!important;gap:10px!important;
+      border:0!important;border-radius:0!important;
+      background:transparent url("./assets/images/Frame.webp") center/100% 100% no-repeat!important;
+      box-shadow:none!important;overflow:visible!important;box-sizing:border-box!important;
+    }
+    .top-bar>.profile-banner:before,.top-bar>.profile-banner:after{content:none!important;display:none!important}
+    .top-bar #profileAvatarTap.profile-avatar-wrap{
+      position:absolute!important;z-index:4!important;left:5.1%!important;top:50%!important;
+      transform:translateY(-50%)!important;display:block!important;
+      width:58%!important;height:58%!important;min-width:0!important;min-height:0!important;
+      aspect-ratio:1/1!important;padding:0!important;flex:none!important;
+      border:0!important;border-radius:50%!important;overflow:hidden!important;
+      background:transparent!important;box-shadow:none!important;
+    }
+    .top-bar #profileAvatarTap .profile-avatar,.top-bar #profileAvatarTap #profileAvatarImage{
+      display:block!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;
+      border:0!important;border-radius:50%!important;object-fit:cover!important;overflow:hidden!important;
+      box-shadow:none!important;
+    }
+    .top-bar #profileAvatarTap:before,.top-bar #profileAvatarTap:after,
+    .top-bar #profileAvatarTap .badge-crown,.top-bar #profileAvatarTap .badge-ruby{display:none!important;content:none!important}
+    .top-bar>.profile-banner .profile-pill{position:relative!important;z-index:2!important;display:flex!important;flex:1 1 auto!important;min-width:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+    .top-bar>.profile-banner .profile-details{display:block!important;min-width:0!important;width:100%!important}
+    .top-bar>.profile-banner .profile-name-row{display:flex!important;align-items:center!important;gap:7px!important}
+    .top-bar>.profile-banner .profile-name-row:before{content:"★"!important;color:#fff1a0!important;font-size:20px!important;text-shadow:0 0 8px #ffb000!important}
+    .top-bar>.profile-banner .profile-name-row h4{color:#fff0a0!important;font:900 clamp(14px,2vw,28px)/1 Georgia,serif!important;letter-spacing:1px!important;text-shadow:0 2px 2px #530000,0 0 9px #ff9b00!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+    .top-bar>.profile-banner .profile-id-row{display:flex!important;color:#ffe7b0!important;font-size:10px!important;padding:4px 0 0!important;text-shadow:0 1px 2px #350000!important}
+    .top-bar>.profile-banner .profile-meta-row{display:flex!important;flex-wrap:wrap!important;gap:10px!important;margin-top:6px!important;color:#ffd66a!important;font:700 9px/1.2 Georgia,serif!important;text-shadow:0 1px 2px #350000!important}
+    .top-bar>.profile-banner .profile-meta-row span{white-space:nowrap!important}
+    @media(max-width:650px){
+      .top-bar{flex-direction:column!important;align-items:stretch!important;gap:5px!important}
+      .top-bar>.profile-banner{width:100%!important;max-width:100%!important;min-width:0!important;flex:0 0 auto!important;aspect-ratio:3/1!important;height:auto!important;min-height:0!important;padding:0 3% 0 29%!important}
+      .top-bar #profileAvatarTap.profile-avatar-wrap{width:58%!important;height:58%!important;left:5.1%!important}
+      .top-bar>.profile-banner .profile-name-row h4{font-size:clamp(12px,4vw,20px)!important;letter-spacing:0!important}
+      .top-bar>.profile-banner .profile-id-row{font-size:8px!important;padding-top:2px!important}
+      .top-bar>.profile-banner .profile-meta-row{gap:6px!important;margin-top:4px!important;font-size:8px!important}
+    }
+    @media(max-width:380px){
+      .top-bar>.profile-banner .profile-meta-row{gap:4px!important;font-size:7px!important}
+    }
+
 </style>
 </head>
 <body>
