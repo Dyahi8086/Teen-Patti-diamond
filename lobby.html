@@ -752,7 +752,7 @@
     @media(max-width:390px){.profile-avatar-wrap{width:52px!important;height:52px!important;flex-basis:52px!important}}
     /* In-game avatar gallery */
     .avatar-gallery-backdrop{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.76);backdrop-filter:blur(7px)}
-    .avatar-gallery-backdrop.open{display:flex}
+    .avatar-gallery-backdrop.open{display:flex!important}
     .avatar-gallery{width:min(92vw,430px);max-height:min(82vh,620px);overflow:auto;padding:18px;border:2px solid #e9b83e;border-radius:20px;background:linear-gradient(145deg,#062c20,#03170f 70%,#102b20);box-shadow:0 18px 55px #000b,inset 0 0 20px #d5a62b22}
     .avatar-gallery-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
     .avatar-gallery-head h3{font:900 18px Cinzel,serif;color:#ffe18a}
@@ -819,6 +819,47 @@
     </section>
   </div>
   <script>
+  (function(){
+    const files=['1000049125-512x512.png','1000049126-512x512.png','1000049370-512x512.png','1000049372-512x512.png','1000049373-512x512.png','1000049624-512x512.png'];
+    const root='./assets/images/';
+    const avatarButton=document.getElementById('profileAvatarTap');
+    const backdrop=document.getElementById('avatarGalleryBackdrop');
+    const grid=document.getElementById('avatarGalleryGrid');
+    const closeButton=document.getElementById('closeAvatarGallery');
+    const currentImage=document.getElementById('profileAvatarImage');
+    if(!avatarButton||!backdrop||!grid||!closeButton||!currentImage){console.error('Avatar picker: required element missing');return;}
+    const saved=localStorage.getItem('tpd_profile_avatar');
+    if(saved&&files.some(f=>root+f===saved))currentImage.src=saved;
+    function hide(){backdrop.classList.remove('open');backdrop.style.display='none';backdrop.setAttribute('aria-hidden','true');}
+    function show(){
+      grid.replaceChildren();
+      files.forEach(file=>{
+        const src=root+file;
+        const choice=document.createElement('button');
+        choice.type='button';choice.className='avatar-choice';
+        if(currentImage.getAttribute('src')===src)choice.classList.add('selected');
+        const photo=document.createElement('img');photo.src=src;photo.alt='Avatar';photo.onerror=()=>{choice.hidden=true;};
+        choice.appendChild(photo);
+        choice.addEventListener('click',()=>{
+          currentImage.src=src;
+          localStorage.setItem('tpd_profile_avatar',src);
+          hide();
+        });
+        grid.appendChild(choice);
+      });
+      backdrop.style.display='flex';
+      backdrop.classList.add('open');
+      backdrop.setAttribute('aria-hidden','false');
+    }
+    avatarButton.addEventListener('click',function(event){event.preventDefault();event.stopImmediatePropagation();show();},true);
+    avatarButton.addEventListener('touchend',function(event){event.preventDefault();show();},{passive:false});
+    closeButton.addEventListener('click',hide);
+    backdrop.addEventListener('click',event=>{if(event.target===backdrop)hide();});
+    document.addEventListener('keydown',event=>{if(event.key==='Escape')hide();});
+    window.openInGameAvatarGallery=show;
+  })();
+  </script>
+  <script>
     const config=window.TPD_SUPABASE_CONFIG||{};
     const configured=!!(config.url&&config.publishableKey&&!String(config.url).includes('YOUR_')&&!String(config.publishableKey).includes('YOUR_'));
     const auth=configured&&window.supabase?window.supabase.createClient(config.url,config.publishableKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
@@ -852,41 +893,8 @@
     $('missionsBtn').addEventListener('click',()=>feature('Daily Missions','Practice missions are coming soon.'));
     $('leaderboardBtn').addEventListener('click',()=>feature('Global Leaderboard','Friendly leaderboard is coming soon.'));
     $('saveBtn').addEventListener('click',()=>feature('Save Progress','Your sign-in is active. Account linking options are coming soon.'));
-    // In-game avatar picker: install early and listen in capture phase for reliable mobile taps.
-    (function(){
-      const frame=$('profileAvatarTap'),img=$('profileAvatarImage'),backdrop=$('avatarGalleryBackdrop');
-      const grid=$('avatarGalleryGrid'),close=$('closeAvatarGallery');
-      if(!frame||!img||!backdrop||!grid||!close){console.error('Avatar gallery elements missing');return}
-      const avatars=['1000049125-512x512.png','1000049126-512x512.png','1000049370-512x512.png','1000049372-512x512.png','1000049373-512x512.png','1000049624-512x512.png'].map(x=>'./assets/images/'+x);
-      let opened=false;
-      const saved=localStorage.getItem('tpd_profile_avatar');
-      if(saved&&avatars.includes(saved))img.src=saved;
-      function closeGallery(){opened=false;backdrop.classList.remove('open');backdrop.setAttribute('aria-hidden','true')}
-      function openGallery(){
-        grid.innerHTML='';
-        avatars.forEach(src=>{
-          const b=document.createElement('button');b.type='button';b.className='avatar-choice'+(img.getAttribute('src')===src?' selected':'');
-          const p=document.createElement('img');p.src=src;p.alt='Game avatar';b.appendChild(p);
-          b.addEventListener('click',()=>{
-            img.src=src;localStorage.setItem('tpd_profile_avatar',src);
-            grid.querySelectorAll('.avatar-choice').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');
-            closeGallery();
-          });
-          grid.appendChild(b);
-        });
-        opened=true;backdrop.classList.add('open');backdrop.setAttribute('aria-hidden','false');
-      }
-      // Capture the tap before any other lobby handler can intercept it.
-      document.addEventListener('click',e=>{
-        if(e.target.closest&&e.target.closest('#profileAvatarTap')){e.preventDefault();e.stopPropagation();openGallery()}
-      },true);
-      frame.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGallery()}});
-      close.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();closeGallery()});
-      backdrop.addEventListener('click',e=>{if(e.target===backdrop)closeGallery()});
-      document.addEventListener('keydown',e=>{if(e.key==='Escape'&&opened)closeGallery()});
-    })();
     updateCurrency();initPlayer();
-    if('serviceWorker'in navigator){let reloading=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)return;reloading=true;location.reload()});window.addEventListener('load',async()=>{try{const reg=await navigator.serviceWorker.register('./sw.js?v=41',{updateViaCache:'none'});await reg.update();if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}catch(e){console.warn('Service worker update check failed',e)}})}
+    if('serviceWorker'in navigator){let reloading=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)return;reloading=true;location.reload()});window.addEventListener('load',async()=>{try{const reg=await navigator.serviceWorker.register('./sw.js?v=42',{updateViaCache:'none'});await reg.update();if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}catch(e){console.warn('Service worker update check failed',e)}})}
   </script>
 </body>
 </html>
