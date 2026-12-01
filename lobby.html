@@ -744,10 +744,10 @@
     /* Player avatar image: keep the existing circular gold frame unchanged */
     /* Clean circular avatar: remove the old glass reflection that caused the white strip */
     .profile-avatar-wrap::before{display:none!important;content:none!important}
-    .profile-avatar-wrap{display:block!important;box-sizing:border-box!important;width:66px!important;height:66px!important;flex:0 0 66px!important;transform:translateY(5px);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+    .profile-avatar-wrap{display:block!important;appearance:none!important;-webkit-appearance:none!important;border:0!important;outline:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;margin:0!important;box-sizing:border-box!important;width:66px!important;height:66px!important;flex:0 0 66px!important;transform:translateY(5px);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
     .profile-avatar{width:100%!important;height:100%!important;overflow:hidden!important;border-radius:50%!important;background:#061b13!important}
     .profile-avatar img{width:100%!important;height:100%!important;display:block!important;object-fit:cover!important;object-position:center 58%!important;border-radius:50%!important;transform:none!important;pointer-events:none!important}
-    .profile-avatar-wrap:focus-visible{outline:2px solid #fff2a1;outline-offset:4px}
+    .profile-avatar-wrap:focus-visible{outline:none!important;box-shadow:none!important}
     @media(max-width:650px){.profile-avatar-wrap{width:58px!important;height:58px!important;flex-basis:58px!important}}
     @media(max-width:390px){.profile-avatar-wrap{width:52px!important;height:52px!important;flex-basis:52px!important}}
     /* In-game avatar gallery */
