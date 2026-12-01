@@ -1294,6 +1294,107 @@
       .icon-btn{width:22px!important;height:22px!important;font-size:10px!important}
     }
 
+
+    /* Final profile HUD: ruby-red center, silver chamfered frame, round avatar */
+    .profile-banner{
+      isolation:isolate!important;position:relative!important;
+      display:flex!important;align-items:center!important;
+      width:430px!important;max-width:calc(100vw - 250px)!important;
+      height:126px!important;min-height:126px!important;
+      flex:0 1 430px!important;gap:16px!important;
+      padding:12px 20px 12px 24px!important;
+      border:0!important;border-radius:0!important;
+      background:transparent!important;box-shadow:none!important;overflow:visible!important;
+    }
+    .profile-banner:before{
+      content:""!important;position:absolute!important;z-index:-2!important;
+      inset:8px 0 3px 0!important;
+      border:7px solid transparent!important;
+      background:
+        linear-gradient(110deg,#8d0000 0%,#d20b0b 22%,#690000 54%,#b80000 100%) padding-box,
+        linear-gradient(145deg,#ffffff 0%,#8e969e 12%,#f7fbff 24%,#737b83 39%,#f5f7fa 53%,#777f87 68%,#ffffff 82%,#70777e 100%) border-box!important;
+      clip-path:polygon(0 24%,7% 0,93% 0,100% 24%,100% 76%,93% 100%,7% 100%,0 76%)!important;
+      box-shadow:inset 0 0 18px #ff292966,0 0 10px #000b!important;
+    }
+    .profile-banner:after{
+      content:"♛"!important;position:absolute!important;z-index:4!important;
+      left:34px!important;top:-8px!important;right:auto!important;
+      width:76px!important;height:42px!important;
+      display:grid!important;place-items:center!important;
+      color:#ffc928!important;font:900 49px/1 Georgia,serif!important;
+      text-shadow:0 1px 0 #fff6a5,0 3px 0 #793000,0 0 9px #ff6a00!important;
+      background:transparent!important;border:0!important;box-shadow:none!important;
+      transform:none!important;writing-mode:horizontal-tb!important;letter-spacing:0!important;
+      pointer-events:none!important;
+    }
+    #profileAvatarTap.profile-avatar-wrap{
+      position:relative!important;z-index:2!important;
+      width:91px!important;height:91px!important;
+      min-width:91px!important;min-height:91px!important;flex:0 0 91px!important;
+      padding:5px!important;border:5px solid transparent!important;border-radius:50%!important;
+      background:
+        linear-gradient(#520000,#8f0000) padding-box,
+        linear-gradient(145deg,#fff,#858c93 22%,#f8fbff 43%,#737b83 67%,#fff 85%,#777) border-box!important;
+      box-shadow:0 0 0 2px #650000,0 0 12px #ffae36!important;overflow:hidden!important;
+    }
+    #profileAvatarTap .profile-avatar,#profileAvatarTap #profileAvatarImage{
+      display:block!important;width:100%!important;height:100%!important;
+      min-width:0!important;min-height:0!important;border-radius:50%!important;
+      object-fit:cover!important;overflow:hidden!important;
+    }
+    #profileAvatarTap:after{
+      content:"67"!important;position:absolute!important;right:0!important;bottom:0!important;
+      z-index:5!important;padding:1px 5px!important;border-radius:8px!important;
+      color:#fff!important;background:linear-gradient(#555,#111)!important;
+      border:1px solid #d9dde2!important;font:800 12px/15px Arial,sans-serif!important;
+      text-shadow:0 1px 2px #000!important;
+    }
+    .profile-banner .profile-pill{display:flex!important;flex:1 1 auto!important;min-width:0!important}
+    .profile-banner .profile-details{display:block!important;min-width:0!important}
+    .profile-banner .profile-name-row{
+      display:flex!important;align-items:center!important;gap:8px!important;
+      border:0!important;padding:0!important;max-width:100%!important;
+    }
+    .profile-banner .profile-name-row:before{
+      content:"★"!important;color:#fff!important;font-size:25px!important;
+      text-shadow:0 0 7px #fff!important;flex:0 0 auto!important;
+    }
+    .profile-banner .profile-name-row h4{
+      display:block!important;color:#fff!important;
+      font:800 clamp(14px,2vw,23px) Arial,sans-serif!important;
+      letter-spacing:1px!important;text-shadow:0 2px 4px #300!important;
+      white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+    }
+    .profile-banner .profile-id-row{
+      display:flex!important;color:#ffe2e2!important;font-size:11px!important;
+      padding:4px 0 0!important;gap:7px!important;
+    }
+    .profile-banner .profile-id-row b{color:#fff!important}
+    .profile-banner .copy-id{display:none!important}
+    .profile-banner .mini-xp,.profile-banner .mini-rank{display:none!important}
+    @media(max-width:900px){
+      .profile-banner{width:390px!important;max-width:calc(100vw - 210px)!important;height:112px!important;min-height:112px!important;gap:10px!important;padding:10px 14px 10px 18px!important}
+      .profile-banner:after{left:25px!important;top:-7px!important;font-size:40px!important}
+      #profileAvatarTap.profile-avatar-wrap{width:78px!important;height:78px!important;min-width:78px!important;min-height:78px!important;flex-basis:78px!important}
+    }
+    @media(max-width:650px){
+      .top-bar{flex-wrap:nowrap!important;gap:4px!important;padding:6px!important}
+      .profile-banner{width:55%!important;max-width:55%!important;flex:0 1 55%!important;height:84px!important;min-height:84px!important;gap:7px!important;padding:8px 9px 7px 12px!important}
+      .profile-banner:before{inset:8px 0 3px!important;border-width:5px!important}
+      .profile-banner:after{left:17px!important;top:-5px!important;width:48px!important;height:27px!important;font-size:29px!important}
+      #profileAvatarTap.profile-avatar-wrap{width:58px!important;height:58px!important;min-width:58px!important;min-height:58px!important;flex-basis:58px!important;padding:3px!important;border-width:3px!important}
+      #profileAvatarTap:after{font-size:9px!important;line-height:12px!important;padding:0 4px!important}
+      .profile-banner .profile-name-row{gap:4px!important}
+      .profile-banner .profile-name-row:before{font-size:15px!important}
+      .profile-banner .profile-name-row h4{font-size:11px!important;letter-spacing:0!important}
+      .profile-banner .profile-id-row{font-size:8px!important;padding-top:2px!important}
+    }
+    @media(max-width:380px){
+      .profile-banner{width:53%!important;max-width:53%!important;flex-basis:53%!important;gap:5px!important;padding-left:9px!important}
+      #profileAvatarTap.profile-avatar-wrap{width:50px!important;height:50px!important;min-width:50px!important;min-height:50px!important;flex-basis:50px!important}
+      .profile-banner .profile-name-row h4{font-size:10px!important}
+    }
+
 </style>
 </head>
 <body>
