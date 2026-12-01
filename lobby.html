@@ -1507,6 +1507,58 @@
       .top-bar>.profile-banner .profile-meta-row{gap:4px!important;font-size:7px!important}
     }
 
+
+    /* Compact profile header: keep the nameplate slim and the portrait restrained */
+    .top-bar{
+      display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+      align-items:center!important;justify-content:space-between!important;
+      gap:12px!important;padding:8px 14px!important;min-height:0!important;height:auto!important;
+    }
+    .top-bar>.profile-banner{
+      width:56%!important;max-width:760px!important;min-width:0!important;flex:0 1 56%!important;
+      height:154px!important;min-height:154px!important;aspect-ratio:auto!important;
+      padding:0 3% 0 29%!important;gap:8px!important;
+      border:0!important;border-radius:0!important;
+      background:transparent url("./assets/images/Frame.webp") center/100% 100% no-repeat!important;
+      box-shadow:none!important;overflow:visible!important;
+    }
+    .top-bar #profileAvatarTap.profile-avatar-wrap{
+      left:5.2%!important;top:50%!important;transform:translateY(-50%)!important;
+      width:82px!important;height:82px!important;min-width:82px!important;min-height:82px!important;
+      padding:0!important;border:0!important;border-radius:50%!important;overflow:hidden!important;
+      background:transparent!important;box-shadow:none!important;
+    }
+    .top-bar #profileAvatarTap .profile-avatar,.top-bar #profileAvatarTap #profileAvatarImage{
+      width:100%!important;height:100%!important;border:0!important;border-radius:50%!important;
+      object-fit:cover!important;object-position:center!important;overflow:hidden!important;
+    }
+    .top-bar>.profile-banner .profile-name-row h4{font-size:clamp(13px,1.7vw,23px)!important}
+    .top-bar>.profile-banner .profile-id-row{font-size:9px!important;padding-top:3px!important}
+    .top-bar>.profile-banner .profile-meta-row{font-size:8px!important;gap:7px!important;margin-top:4px!important}
+    .top-bar>.top-right-group{
+      display:flex!important;flex:1 1 40%!important;width:auto!important;max-width:none!important;
+      min-width:0!important;justify-content:flex-end!important;gap:6px!important;
+    }
+    @media(max-width:650px){
+      .top-bar{flex-direction:column!important;align-items:stretch!important;gap:4px!important;padding:5px!important}
+      .top-bar>.profile-banner{
+        width:100%!important;max-width:100%!important;flex:0 0 auto!important;
+        height:104px!important;min-height:104px!important;aspect-ratio:auto!important;
+        padding:0 3% 0 29%!important;
+      }
+      .top-bar #profileAvatarTap.profile-avatar-wrap{
+        width:62px!important;height:62px!important;min-width:62px!important;min-height:62px!important;
+      }
+      .top-bar>.top-right-group{width:100%!important;max-width:100%!important;flex:0 0 auto!important;justify-content:space-between!important}
+      .top-bar>.profile-banner .profile-name-row h4{font-size:clamp(12px,3.5vw,18px)!important}
+      .top-bar>.profile-banner .profile-id-row{font-size:8px!important}
+      .top-bar>.profile-banner .profile-meta-row{font-size:7px!important;gap:5px!important}
+    }
+    @media(max-width:380px){
+      .top-bar>.profile-banner{height:92px!important;min-height:92px!important}
+      .top-bar #profileAvatarTap.profile-avatar-wrap{width:54px!important;height:54px!important;min-width:54px!important;min-height:54px!important}
+    }
+
 </style>
 </head>
 <body>
