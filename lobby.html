@@ -1059,6 +1059,38 @@
     /* Hide player name text beside the round avatar */
     .profile-name-row{display:none!important}
 
+
+
+/* Premium royal-purple glass lobby refresh */
+:root{--bg-deep:#0d041a;--bg-purple:#1a0933;--gold-light:#ffe7a0;--gold-main:#ffd700;--gold-dark:#b8860b;--glass-bg:rgba(35,15,65,.75);--glass-border:rgba(255,215,0,.4)}
+body{background:linear-gradient(135deg,#1a0933 0%,#120624 48%,#0d041a 100%)!important;background-color:#0d041a!important}
+.bg-glow{background:radial-gradient(circle,rgba(255,215,0,.09),transparent 70%)!important}
+.top-bar{background:rgba(13,4,26,.58)!important;border-bottom:1px solid rgba(255,215,0,.12)}
+.profile-banner{background:rgba(35,15,65,.75)!important;border:1px solid rgba(255,215,0,.4)!important;border-radius:22px!important;box-shadow:none!important;padding:7px 10px!important}
+.profile-banner:before{display:none!important}
+#profileAvatarTap.profile-avatar-wrap{border:2px solid #b8860b!important;background:linear-gradient(135deg,#ffd700,#b8860b)!important;padding:2px!important}
+.profile-name-row{display:flex!important;align-items:center!important;gap:7px!important;border:0!important;padding:0!important}
+.profile-name-row h4{display:block!important;color:#fff!important;font:700 13px Poppins,sans-serif!important;max-width:115px!important}
+.vip-level-pill{display:inline-flex;align-items:center;padding:3px 7px;border-radius:20px;background:linear-gradient(135deg,#ffd700,#b8860b);color:#24103b;font-size:9px;font-weight:900;white-space:nowrap}
+.profile-id-row,.mini-xp,.mini-rank,.profile-level{display:none!important}
+.top-currency{background:rgba(35,15,65,.75)!important;border:1px solid rgba(255,215,0,.4)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.icon-btn,.dock-btn,.side-card,.modal-box{background:rgba(35,15,65,.75)!important;border:1px solid rgba(255,215,0,.4)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:none!important}
+.vip-btn,.free-ad-btn{background:linear-gradient(135deg,#ffd700,#b8860b)!important;color:#211035!important;border:1px solid #ffe7a0!important;box-shadow:0 4px 14px rgba(255,215,0,.22)!important}
+.center-stage{max-width:1500px!important}
+.modes-container.event-games{display:flex!important;flex-wrap:nowrap!important;gap:clamp(8px,1.5vw,22px)!important;justify-content:center!important;overflow:visible!important}
+.modes-container.event-games .event-game-card{position:relative!important;width:clamp(145px,20vw,250px)!important;height:clamp(175px,27vw,280px)!important;max-width:250px!important;flex:1 1 0!important;border:1px solid rgba(255,215,0,.55)!important;border-radius:20px!important;overflow:hidden!important;background:rgba(35,15,65,.75)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 12px 26px rgba(0,0,0,.3)!important;transition:transform .18s ease,box-shadow .18s ease!important}
+.event-game-card img{width:100%!important;height:100%!important;object-fit:cover!important}
+.event-game-card:after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(10,3,24,.92));pointer-events:none}
+.mode-title{position:absolute;z-index:2;bottom:12px;left:4px;right:4px;color:#fff;font-size:clamp(11px,1.3vw,16px);font-weight:800;letter-spacing:.6px;text-align:center;text-shadow:0 2px 5px #000}
+.event-game-card:active,.dock-btn:active,.icon-btn:active,.play-now-btn:active{transform:scale(.95)!important}
+.side-mode{opacity:.88}
+.bottom-bar{background:rgba(13,4,26,.65)!important;border-top:1px solid rgba(255,215,0,.12)}
+.play-now-btn{min-width:170px;justify-content:center;font-weight:900;letter-spacing:1px;animation:playGlow 2.3s ease-in-out infinite}
+@keyframes playGlow{50%{box-shadow:0 0 22px rgba(255,215,0,.5)!important}}
+@media(max-width:900px){.top-bar{flex-wrap:nowrap!important}.top-right-group{gap:5px!important}.top-currency-group{gap:4px!important}.top-currency{min-width:78px!important}.modes-container.event-games .event-game-card{height:clamp(150px,28vw,220px)!important}}
+@media(max-width:650px){.top-bar{flex-wrap:wrap!important;justify-content:space-between!important}.profile-banner{width:auto!important;max-width:48%!important;flex:1 1 42%!important}.profile-name-row h4{font-size:10px!important;max-width:72px!important}.top-right-group{flex:1 1 48%!important;min-width:0!important}.top-currency-group{justify-content:flex-end!important}.top-currency{min-width:65px!important;padding:3px 5px!important}.top-actions{justify-content:flex-end!important}.icon-btn{width:27px!important;height:27px!important;font-size:11px!important}.center-stage{padding:10px 8px!important}.modes-container.event-games{flex-wrap:wrap!important;max-width:560px!important}.modes-container.event-games .event-game-card{flex:1 1 calc(33.333% - 10px)!important;width:calc(33.333% - 10px)!important;height:clamp(135px,32vw,185px)!important;max-width:none!important}.event-game-card.side-mode{display:none!important}.bottom-bar{justify-content:space-between!important;gap:6px!important}.dock-items{gap:5px!important}.dock-btn{font-size:9px!important;padding:6px 7px!important}.play-now-btn{min-width:112px!important;font-size:10px!important;padding:8px!important}}
+@media(prefers-reduced-motion:reduce){.play-now-btn{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -1068,7 +1100,7 @@
       <button class="profile-avatar-wrap" id="profileAvatarTap" type="button" aria-label="Choose an in-game avatar"><div class="profile-avatar" aria-label="Player avatar"><img id="profileAvatarImage" src="./assets/images/1000049624-512x512.png" alt="Player avatar"></div></button>
       <div class="profile-pill">
         <div class="profile-details">
-          <div class="profile-name-row"><h4 id="playerName" aria-label="Player name"></h4></div>
+          <div class="profile-name-row"><h4 id="playerName" aria-label="Player name">PLAYER</h4><span class="vip-level-pill">VIP 1</span></div>
           <div class="profile-id-row"><span>ID: <b id="playerId">123456789</b></span><button class="copy-id" id="copyIdBtn" type="button" aria-label="Copy player ID">⧉</button></div>
           
         </div>
@@ -1079,31 +1111,27 @@
         <div class="top-currency"><span class="currency-symbol">🪙</span><strong id="chipsDisplay">500,000</strong><button class="balance-add" id="addChips" type="button" aria-label="Add chips">+</button></div>
         <div class="top-currency"><span class="currency-symbol">💎</span><strong id="diamondsDisplay">50</strong><button class="balance-add" id="addDiamonds" type="button" aria-label="Add diamonds">+</button></div>
       </div>
-      <div class="top-actions"><button class="vip-btn" id="vipBtn">👑 VIP PASS</button><button class="icon-btn" id="settingsBtn" aria-label="Settings">⚙️</button><button class="icon-btn" id="logoutBtn" aria-label="Log out">↪</button></div>
+      <div class="top-actions"><button class="icon-btn" id="spinBtn" aria-label="Daily Bonus" title="Daily Bonus">🎁</button><button class="icon-btn" id="leaderboardBtn" aria-label="Leaderboard" title="Leaderboard">🏆</button><button class="icon-btn" id="shopBtn" aria-label="Shop" title="Shop">🛍️</button><button class="icon-btn" id="settingsBtn" aria-label="Settings">⚙️</button><button class="icon-btn" id="logoutBtn" aria-label="Log out">↪</button></div>
     </div>
   </header>
   <main class="center-stage">
     <div class="left-widgets">
-      <button class="side-card" id="spinBtn"><span class="emoji">🎡</span><p>Daily Spin</p></button>
-      <button class="side-card" id="rankBtn"><span class="emoji">🏆</span><p>Rank #14</p></button>
+      
     </div>
     <section class="modes-container event-games" aria-label="Game modes">
-      <button class="event-game-card" id="classicBtn" aria-label="Teen Patti"><img src="./assets/images/teen-patti-event-frame.webp?v=3" alt="Teen Patti" loading="eager"></button>
-      <button class="event-game-card" id="privateBtn" aria-label="Rummy"><img src="./assets/images/rummy-event-frame.webp?v=3" alt="Rummy" loading="eager"></button>
-      <button class="event-game-card" id="pokerBtn" aria-label="Poker"><img src="./assets/images/poker-event-frame.webp?v=3" alt="Poker" loading="lazy"></button>
-      <button class="event-game-card" id="jokerBtn" aria-label="Joker"><img src="./assets/images/joker-event-frame.webp?v=3" alt="Joker" loading="lazy"></button>
-      <button class="event-game-card" id="noLimitBtn" aria-label="No Limit"><img src="./assets/images/no-limit-event-frame.webp?v=3" alt="No Limit" loading="lazy"></button>
-      <button class="event-game-card" id="blindBtn" aria-label="Blind"><img src="./assets/images/blind-event-frame.webp?v=3" alt="Blind" loading="lazy"></button>
-      <button class="event-game-card" id="andarBaharBtn" aria-label="Andar Bahar"><img src="./assets/images/andar-bahar-event-frame.webp?v=3" alt="Andar Bahar" loading="lazy"></button>
+      <button class="event-game-card" id="classicBtn" aria-label="Teen Patti"><img src="./assets/images/teen-patti-event-frame.webp?v=3" alt="Teen Patti" loading="eager"><span class="mode-title">TEEN PATTI</span></button>
+      <button class="event-game-card" id="privateBtn" aria-label="Rummy"><img src="./assets/images/rummy-event-frame.webp?v=3" alt="Rummy" loading="eager"><span class="mode-title">RUMMY</span></button>
+      <button class="event-game-card" id="jokerBtn" aria-label="Joker Mode"><img src="./assets/images/joker-event-frame.webp?v=3" alt="Joker Mode" loading="lazy"><span class="mode-title">JOKER MODE</span></button>
+      <button class="event-game-card side-mode" id="andarBaharBtn" aria-label="Andar Bahar"><img src="./assets/images/andar-bahar-event-frame.webp?v=3" alt="Andar Bahar" loading="lazy"><span class="mode-title">ANDAR BAHAR</span></button>
     </section>
   </main>
   <footer class="bottom-bar">
     <nav class="dock-items" aria-label="Lobby shortcuts">
-      <button class="dock-btn" id="missionsBtn"><span class="notif-dot"></span><span class="ico">🎯</span>Missions</button>
-      <button class="dock-btn" id="leaderboardBtn"><span class="ico">📊</span>Leaderboard</button>
-      <button class="dock-btn" id="saveBtn"><span class="ico">🔗</span>Save Progress</button>
+      <button class="dock-btn" id="missionsBtn"><span class="ico">👥</span>Friends / Social</button>
+      <button class="dock-btn" id="vipBtn"><span class="ico">👑</span>VIP Pass</button>
+      <button class="dock-btn" id="saveBtn"><span class="ico">🎉</span>Events</button>
     </nav>
-    <button class="free-ad-btn" id="freeChipsBtn">🎬 +50,000 Free Chips</button>
+    <button class="free-ad-btn play-now-btn" id="freeChipsBtn">▶ PLAY NOW</button>
   </footer>
   <div class="modal-overlay" id="customModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-box"><h2 id="modalTitle">Title</h2><p id="modalBody">Message</p><button class="modal-close" id="modalClose">AWESOME</button></div>
@@ -1177,16 +1205,19 @@
     $('addDiamonds').addEventListener('click',()=>feature('Diamond Collection','Diamonds are currently display-only practice points.'));
     $('vipBtn').addEventListener('click',()=>feature('Royal Diamond Pass','VIP cosmetic rewards are planned for a future update.'));
     $('settingsBtn').addEventListener('click',()=>feature('Settings','Sound and appearance settings are coming soon.'));
+    $('shopBtn').addEventListener('click',()=>feature('Shop','Cosmetic shop is coming soon.'));
+    $('rankBtn')?.addEventListener('click',()=>feature('Weekly League','Friendly rankings are coming soon.'));
     $('logoutBtn').addEventListener('click',async()=>{if(auth)await auth.auth.signOut();location.replace('./login.html?v=39')});
     $('spinBtn').addEventListener('click',claimDailySpin);
     $('rankBtn').addEventListener('click',()=>feature('Weekly League','Friendly rankings are coming soon.'));
-    $('classicBtn').addEventListener('click',()=>openSoon('Classic Teen Patti'));
+    $('classicBtn').addEventListener('click',()=>location.href='./game.html');
     $('privateBtn').addEventListener('click',()=>openSoon('Rummy'));
     $('pokerBtn').addEventListener('click',()=>openSoon('Poker'));
-    $('jokerBtn').addEventListener('click',()=>openSoon('Joker'));
+    $('jokerBtn').addEventListener('click',()=>openSoon('Joker Mode'));
     $('noLimitBtn').addEventListener('click',()=>openSoon('No Limit'));
     $('blindBtn').addEventListener('click',()=>openSoon('Blind'));
     $('andarBaharBtn').addEventListener('click',()=>openSoon('Andar Bahar'));
+    $('freeChipsBtn').removeEventListener('click',claimFreeChips);$('freeChipsBtn').addEventListener('click',()=>location.href='./game.html');
     $('missionsBtn').addEventListener('click',()=>feature('Daily Missions','Practice missions are coming soon.'));
     $('leaderboardBtn').addEventListener('click',()=>feature('Global Leaderboard','Friendly leaderboard is coming soon.'));
     $('saveBtn').addEventListener('click',()=>feature('Save Progress','Your sign-in is active. Account linking options are coming soon.'));
