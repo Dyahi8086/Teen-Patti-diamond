@@ -706,15 +706,22 @@
     }
 
 
-    /* Smooth emerald background — remove dark vignette / black patch gradients */
+    /* Premium midnight casino background — layered navy, royal violet and subtle teal */
     html,body{
-      background:#06452f!important;
-      background-image:linear-gradient(135deg,#075337 0%,#064b30 48%,#075638 100%)!important;
-      background-attachment:scroll!important;
+      background-color:#070b1b!important;
+      background-image:
+        radial-gradient(ellipse at 50% 0%,rgba(92,54,166,.34) 0%,transparent 43%),
+        radial-gradient(ellipse at 4% 48%,rgba(0,116,133,.16) 0%,transparent 38%),
+        radial-gradient(ellipse at 96% 58%,rgba(111,58,142,.16) 0%,transparent 40%),
+        radial-gradient(ellipse at 50% 100%,rgba(16,49,91,.24) 0%,transparent 48%),
+        linear-gradient(135deg,#070b1b 0%,#11132d 46%,#090d20 100%)!important;
+      background-attachment:fixed!important;
+      background-repeat:no-repeat!important;
+      background-size:cover!important;
     }
     body::before,body::after{background-image:none!important;box-shadow:none!important}
     .bg-glow{display:none!important}
-    .top-bar{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter: none!important} /* Complete flat finish across the entire lobby: no clay/neumorphic/glossy inset effects */ .profile-banner,.profile-pill,.xp-row,.mini-xp,.profile-avatar-wrap, .profile-avatar,.profile-level,.side-card,.event-game-card, .currency-pill,.dock-btn,.free-ad-btn,.icon-btn,.vip-btn, .modal-box,.avatar-gallery,.avatar-choice,.add-btn,.edit-profile,.copy-id{ box-shadow:none!important;
+    .top-bar{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important} /* Complete flat finish across the entire lobby: no clay/neumorphic/glossy inset effects */ .profile-banner,.profile-pill,.xp-row,.mini-xp,.profile-avatar-wrap, .profile-avatar,.profile-level,.side-card,.event-game-card, .currency-pill,.dock-btn,.free-ad-btn,.icon-btn,.vip-btn, .modal-box,.avatar-gallery,.avatar-choice,.add-btn,.edit-profile,.copy-id{ box-shadow:none!important;
       filter:none!important;
       transform:none!important;
       text-shadow:none!important;
