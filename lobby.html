@@ -742,19 +742,21 @@
 
   
     /* Player avatar image: keep the existing circular gold frame unchanged */
-    .profile-avatar img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 58%;border-radius:50%;transform:translateY(2px) scale(1.06);}
-    /* Larger, slightly lower, tappable profile photo */
-    .profile-avatar-wrap{width:64px!important;height:64px!important;flex:0 0 64px!important;transform:translateY(4px);cursor:pointer;touch-action:manipulation}
+    /* Clean circular avatar: remove the old glass reflection that caused the white strip */
+    .profile-avatar-wrap::before{display:none!important;content:none!important}
+    .profile-avatar-wrap{display:block!important;box-sizing:border-box!important;width:66px!important;height:66px!important;flex:0 0 66px!important;transform:translateY(5px);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+    .profile-avatar{width:100%!important;height:100%!important;overflow:hidden!important;border-radius:50%!important;background:#061b13!important}
+    .profile-avatar img{width:100%!important;height:100%!important;display:block!important;object-fit:cover!important;object-position:center 58%!important;border-radius:50%!important;transform:none!important;pointer-events:none!important}
     .profile-avatar-wrap:focus-visible{outline:2px solid #fff2a1;outline-offset:4px}
-    @media(max-width:650px){.profile-avatar-wrap{width:55px!important;height:55px!important;flex-basis:55px!important}}
-    @media(max-width:390px){.profile-avatar-wrap{width:49px!important;height:49px!important;flex-basis:49px!important}}
+    @media(max-width:650px){.profile-avatar-wrap{width:58px!important;height:58px!important;flex-basis:58px!important}}
+    @media(max-width:390px){.profile-avatar-wrap{width:52px!important;height:52px!important;flex-basis:52px!important}}
   </style>
 </head>
 <body>
   <div class="bg-glow" aria-hidden="true"></div>
   <header class="top-bar">
     <section class="profile-banner" aria-label="Player profile">
-      <div class="profile-avatar-wrap" id="profileAvatarTap" role="button" tabindex="0" aria-label="Choose profile photo"><div class="profile-avatar" aria-label="Player avatar"><img id="profileAvatarImage" src="./assets/images/1000049624-512x512.png" alt="Player avatar"></div><span class="profile-level">LV 5</span><input id="profileAvatarInput" type="file" accept="image/*" hidden></div>
+      <label class="profile-avatar-wrap" id="profileAvatarTap" for="profileAvatarInput" aria-label="Tap to choose profile photo"><div class="profile-avatar" aria-label="Player avatar"><img id="profileAvatarImage" src="./assets/images/1000049624-512x512.png" alt="Player avatar"></div><span class="profile-level">LV 5</span><input id="profileAvatarInput" type="file" accept="image/*" hidden></label>
       <div class="profile-pill">
         <div class="profile-details">
           <div class="profile-name-row"><span class="profile-star">★</span><h4 id="playerName">DEMO PLAYER</h4><button class="edit-profile" id="editProfileBtn" aria-label="Edit profile">✎</button></div>
@@ -831,9 +833,7 @@
       const frame=$('profileAvatarTap'),input=$('profileAvatarInput'),img=$('profileAvatarImage');
       if(!frame||!input||!img)return;
       try{const saved=localStorage.getItem('tpd_profile_avatar');if(saved)img.src=saved}catch(e){console.warn('Saved avatar could not be loaded',e)}
-      const openPicker=()=>input.click();
-      frame.addEventListener('click',e=>{if(e.target!==input)openPicker()});
-      frame.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPicker()}});
+      // The label's native for= link opens Android's image picker on tap.
       input.addEventListener('change',()=>{
         const file=input.files&&input.files[0];if(!file)return;
         if(!file.type.startsWith('image/')){modal('Invalid Photo','Please choose an image file.');input.value='';return}
@@ -842,6 +842,7 @@
         reader.onload=()=>{if(typeof reader.result!=='string')return;img.src=reader.result;try{localStorage.setItem('tpd_profile_avatar',reader.result)}catch(e){modal('Storage Full','This photo could not be saved on this device. Try a smaller image.')}};
         reader.onerror=()=>modal('Photo Error','Could not read this image. Please try another one.');
         reader.readAsDataURL(file);
+        input.value='';
       });
     })();
     updateCurrency();initPlayer();
