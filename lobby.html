@@ -1641,6 +1641,69 @@
       .profile-banner .profile-name-row h4{font-size:12px!important}
     }
 
+
+    /* Mobile header repair: keep the whole gold profile frame visible */
+    .top-bar{overflow:visible!important;align-items:center!important}
+    .profile-banner{
+      position:relative!important;isolation:isolate!important;
+      overflow:visible!important;box-sizing:border-box!important;
+    }
+    .profile-banner:before{
+      z-index:0!important;pointer-events:none!important;
+      inset:18px 0 4px 0!important;
+      border:12px solid transparent!important;
+      background:
+        linear-gradient(105deg,#650000 0%,#c40000 24%,#510000 55%,#a90000 100%) padding-box,
+        linear-gradient(180deg,#fff5a0 0%,#ffb000 9%,#8f3700 17%,#fff078 27%,#b75a00 38%,#ffe45b 49%,#7e2b00 60%,#fff08a 73%,#b34a00 84%,#ffcf32 94%,#fff3a0 100%) border-box!important;
+      background-clip:padding-box,border-box!important;background-origin:border-box!important;
+      clip-path:polygon(0 30px,18px 12px,66px 12px,84px 0,
+        calc(100% - 86px) 0,calc(100% - 66px) 12px,calc(100% - 18px) 12px,
+        100% 30px,100% calc(100% - 30px),calc(100% - 30px) 100%,
+        30px 100%,0 calc(100% - 30px))!important;
+      box-shadow:inset 0 0 0 3px #7c2800,inset 0 0 24px #ff211f88,
+        0 0 0 1px #fff0a0,0 0 12px #ffae00,0 0 24px #f30!important;
+    }
+    .profile-banner:after{z-index:4!important}
+    #profileAvatarTap.profile-avatar-wrap{z-index:3!important}
+    .profile-banner .profile-pill{position:relative!important;z-index:2!important}
+    @media(max-width:650px){
+      .top-bar{
+        display:flex!important;flex-direction:column!important;
+        flex-wrap:nowrap!important;align-items:stretch!important;
+        width:100%!important;gap:8px!important;padding:8px!important;
+        box-sizing:border-box!important;
+      }
+      .profile-banner{
+        display:flex!important;width:100%!important;max-width:100%!important;
+        flex:0 0 auto!important;height:132px!important;min-height:132px!important;
+        padding:15px 14px 10px 18px!important;gap:12px!important;
+        box-sizing:border-box!important;
+      }
+      .profile-banner:before{
+        inset:20px 0 4px!important;border-width:10px!important;
+        clip-path:polygon(0 22px,12px 10px,39px 10px,51px 0,
+          calc(100% - 52px) 0,calc(100% - 40px) 10px,calc(100% - 11px) 10px,
+          100% 22px,100% calc(100% - 20px),calc(100% - 20px) 100%,
+          20px 100%,0 calc(100% - 19px))!important;
+      }
+      .profile-banner:after{
+        left:25px!important;top:1px!important;width:60px!important;
+        height:34px!important;font-size:40px!important;
+      }
+      #profileAvatarTap.profile-avatar-wrap{
+        width:88px!important;height:88px!important;
+        min-width:88px!important;min-height:88px!important;flex:0 0 88px!important;
+      }
+      .profile-banner .profile-name-row h4{font-size:14px!important}
+      .profile-banner .profile-id-row{font-size:10px!important}
+      .top-right-group{
+        display:flex!important;flex-direction:row!important;
+        width:100%!important;max-width:100%!important;flex:0 0 auto!important;
+        justify-content:space-between!important;align-items:center!important;
+        box-sizing:border-box!important;min-width:0!important;
+      }
+    }
+
 </style>
 </head>
 <body>
