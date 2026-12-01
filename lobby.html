@@ -762,7 +762,10 @@
     .avatar-choice img{width:100%;height:100%;display:block;object-fit:cover;border-radius:50%}
     .avatar-choice.selected{border:3px solid #70f0a5;box-shadow:0 0 0 3px #1b9e5b,0 0 18px #42ff9a88}
     .avatar-gallery-note{margin-top:12px;text-align:center;color:#d7c99b;font-size:11px}
-    .profile-avatar-wrap{border:0;cursor:pointer;font:inherit}
+    .profile-avatar-wrap{border:0;cursor:pointer;font:inherit;pointer-events:auto!important;position:relative!important;z-index:20!important;touch-action:manipulation!important;isolation:isolate}
+    #profileAvatarTap *{pointer-events:none}
+    #avatarGalleryBackdrop{pointer-events:auto}
+    #avatarGalleryBackdrop.open{z-index:99999!important}
     @media(max-width:390px){.avatar-gallery{padding:14px}.avatar-gallery-grid{gap:9px}}
   </style>
 </head>
@@ -849,46 +852,41 @@
     $('missionsBtn').addEventListener('click',()=>feature('Daily Missions','Practice missions are coming soon.'));
     $('leaderboardBtn').addEventListener('click',()=>feature('Global Leaderboard','Friendly leaderboard is coming soon.'));
     $('saveBtn').addEventListener('click',()=>feature('Save Progress','Your sign-in is active. Account linking options are coming soon.'));
-    // In-app gallery: only avatars bundled in this game are shown.
-    (function setupInGameAvatarGallery(){
+    // In-game avatar picker: install early and listen in capture phase for reliable mobile taps.
+    (function(){
       const frame=$('profileAvatarTap'),img=$('profileAvatarImage'),backdrop=$('avatarGalleryBackdrop');
       const grid=$('avatarGalleryGrid'),close=$('closeAvatarGallery');
-      if(!frame||!img||!backdrop||!grid||!close)return;
-      const avatars=[
-        '1000049125-512x512.png',
-        '1000049126-512x512.png',
-        '1000049370-512x512.png',
-        '1000049372-512x512.png',
-        '1000049373-512x512.png',
-        '1000049624-512x512.png'
-      ].map(file=>'./assets/images/'+file);
+      if(!frame||!img||!backdrop||!grid||!close){console.error('Avatar gallery elements missing');return}
+      const avatars=['1000049125-512x512.png','1000049126-512x512.png','1000049370-512x512.png','1000049372-512x512.png','1000049373-512x512.png','1000049624-512x512.png'].map(x=>'./assets/images/'+x);
+      let opened=false;
       const saved=localStorage.getItem('tpd_profile_avatar');
       if(saved&&avatars.includes(saved))img.src=saved;
-      function renderGallery(){
+      function closeGallery(){opened=false;backdrop.classList.remove('open');backdrop.setAttribute('aria-hidden','true')}
+      function openGallery(){
         grid.innerHTML='';
         avatars.forEach(src=>{
-          const choice=document.createElement('button');choice.type='button';
-          choice.className='avatar-choice'+(img.getAttribute('src')===src?' selected':'');
-          choice.setAttribute('aria-label','Select avatar');
-          const photo=document.createElement('img');photo.src=src;photo.alt='Game avatar';
-          choice.appendChild(photo);
-          choice.addEventListener('click',()=>{
-            img.src=src;
-            localStorage.setItem('tpd_profile_avatar',src);
+          const b=document.createElement('button');b.type='button';b.className='avatar-choice'+(img.getAttribute('src')===src?' selected':'');
+          const p=document.createElement('img');p.src=src;p.alt='Game avatar';b.appendChild(p);
+          b.addEventListener('click',()=>{
+            img.src=src;localStorage.setItem('tpd_profile_avatar',src);
+            grid.querySelectorAll('.avatar-choice').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');
             closeGallery();
           });
-          grid.appendChild(choice);
+          grid.appendChild(b);
         });
+        opened=true;backdrop.classList.add('open');backdrop.setAttribute('aria-hidden','false');
       }
-      function openGallery(){renderGallery();backdrop.classList.add('open');backdrop.setAttribute('aria-hidden','false')}
-      function closeGallery(){backdrop.classList.remove('open');backdrop.setAttribute('aria-hidden','true')}
-      frame.addEventListener('click',openGallery);
-      close.addEventListener('click',closeGallery);
+      // Capture the tap before any other lobby handler can intercept it.
+      document.addEventListener('click',e=>{
+        if(e.target.closest&&e.target.closest('#profileAvatarTap')){e.preventDefault();e.stopPropagation();openGallery()}
+      },true);
+      frame.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGallery()}});
+      close.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();closeGallery()});
       backdrop.addEventListener('click',e=>{if(e.target===backdrop)closeGallery()});
-      document.addEventListener('keydown',e=>{if(e.key==='Escape')closeGallery()});
+      document.addEventListener('keydown',e=>{if(e.key==='Escape'&&opened)closeGallery()});
     })();
     updateCurrency();initPlayer();
-    if('serviceWorker'in navigator){let reloading=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)return;reloading=true;location.reload()});window.addEventListener('load',async()=>{try{const reg=await navigator.serviceWorker.register('./sw.js?v=40',{updateViaCache:'none'});await reg.update();if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}catch(e){console.warn('Service worker update check failed',e)}})}
+    if('serviceWorker'in navigator){let reloading=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)return;reloading=true;location.reload()});window.addEventListener('load',async()=>{try{const reg=await navigator.serviceWorker.register('./sw.js?v=41',{updateViaCache:'none'});await reg.update();if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}catch(e){console.warn('Service worker update check failed',e)}})}
   </script>
 </body>
 </html>
