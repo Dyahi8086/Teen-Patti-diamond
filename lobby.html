@@ -740,20 +740,42 @@
       transform:perspective(700px) translateY(2px) scale(.97)!important;
     }
 
+  
+    /* Reference-inspired emerald royal player profile — visual demo */
+    .profile-banner{width:min(390px,calc(100vw - 150px))!important;gap:11px!important;align-items:center!important}
+    .profile-avatar-wrap{width:76px!important;height:76px!important;flex:0 0 76px!important;padding:5px!important;background:linear-gradient(135deg,#fff5bd,#e9b642 35%,#8d5a12 62%,#fff0a2)!important;box-shadow:0 0 0 2px #4a3514,0 0 0 5px #c99a37,0 5px 14px #000b!important}
+    .profile-avatar{position:relative;background:radial-gradient(circle at 32% 24%,#2c7654,#062d20 72%)!important;border:2px solid #ffe8a0!important;font-size:39px!important;box-shadow:inset 0 0 12px #0009!important}
+    .avatar-crown{position:absolute;z-index:4;top:-10px;left:50%;transform:translateX(-50%);color:#ffe28a;font-size:21px;text-shadow:0 2px 3px #3c2100}
+    .profile-level{bottom:-8px!important;padding:2px 8px!important;background:linear-gradient(#f6d77d,#946016)!important;color:#251705!important;border:1px solid #fff0b2!important;font-size:8px!important;letter-spacing:.4px}
+    .profile-pill{height:76px!important;padding:8px 10px!important;border:1.5px solid #e6c16c!important;border-radius:12px!important;background:linear-gradient(110deg,#0b3528 0%,#14543c 48%,#08291f 100%)!important;box-shadow:inset 0 0 0 1px #557b55,inset 0 0 15px #d6b45b20,0 5px 13px #0009!important}
+    .profile-name-row{border-bottom:1px solid #d5b46a!important}
+    .profile-name-row h4{color:#fff0bd!important;text-shadow:0 1px 3px #000!important;letter-spacing:.3px}
+    .profile-star{color:#f8d77f!important;text-shadow:none!important}
+    .edit-profile{background:linear-gradient(#f2d58a,#9b6a20)!important;color:#2c1b08!important;border:1px solid #fff0b0!important;border-radius:5px!important}
+    .profile-id-row{color:#d8e5d4!important}.profile-id-row b{color:#fff3ce!important}
+    .copy-id{background:#184a35!important;color:#ffe9ac!important;border-color:#d9b66c!important}
+    .mini-xp{color:#f2dfa9!important}.mini-xp i{border-color:#d9b66c!important;background:#08251b!important}.mini-xp i b{background:linear-gradient(90deg,#d5a844,#fff0a7)!important}
+    .vip-gold-badge{width:48px;flex:0 0 48px;height:57px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;border:1px solid #ffe5a0;border-radius:9px;background:linear-gradient(145deg,#fff0a6,#d6a43d 45%,#805018);color:#392309;box-shadow:inset 0 0 0 2px #9d6b21,0 3px 8px #0008;text-shadow:0 1px #fff2c1}
+    .vip-gold-badge span{font-size:15px;line-height:1}.vip-gold-badge b{font:900 13px Cinzel,serif;line-height:1.2}.vip-gold-badge small{font:900 8px Cinzel,serif;letter-spacing:1px}
+    @media(max-width:650px){.profile-banner{width:min(355px,calc(100vw - 135px))!important;gap:8px!important}.profile-avatar-wrap{width:58px!important;height:58px!important;flex-basis:58px!important}.profile-avatar{font-size:29px!important}.avatar-crown{font-size:16px;top:-8px}.profile-pill{height:66px!important;padding:6px 7px!important}.vip-gold-badge{width:38px;flex-basis:38px;height:49px}.vip-gold-badge span{font-size:12px}.vip-gold-badge b{font-size:11px}.vip-gold-badge small{font-size:7px}}
+    @media(max-width:390px){.profile-banner{width:calc(100vw - 125px)!important;gap:6px!important}.profile-avatar-wrap{width:49px!important;height:49px!important;flex-basis:49px!important}.profile-avatar{font-size:24px!important}.profile-pill{height:62px!important;padding:5px!important}.profile-name-row h4{font-size:10px!important}.profile-id-row,.profile-id-row b{font-size:7px!important}.mini-xp{font-size:6px!important}.vip-gold-badge{width:33px;flex-basis:33px;height:45px}}
   </style>
 </head>
 <body>
   <div class="bg-glow" aria-hidden="true"></div>
   <header class="top-bar">
-    <section class="profile-banner" aria-label="Player profile">
-      <div class="profile-avatar-wrap"><div class="profile-avatar" aria-label="Empty player avatar"></div><span class="profile-level">LV 5</span></div>
+    <section class="profile-banner" aria-label="Player profile demo">
+      <div class="profile-avatar-wrap" id="avatarPicker" role="button" tabindex="0" aria-label="Change demo avatar">
+        <span class="avatar-crown">♛</span><div class="profile-avatar" id="profileAvatar">👑</div>
+        <span class="profile-level">LEVEL 45</span>
+      </div>
       <div class="profile-pill">
         <div class="profile-details">
-          <div class="profile-name-row"><span class="profile-star">★</span><h4 id="playerName">DEMO PLAYER</h4><button class="edit-profile" id="editProfileBtn" aria-label="Edit profile">✎</button></div>
-          <div class="profile-id-row"><span>ID: <b id="playerId">123456789</b></span><button class="copy-id" id="copyIdBtn" type="button" aria-label="Copy player ID">⧉</button></div>
+          <div class="profile-name-row"><span class="profile-star">✦</span><h4 id="playerName">ROYAL PLAYER</h4><button class="edit-profile" id="editProfileBtn" aria-label="Edit player name">✎</button></div>
+          <div class="profile-id-row"><span>PLAYER ID: <b id="playerId">123456789</b></span><button class="copy-id" id="copyIdBtn" type="button" aria-label="Copy player ID">⧉</button></div>
           <div class="mini-xp"><span>XP</span><i><b></b></i><strong>7,500 / 10,000</strong></div>
         </div>
-        <div class="mini-rank"><span>💎</span><small>DIAMOND III</small></div>
+        <div class="vip-gold-badge"><span>♛</span><b>VIP</b><small>GOLD</small></div>
       </div>
     </section>
     <div class="top-actions"><button class="vip-btn" id="vipBtn">👑 VIP PASS</button><button class="icon-btn" id="settingsBtn" aria-label="Settings">⚙️</button><button class="icon-btn" id="logoutBtn" aria-label="Log out">↪</button></div>
@@ -800,7 +822,7 @@
     function claimFreeChips(){chips+=50000;updateCurrency();modal('🎁 Reward Claimed!','You received +50,000 free practice chips. Have fun!')}
     function claimDailySpin(){const today=new Date().toDateString();if(localStorage.getItem('tpd_last_spin')===today){modal('🎡 Daily Spin','You have already claimed today’s spin. Come back tomorrow!');return}const prizes=[25000,50000,100000];const won=prizes[Math.floor(Math.random()*prizes.length)];chips+=won;localStorage.setItem('tpd_last_spin',today);updateCurrency();modal('🎉 Spin Reward',`You won +${won.toLocaleString('en-IN')} practice chips!`)}
     function openSoon(name){modal(name,'This feature is coming in a future update. No real-money play or cash prizes.')}
-    async function initPlayer(){if(!auth){location.replace('./login.html?v=40');return}try{const {data,error}=await auth.auth.getSession();if(error||!data.session){location.replace('./login.html?v=40');return}const user=data.session.user;let name=user.is_anonymous?'Guest Player':(user.user_metadata?.full_name||user.user_metadata?.name||user.email?.split('@')[0]||'Player');try{const {data:profile}=await auth.from('profiles').select('display_name').eq('id',user.id).maybeSingle();if(profile?.display_name)name=profile.display_name}catch(e){console.warn('Profile lookup unavailable',e)}/* Keep fixed demo name and ID in the lobby profile preview. */$('editProfileBtn').addEventListener('click',()=>feature('Player Profile',`Player: ${name} • Profile editing is coming soon.`));$('copyIdBtn').addEventListener('click',()=>{const id=$('playerId').textContent;if(navigator.clipboard?.writeText)navigator.clipboard.writeText(id).then(()=>modal('Player ID Copied',id)).catch(()=>modal('Player ID',id));else modal('Player ID',id)})}catch(e){console.error('Session check failed',e);location.replace('./login.html?v=40')}}
+    async function initPlayer(){if(!auth){location.replace('./login.html?v=40');return}try{const {data,error}=await auth.auth.getSession();if(error||!data.session){location.replace('./login.html?v=40');return}const user=data.session.user;let name=user.is_anonymous?'Guest Player':(user.user_metadata?.full_name||user.user_metadata?.name||user.email?.split('@')[0]||'Player');try{const {data:profile}=await auth.from('profiles').select('display_name').eq('id',user.id).maybeSingle();if(profile?.display_name)name=profile.display_name}catch(e){console.warn('Profile lookup unavailable',e)}const demoName=localStorage.getItem('tpd_demo_profile_name')||'ROYAL PLAYER';const avatars=['👑','🦁','🐯','🦅','💎','🤴'];let avatarIndex=Math.max(0,avatars.indexOf(localStorage.getItem('tpd_demo_avatar')||'👑'));$('playerName').textContent=localStorage.getItem('tpd_demo_profile_name')||demoName;$('profileAvatar').textContent=avatars[avatarIndex];$('editProfileBtn').addEventListener('click',()=>{const next=prompt('Enter player name', $('playerName').textContent);if(next&&next.trim()){const clean=next.trim().slice(0,18);$('playerName').textContent=clean;localStorage.setItem('tpd_demo_profile_name',clean)}});const changeAvatar=()=>{avatarIndex=(avatarIndex+1)%avatars.length;$('profileAvatar').textContent=avatars[avatarIndex];localStorage.setItem('tpd_demo_avatar',avatars[avatarIndex])};$('avatarPicker').addEventListener('click',changeAvatar);$('avatarPicker').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();changeAvatar()}});$('copyIdBtn').addEventListener('click',()=>{const id=$('playerId').textContent;if(navigator.clipboard?.writeText)navigator.clipboard.writeText(id).then(()=>modal('Player ID Copied',id)).catch(()=>modal('Player ID',id));else modal('Player ID',id)})}catch(e){console.error('Session check failed',e);location.replace('./login.html?v=40')}}
     $('addChips').addEventListener('click',claimFreeChips);$('freeChipsBtn').addEventListener('click',claimFreeChips);
     $('addDiamonds').addEventListener('click',()=>feature('Diamond Collection','Diamonds are currently display-only practice points.'));
     $('vipBtn').addEventListener('click',()=>feature('Royal Diamond Pass','VIP cosmetic rewards are planned for a future update.'));
