@@ -1201,7 +1201,7 @@ body{background:linear-gradient(135deg,#1a0933 0%,#120624 48%,#0d041a 100%)!impo
     function claimDailySpin(){const today=new Date().toDateString();if(localStorage.getItem('tpd_last_spin')===today){modal('🎡 Daily Spin','You have already claimed today’s spin. Come back tomorrow!');return}const prizes=[25000,50000,100000];const won=prizes[Math.floor(Math.random()*prizes.length)];chips+=won;localStorage.setItem('tpd_last_spin',today);updateCurrency();modal('🎉 Spin Reward',`You won +${won.toLocaleString('en-IN')} practice chips!`)}
     function openSoon(name){modal(name,'This feature is coming in a future update. No real-money play or cash prizes.')}
     async function initPlayer(){if(!auth){location.replace('./login.html?v=40');return}try{const {data,error}=await auth.auth.getSession();if(error||!data.session){location.replace('./login.html?v=40');return}const user=data.session.user;let name=user.is_anonymous?'Guest Player':(user.user_metadata?.full_name||user.user_metadata?.name||user.email?.split('@')[0]||'Player');try{const {data:profile}=await auth.from('profiles').select('display_name').eq('id',user.id).maybeSingle();if(profile?.display_name)name=profile.display_name}catch(e){console.warn('Profile lookup unavailable',e)}$('playerName').textContent=name;/* Keep the demo ID in the lobby preview. */$('copyIdBtn').addEventListener('click',()=>{const id=$('playerId').textContent;if(navigator.clipboard?.writeText)navigator.clipboard.writeText(id).then(()=>modal('Player ID Copied',id)).catch(()=>modal('Player ID',id));else modal('Player ID',id)})}catch(e){console.error('Session check failed',e);location.replace('./login.html?v=40')}}
-    $('addChips').addEventListener('click',claimFreeChips);$('freeChipsBtn').addEventListener('click',claimFreeChips);
+    $('addChips').addEventListener('click',claimFreeChips);$('freeChipsBtn').addEventListener('click',()=>location.href='./game.html');
     $('addDiamonds').addEventListener('click',()=>feature('Diamond Collection','Diamonds are currently display-only practice points.'));
     $('vipBtn').addEventListener('click',()=>feature('Royal Diamond Pass','VIP cosmetic rewards are planned for a future update.'));
     $('settingsBtn').addEventListener('click',()=>feature('Settings','Sound and appearance settings are coming soon.'));
@@ -1217,8 +1217,7 @@ body{background:linear-gradient(135deg,#1a0933 0%,#120624 48%,#0d041a 100%)!impo
     $('noLimitBtn').addEventListener('click',()=>openSoon('No Limit'));
     $('blindBtn').addEventListener('click',()=>openSoon('Blind'));
     $('andarBaharBtn').addEventListener('click',()=>openSoon('Andar Bahar'));
-    $('freeChipsBtn').removeEventListener('click',claimFreeChips);$('freeChipsBtn').addEventListener('click',()=>location.href='./game.html');
-    $('missionsBtn').addEventListener('click',()=>feature('Daily Missions','Practice missions are coming soon.'));
+    $('missionsBtn').addEventListener('click',()=>feature('Friends / Social','Friends list and social features are coming soon.'));
     $('leaderboardBtn').addEventListener('click',()=>feature('Global Leaderboard','Friendly leaderboard is coming soon.'));
     $('saveBtn').addEventListener('click',()=>feature('Save Progress','Your sign-in is active. Account linking options are coming soon.'));
     updateCurrency();initPlayer();
