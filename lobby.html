@@ -674,45 +674,20 @@
     }
 
   
-    /* Premium 3D depth for every lobby box */
-    .profile-banner,
-    .side-card,
-    .event-game-card,
-    .currency-pill,
-    .dock-btn,
-    .free-ad-btn,
-    .icon-btn,
-    .vip-btn,
-    .modal-box{
-      transform-style:preserve-3d;
-      box-shadow:
-        inset 0 2px 0 rgba(255,255,255,.42),
-        inset 0 -3px 0 rgba(0,0,0,.20),
-        0 3px 0 rgba(0,0,0,.22),
-        0 8px 16px rgba(0,0,0,.30),
-        0 14px 24px rgba(0,0,0,.16)!important;
+    /* Flat lobby surfaces: remove raised 3D transforms, bevels and hover lift */
+    .profile-banner,.side-card,.event-game-card,.currency-pill,.dock-btn,
+    .free-ad-btn,.icon-btn,.vip-btn,.modal-box{
+      transform:none!important;
+      transform-style:flat!important;
+      border-bottom-width:1px!important;
     }
-    .event-game-card{
-      filter:drop-shadow(0 8px 5px rgba(0,0,0,.34))!important;
-      transition:transform .22s ease,filter .22s ease!important;
+    .event-game-card,.side-card,.dock-btn,.free-ad-btn,.icon-btn,.vip-btn{
+      transition:filter .18s ease!important;
     }
-    .event-game-card:active{
-      transform:perspective(700px) rotateX(2deg) translateY(3px) scale(.975)!important;
-      filter:drop-shadow(0 3px 2px rgba(0,0,0,.30))!important;
-    }
-    .side-card,.dock-btn,.free-ad-btn,.icon-btn,.vip-btn{
-      transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;
-    }
-    .side-card:active,.dock-btn:active,.free-ad-btn:active,.icon-btn:active,.vip-btn:active{
-      transform:translateY(3px) scale(.98);
-      filter:brightness(1.08);
-    }
-    .profile-banner{border-bottom-width:5px!important}
-    .side-card,.dock-btn,.free-ad-btn,.currency-pill,.icon-btn,.vip-btn{
-      border-bottom:2px solid rgba(0,0,0,.30)!important;
-    }
-    @media(prefers-reduced-motion:reduce){
-      .event-game-card,.side-card,.dock-btn,.free-ad-btn,.icon-btn,.vip-btn{transition:none!important}
+    .event-game-card:active,.side-card:active,.dock-btn:active,
+    .free-ad-btn:active,.icon-btn:active,.vip-btn:active{
+      transform:none!important;
+      filter:brightness(1.06)!important;
     }
 
     /* Add a little breathing room between all seven game cards */
