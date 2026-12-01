@@ -1022,6 +1022,27 @@
       }
     }
 
+
+    /* Restore the original single round profile icon; no separate pencil bubble */
+    #profileAvatarTap.profile-avatar-wrap{
+      width:66px!important;height:66px!important;min-width:66px!important;min-height:66px!important;
+      flex:0 0 66px!important;aspect-ratio:1/1!important;
+      padding:2px!important;border-radius:50%!important;overflow:hidden!important;
+      border:1px solid rgba(255,255,255,.42)!important;
+      background:rgba(255,255,255,.06)!important;
+      box-shadow:none!important;
+    }
+    #profileAvatarTap .profile-avatar,
+    #profileAvatarTap #profileAvatarImage{
+      width:100%!important;height:100%!important;border-radius:50%!important;
+      overflow:hidden!important;object-fit:cover!important;
+    }
+    #profileAvatarTap #profileAvatarImage{position:absolute!important;inset:0!important}
+    .profile-name-row .edit-profile{display:none!important}
+    @media(max-width:650px){
+      #profileAvatarTap.profile-avatar-wrap{width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;flex-basis:46px!important}
+    }
+
 </style>
 </head>
 <body>
@@ -1031,7 +1052,7 @@
       <button class="profile-avatar-wrap" id="profileAvatarTap" type="button" aria-label="Choose an in-game avatar"><div class="profile-avatar" aria-label="Player avatar"><img id="profileAvatarImage" src="./assets/images/1000049624-512x512.png" alt="Player avatar"></div></button>
       <div class="profile-pill">
         <div class="profile-details">
-          <div class="profile-name-row"><h4 id="playerName">DEMO PLAYER</h4><button class="edit-profile" id="editProfileBtn" aria-label="Edit profile">✎</button></div>
+          <div class="profile-name-row"><h4 id="playerName">DEMO PLAYER</h4></div>
           <div class="profile-id-row"><span>ID: <b id="playerId">123456789</b></span><button class="copy-id" id="copyIdBtn" type="button" aria-label="Copy player ID">⧉</button></div>
           <div class="mini-xp"><span>LV. 8</span><i><b></b></i><strong>VIP 2</strong></div>
         </div>
@@ -1135,7 +1156,7 @@
     function claimFreeChips(){chips+=50000;updateCurrency();modal('🎁 Reward Claimed!','You received +50,000 free practice chips. Have fun!')}
     function claimDailySpin(){const today=new Date().toDateString();if(localStorage.getItem('tpd_last_spin')===today){modal('🎡 Daily Spin','You have already claimed today’s spin. Come back tomorrow!');return}const prizes=[25000,50000,100000];const won=prizes[Math.floor(Math.random()*prizes.length)];chips+=won;localStorage.setItem('tpd_last_spin',today);updateCurrency();modal('🎉 Spin Reward',`You won +${won.toLocaleString('en-IN')} practice chips!`)}
     function openSoon(name){modal(name,'This feature is coming in a future update. No real-money play or cash prizes.')}
-    async function initPlayer(){if(!auth){location.replace('./login.html?v=40');return}try{const {data,error}=await auth.auth.getSession();if(error||!data.session){location.replace('./login.html?v=40');return}const user=data.session.user;let name=user.is_anonymous?'Guest Player':(user.user_metadata?.full_name||user.user_metadata?.name||user.email?.split('@')[0]||'Player');try{const {data:profile}=await auth.from('profiles').select('display_name').eq('id',user.id).maybeSingle();if(profile?.display_name)name=profile.display_name}catch(e){console.warn('Profile lookup unavailable',e)}/* Keep fixed demo name and ID in the lobby profile preview. */$('editProfileBtn').addEventListener('click',()=>feature('Player Profile',`Player: ${name} • Profile editing is coming soon.`));$('copyIdBtn').addEventListener('click',()=>{const id=$('playerId').textContent;if(navigator.clipboard?.writeText)navigator.clipboard.writeText(id).then(()=>modal('Player ID Copied',id)).catch(()=>modal('Player ID',id));else modal('Player ID',id)})}catch(e){console.error('Session check failed',e);location.replace('./login.html?v=40')}}
+    async function initPlayer(){if(!auth){location.replace('./login.html?v=40');return}try{const {data,error}=await auth.auth.getSession();if(error||!data.session){location.replace('./login.html?v=40');return}const user=data.session.user;let name=user.is_anonymous?'Guest Player':(user.user_metadata?.full_name||user.user_metadata?.name||user.email?.split('@')[0]||'Player');try{const {data:profile}=await auth.from('profiles').select('display_name').eq('id',user.id).maybeSingle();if(profile?.display_name)name=profile.display_name}catch(e){console.warn('Profile lookup unavailable',e)}/* Keep fixed demo name and ID in the lobby profile preview. */$('copyIdBtn').addEventListener('click',()=>{const id=$('playerId').textContent;if(navigator.clipboard?.writeText)navigator.clipboard.writeText(id).then(()=>modal('Player ID Copied',id)).catch(()=>modal('Player ID',id));else modal('Player ID',id)})}catch(e){console.error('Session check failed',e);location.replace('./login.html?v=40')}}
     $('addChips').addEventListener('click',claimFreeChips);$('freeChipsBtn').addEventListener('click',claimFreeChips);
     $('addDiamonds').addEventListener('click',()=>feature('Diamond Collection','Diamonds are currently display-only practice points.'));
     $('vipBtn').addEventListener('click',()=>feature('Royal Diamond Pass','VIP cosmetic rewards are planned for a future update.'));
