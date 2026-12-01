@@ -437,6 +437,13 @@ body::after { right: -35vw; bottom: -40vw; box-shadow: 0 0 80px #8b26d522 inset;
   .character-stage, .play-card { animation: none !important; }
 }
 
+
+  /* Flat premium controls — remove clay/neumorphic highlights */
+  .clay::before{display:none!important;content:none!important}
+  .social-btn.google{box-shadow:0 5px 12px rgba(0,0,0,.28)!important}
+  .social-btn.facebook{box-shadow:0 5px 12px rgba(0,0,0,.28)!important}
+  .guest-btn{box-shadow:0 5px 12px rgba(0,0,0,.32)!important}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./supabase-config.js"></script>
