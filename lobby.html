@@ -1266,6 +1266,17 @@
       object-fit:cover!important;overflow:hidden!important;
     }
     /* Inner dark bezel around the character portrait */
+    @keyframes silverAvatarHalo{
+      0%,100%{box-shadow:0 2px 3px rgba(0,0,0,.22),0 0 0 2px #667989,0 0 0 4px rgba(190,207,220,.55),0 0 9px rgba(170,205,226,.22),0 0 16px rgba(170,205,226,.12)!important}
+      50%{box-shadow:0 2px 3px rgba(0,0,0,.22),0 0 0 2px #8799aa,0 0 0 5px rgba(222,237,248,.78),0 0 14px rgba(195,222,240,.48),0 0 25px rgba(170,205,226,.28)!important}
+    }
+    .top-bar #profileAvatarTap.profile-avatar-wrap{
+      animation:silverAvatarHalo 2.8s ease-in-out infinite!important;
+      will-change:box-shadow;
+    }
+    @media(prefers-reduced-motion:reduce){
+      .top-bar #profileAvatarTap.profile-avatar-wrap{animation:none!important}
+    }
     .top-bar #profileAvatarTap .profile-avatar{
       position:relative!important;border:3px solid #59636e!important;
       box-shadow:inset 0 0 0 2px #f8fafc,0 0 0 1px #170300!important;
