@@ -1440,6 +1440,35 @@
       }
     }
 
+
+    /* Correct reference finish: rich metallic GOLD frame, not silver */
+    .profile-banner:before{
+      border:9px solid transparent!important;
+      background:
+        linear-gradient(110deg,#650000 0%,#a90000 28%,#5c0000 62%,#a90000 100%) padding-box,
+        linear-gradient(145deg,
+          #fff7a8 0%,#ffb900 7%,#8e3900 13%,#ffe66b 20%,
+          #ff9d00 27%,#fff6a0 34%,#9b4300 41%,
+          #ffcf28 49%,#fff4a0 56%,#a34a00 64%,
+          #ffdc45 72%,#fff5a4 80%,#9b4300 88%,#ffd43b 95%,#fff0a0 100%) border-box!important;
+      background-clip:padding-box,border-box!important;
+      background-origin:border-box!important;
+      box-shadow:
+        inset 0 0 0 2px #6f2100,
+        inset 0 0 13px #ff3a2166,
+        0 0 0 1px #ffdb51,
+        0 0 8px #ff9d00,
+        0 0 17px #ff4b00aa!important;
+    }
+    #profileAvatarTap.profile-avatar-wrap{
+      border:5px solid transparent!important;
+      background:
+        linear-gradient(#650000,#a00000) padding-box,
+        linear-gradient(145deg,#fff6a1 0%,#ffb000 18%,#8d3600 33%,#ffe86a 48%,#a64a00 64%,#fff0a0 80%,#ffae00 100%) border-box!important;
+      box-shadow:0 0 0 2px #5b1600,0 0 0 4px #ffce32,0 0 14px #ff8500!important;
+    }
+    .profile-banner{filter:drop-shadow(0 2px 3px #000b) drop-shadow(0 0 5px #ff9d00)!important}
+
 </style>
 </head>
 <body>
