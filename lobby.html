@@ -1257,9 +1257,9 @@
     .top-bar #profileAvatarTap.profile-avatar-wrap{
       position:absolute!important;z-index:7!important;left:13px!important;top:50%!important;
       transform:translateY(-42%)!important;display:block!important;
-      width:104px!important;height:104px!important;min-width:104px!important;min-height:104px!important;
-      flex:0 0 104px!important;padding:8px!important;border:8px solid transparent!important;
-      border-radius:50%!important;overflow:visible!important;
+      width:108px!important;height:116px!important;min-width:108px!important;min-height:116px!important;
+      flex:0 0 108px!important;padding:9px!important;border:8px solid transparent!important;
+      border-radius:27% 27% 38% 38%!important;overflow:visible!important;
       background:
         radial-gradient(circle at 50% 50%,#250707 0 56%,transparent 58%),
         linear-gradient(#650000,#a90000) padding-box,
@@ -1277,18 +1277,20 @@
       position:relative!important;border:3px solid #5a2100!important;
       box-shadow:inset 0 0 0 2px #f9c94a,0 0 0 1px #170300!important;
     }
-    /* Laurel branches at the lower sides of the medallion */
+    /* Symmetric gold club/tikki side extensions on the shield badge */
     .top-bar #profileAvatarTap:before,.top-bar #profileAvatarTap:after{
-      position:absolute!important;z-index:9!important;bottom:-13px!important;
-      width:38px!important;height:49px!important;display:grid!important;
-      place-items:center!important;color:#ffd04b!important;
-      font:900 43px/1 Georgia,serif!important;
+      content:"♣"!important;position:absolute!important;z-index:10!important;
+      top:50%!important;bottom:auto!important;width:27px!important;height:31px!important;
+      display:grid!important;place-items:center!important;color:#ffd04b!important;
+      font:900 29px/1 Georgia,serif!important;
       -webkit-text-stroke:.8px #8e3a00!important;
       text-shadow:0 2px 0 #713000,0 0 8px #ff9d00!important;
-      pointer-events:none!important;background:none!important;border:0!important;
+      pointer-events:none!important;background:linear-gradient(135deg,#fff6a5,#ffb000 42%,#8c3700 70%,#ffe878)!important;
+      border:1px solid #8d4a00!important;border-radius:50%!important;
+      box-shadow:0 0 7px #ffbd35,inset 0 1px 2px #fff!important;
     }
-    .top-bar #profileAvatarTap:before{content:"❧"!important;left:-12px!important;transform:rotate(-42deg)!important}
-    .top-bar #profileAvatarTap:after{content:"❧"!important;right:-12px!important;transform:scaleX(-1) rotate(-42deg)!important}
+    .top-bar #profileAvatarTap:before{left:-19px!important;transform:translateY(-50%) scale(.8)!important}
+    .top-bar #profileAvatarTap:after{right:-19px!important;transform:translateY(-50%) scale(.8)!important}
     /* Small royal ribbon and ruby jewel set into the bottom of the badge */
     .top-bar #profileAvatarTap .profile-avatar:before{
       content:""!important;position:absolute!important;z-index:4!important;
@@ -1349,12 +1351,12 @@
       }
       .top-bar>.profile-banner:after{left:19px!important;top:0!important;width:48px!important;height:31px!important;font-size:34px!important}
       .top-bar #profileAvatarTap.profile-avatar-wrap{
-        left:8px!important;width:72px!important;height:72px!important;
-        min-width:72px!important;min-height:72px!important;flex-basis:72px!important;
+        left:8px!important;width:74px!important;height:80px!important;
+        min-width:74px!important;min-height:80px!important;flex-basis:74px!important;
         padding:5px!important;border-width:5px!important;
       }
       .top-bar #profileAvatarTap:before,.top-bar #profileAvatarTap:after{
-        bottom:-10px!important;width:25px!important;height:30px!important;font-size:27px!important;
+        width:21px!important;height:23px!important;font-size:21px!important;
       }
       .top-bar #profileAvatarTap:before{left:-9px!important}
       .top-bar #profileAvatarTap:after{right:-9px!important}
