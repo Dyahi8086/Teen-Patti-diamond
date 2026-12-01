@@ -695,54 +695,6 @@
     @media(max-width:900px){.modes-container.event-games{column-gap:14px!important;gap:14px!important}}
     @media(max-width:520px){.modes-container.event-games{column-gap:12px!important;gap:12px!important}}
 
-    /* Soft inflated, cushion-like finish for all seven game boxes */
-    .modes-container.event-games .event-game-card{
-      border:1px solid rgba(255,239,174,.72)!important;
-      border-radius:16px!important;
-      background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.02) 42%,rgba(0,0,0,.22))!important;
-      box-shadow:
-        inset 0 3px 7px rgba(255,255,255,.55),
-        inset 0 -6px 10px rgba(0,0,0,.32),
-        0 2px 0 rgba(255,255,255,.24),
-        0 7px 13px rgba(0,0,0,.42),
-        0 13px 20px rgba(0,0,0,.22)!important;
-      filter:drop-shadow(0 5px 4px rgba(0,0,0,.28))!important;
-    }
-    .modes-container.event-games .event-game-card img{
-      border-radius:inherit!important;
-    }
-    .modes-container.event-games .event-game-card:active{
-      transform:perspective(700px) translateY(2px) scale(.97)!important;
-    }
-
-  
-    /* Player avatar image: keep the existing circular gold frame unchanged */
-    /* Clean circular avatar: remove the old glass reflection that caused the white strip */
-    .profile-avatar-wrap::before{display:none!important;content:none!important}
-    .profile-avatar-wrap{display:block!important;appearance:none!important;-webkit-appearance:none!important;border:0!important;outline:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;margin:0!important;box-sizing:border-box!important;width:66px!important;height:66px!important;flex:0 0 66px!important;transform:translateY(5px);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-    .profile-avatar{width:100%!important;height:100%!important;overflow:hidden!important;border-radius:50%!important;background:#061b13!important}
-    .profile-avatar img{width:100%!important;height:100%!important;display:block!important;object-fit:cover!important;object-position:center 58%!important;border-radius:50%!important;transform:none!important;pointer-events:none!important}
-    .profile-avatar-wrap:focus-visible{outline:none!important;box-shadow:none!important}
-    @media(max-width:650px){.profile-avatar-wrap{width:58px!important;height:58px!important;flex-basis:58px!important}}
-    @media(max-width:390px){.profile-avatar-wrap{width:52px!important;height:52px!important;flex-basis:52px!important}}
-    /* In-game avatar gallery */
-    .avatar-gallery-backdrop{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.76);backdrop-filter:blur(7px)}
-    .avatar-gallery-backdrop.open{display:flex!important}
-    .avatar-gallery{width:min(92vw,430px);max-height:min(82vh,620px);overflow:auto;padding:18px;border:2px solid #e9b83e;border-radius:20px;background:linear-gradient(145deg,#062c20,#03170f 70%,#102b20);box-shadow:0 18px 55px #000b,inset 0 0 20px #d5a62b22}
-    .avatar-gallery-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
-    .avatar-gallery-head h3{font:900 18px Cinzel,serif;color:#ffe18a}
-    .avatar-gallery-close{width:32px;height:32px;border:1px solid #e9c45b;border-radius:50%;background:#3a170b;color:#fff;font-size:20px}
-    .avatar-gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-    .avatar-choice{aspect-ratio:1;border:2px solid #b88728;border-radius:50%;padding:3px;background:linear-gradient(145deg,#fce7a0,#9c620c);overflow:hidden;box-shadow:0 4px 12px #0008}
-    .avatar-choice img{width:100%;height:100%;display:block;object-fit:cover;border-radius:50%}
-    .avatar-choice.selected{border:3px solid #70f0a5;box-shadow:0 0 0 3px #1b9e5b,0 0 18px #42ff9a88}
-    .avatar-gallery-note{margin-top:12px;text-align:center;color:#d7c99b;font-size:11px}
-    .profile-avatar-wrap{border:0;cursor:pointer;font:inherit;pointer-events:auto!important;position:relative!important;z-index:20!important;touch-action:manipulation!important;isolation:isolate}
-    #profileAvatarTap *{pointer-events:none}
-    #avatarGalleryBackdrop{pointer-events:auto}
-    #avatarGalleryBackdrop.open{z-index:99999!important}
-    @media(max-width:390px){.avatar-gallery{padding:14px}.avatar-gallery-grid{gap:9px}}
-  
     /* Flat premium casino finish — remove neumorphic/inset cushion effects */
     .profile-banner,.profile-pill,.xp-row,.mini-xp,
     .side-card,.event-game-card,.currency-pill,.dock-btn,
@@ -769,6 +721,40 @@
     body::before,body::after{background-image:none!important;box-shadow:none!important}
     .bg-glow{display:none!important}
     .top-bar{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+
+
+    /* Complete flat finish across the entire lobby: no clay/neumorphic/glossy inset effects */
+    .profile-banner,.profile-pill,.xp-row,.mini-xp,.profile-avatar-wrap,
+    .profile-avatar,.profile-level,.side-card,.event-game-card,
+    .currency-pill,.dock-btn,.free-ad-btn,.icon-btn,.vip-btn,
+    .modal-box,.avatar-gallery,.avatar-choice,.add-btn,.edit-profile,.copy-id{
+      box-shadow:none!important;
+      filter:none!important;
+      transform:none!important;
+      text-shadow:none!important;
+    }
+    .profile-banner,.profile-pill,.xp-row,.side-card,.event-game-card,
+    .currency-pill,.dock-btn,.free-ad-btn,.icon-btn,.vip-btn,
+    .modal-box,.avatar-gallery,.avatar-choice{
+      -webkit-backdrop-filter:none!important;
+      backdrop-filter:none!important;
+    }
+    .profile-banner::before,.profile-banner::after,
+    .profile-pill::before,.profile-pill::after,
+    .profile-avatar-wrap::before,.profile-avatar-wrap::after,
+    .event-game-card::before,.event-game-card::after,
+    .side-card::before,.side-card::after,
+    .currency-pill::before,.currency-pill::after,
+    .dock-btn::before,.dock-btn::after,
+    .free-ad-btn::before,.free-ad-btn::after,
+    .icon-btn::before,.icon-btn::after,
+    .vip-btn::before,.vip-btn::after{
+      content:none!important;display:none!important;
+    }
+    .event-game-card:active,.side-card:active,.dock-btn:active,
+    .free-ad-btn:active,.icon-btn:active,.vip-btn:active{
+      transform:none!important;filter:none!important;
+    }
 
 </style>
 </head>
