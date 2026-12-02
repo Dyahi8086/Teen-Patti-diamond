@@ -1551,7 +1551,7 @@
         max-width:70px!important;min-height:70px!important;max-height:70px!important;flex-basis:70px!important}
     }
 
-    /* Corrected dragon avatar alignment: portrait centered inside the ring */
+    /* Avatar image is a direct child so it cannot inherit the old offset wrapper */
     .top-bar>.profile-banner{
       position:relative!important;display:block!important;flex:0 0 92px!important;
       width:92px!important;height:92px!important;min-width:92px!important;max-width:92px!important;
@@ -1564,28 +1564,22 @@
       display:block!important;box-sizing:border-box!important;width:92px!important;height:92px!important;
       min-width:92px!important;max-width:92px!important;min-height:92px!important;max-height:92px!important;
       flex:0 0 92px!important;padding:0!important;margin:0!important;border:0!important;
-      border-radius:50%!important;background:transparent!important;box-shadow:none!important;overflow:visible!important;
-      transform:none!important;z-index:2!important
+      border-radius:50%!important;background:transparent!important;box-shadow:none!important;
+      overflow:visible!important;transform:none!important;z-index:2!important
     }
-    .top-bar #profileAvatarTap .profile-avatar{
+    .top-bar #profileAvatarTap .profile-avatar-photo{
       position:absolute!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;
-      inset:auto!important;width:52%!important;height:52%!important;min-width:0!important;min-height:0!important;
-      max-width:none!important;max-height:none!important;display:block!important;overflow:hidden!important;
-      border:0!important;border-radius:50%!important;padding:0!important;margin:0!important;
-      background:transparent!important;box-shadow:none!important;transform:translate(-50%,-50%)!important;z-index:2!important
-    }
-    .top-bar #profileAvatarTap #profileAvatarImage{
-      position:absolute!important;left:0!important;top:0!important;right:0!important;bottom:0!important;inset:0!important;
-      width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;
-      max-width:none!important;max-height:none!important;display:block!important;object-fit:cover!important;
-      object-position:50% 50%!important;border:0!important;border-radius:50%!important;padding:0!important;margin:0!important
+      width:52%!important;height:52%!important;min-width:0!important;min-height:0!important;
+      max-width:none!important;max-height:none!important;display:block!important;
+      object-fit:cover!important;object-position:center!important;border:0!important;border-radius:50%!important;
+      padding:0!important;margin:0!important;transform:translate(-50%,-50%)!important;z-index:2!important
     }
     .top-bar #profileAvatarTap .profile-dragon-frame{
-      position:absolute!important;left:0!important;top:0!important;right:0!important;bottom:0!important;inset:0!important;
+      position:absolute!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;
       width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;
       max-width:none!important;max-height:none!important;display:block!important;object-fit:contain!important;
       border:0!important;border-radius:0!important;padding:0!important;margin:0!important;
-      pointer-events:none!important;z-index:5!important
+      transform:translate(-50%,-50%)!important;pointer-events:none!important;z-index:5!important
     }
     .top-bar #profileAvatarTap .badge-crown,.top-bar #profileAvatarTap .badge-ruby,
     .top-bar #profileAvatarTap:before,.top-bar #profileAvatarTap:after{display:none!important;content:none!important}
@@ -1601,7 +1595,7 @@
   <div class="bg-glow" aria-hidden="true"></div>
   <header class="top-bar">
     <section class="profile-banner" aria-label="Player profile">
-      <button class="profile-avatar-wrap" id="profileAvatarTap" type="button" aria-label="Choose an in-game avatar"><div class="profile-avatar" aria-label="Player avatar"><img id="profileAvatarImage" src="./assets/images/1000049624-512x512.png" alt="Player avatar"></div><img class="profile-dragon-frame" src="./assets/images/dragon_avatar_frame_1024.png" alt="" aria-hidden="true"><span class="badge-crown" aria-hidden="true">♛</span><span class="badge-ruby" aria-hidden="true"></span></button>
+      <button class="profile-avatar-wrap" id="profileAvatarTap" type="button" aria-label="Choose an in-game avatar"><img id="profileAvatarImage" class="profile-avatar-photo" src="./assets/images/1000049624-512x512.png" alt="Player avatar"><img class="profile-dragon-frame" src="./assets/images/dragon_avatar_frame_1024.png" alt="" aria-hidden="true"><span class="badge-crown" aria-hidden="true">♛</span><span class="badge-ruby" aria-hidden="true"></span></button>
       <div class="profile-pill">
         <div class="profile-details">
           <div class="profile-name-row"><h4 id="playerName" aria-label="Player name"></h4></div>
