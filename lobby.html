@@ -2221,6 +2221,51 @@ html body .modes-container.event-games .event-game-card:active{
  }
 }
 
+
+/* Pure CSS game tiles: no WebP artwork; each tile is drawn from HTML/CSS */
+html body .modes-container.event-games{display:flex!important;gap:14px!important;align-items:center!important;padding:20px 16px 28px!important;overflow-x:auto!important;overflow-y:visible!important;scroll-snap-type:x mandatory!important}
+html body .modes-container.event-games .event-game-card.code-tile{
+ --tile:#7d1025;--glow:rgba(255,80,110,.34);
+ position:relative!important;display:flex!important;flex:0 0 146px!important;width:146px!important;min-width:146px!important;max-width:146px!important;
+ height:196px!important;min-height:196px!important;max-height:196px!important;
+ flex-direction:column!important;align-items:center!important;justify-content:space-between!important;
+ padding:13px 8px 12px!important;margin:0!important;overflow:hidden!important;
+ border:2px solid rgba(255,226,160,.95)!important;border-radius:19px!important;
+ background:radial-gradient(ellipse at 50% 5%,rgba(255,255,255,.23),transparent 35%),linear-gradient(150deg,rgba(255,255,255,.12),transparent 25%),linear-gradient(160deg,#30130f 0%,var(--tile) 48%,#090b19 100%)!important;
+ box-shadow:inset 0 2px 3px rgba(255,255,255,.55),inset 0 -7px 0 rgba(0,0,0,.4),0 3px 0 #9c611c,0 7px 0 #48200c,0 13px 18px rgba(0,0,0,.48),0 0 17px var(--glow)!important;
+ transform:translateY(-3px)!important;transition:transform .18s ease,filter .18s ease!important;scroll-snap-align:center!important;
+}
+html body .modes-container.event-games .code-tile:before{content:"";position:absolute;inset:4px;border:1px solid rgba(255,239,195,.62);border-radius:13px;pointer-events:none}
+html body .modes-container.event-games .code-tile:after{content:"";position:absolute;left:-35%;top:-30%;width:70%;height:150%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);pointer-events:none}
+html body .modes-container.event-games .code-tile .tile-title{z-index:1;width:100%;min-height:34px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff8e9;font-weight:1000;font-size:17px;line-height:1.05;letter-spacing:.3px;text-shadow:0 2px 2px #000,0 0 8px rgba(255,255,255,.28)}
+html body .modes-container.event-games .code-tile .tile-art{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:100%;height:104px}
+html body .modes-container.event-games .code-tile .play-card{position:relative;display:flex;flex-direction:column;justify-content:space-between;width:43px;height:72px;padding:5px 4px;border:1px solid #e8dfd0;border-radius:7px;background:linear-gradient(145deg,#fff,#e9e3d8);font:900 22px Georgia;color:#111;box-shadow:0 5px 8px #0008;text-align:left}
+html body .modes-container.event-games .code-tile .play-card span{font-size:22px;line-height:1}
+html body .modes-container.event-games .code-tile .play-card.red{color:#d10b24}
+html body .modes-container.event-games .code-tile .play-card:nth-child(1){transform:rotate(-18deg) translate(8px,8px)}
+html body .modes-container.event-games .code-tile .play-card:nth-child(2){transform:translateY(-5px);z-index:2}
+html body .modes-container.event-games .code-tile .play-card:nth-child(3){transform:rotate(17deg) translate(-8px,8px)}
+html body .modes-container.event-games .code-tile .play-card:nth-child(4){transform:rotate(25deg) translate(-12px,12px)}
+html body .modes-container.event-games .code-tile .tile-chips{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;height:25px}
+html body .modes-container.event-games .code-tile .tile-chips i{width:29px;height:12px;margin:0 -3px;border:3px dashed #fff4ce;border-radius:50%;background:linear-gradient(90deg,#a90019,#f63d4c,#820014);box-shadow:0 4px 3px #0009}
+html body .modes-container.event-games .code-tile .tile-chips i:nth-child(2n){background:linear-gradient(90deg,#0644a8,#3189ff,#082b76)}
+html body .modes-container.event-games .tile-joker{--tile:#471071;--glow:rgba(190,90,255,.38)}
+html body .modes-container.event-games .tile-rummy{--tile:#062c78;--glow:rgba(40,110,255,.38)}
+html body .modes-container.event-games .tile-poker{--tile:#07533c;--glow:rgba(30,220,150,.28)}
+html body .modes-container.event-games .tile-nolimit{--tile:#60320c;--glow:rgba(255,174,50,.28)}
+html body .modes-container.event-games .tile-blind{--tile:#07545b;--glow:rgba(50,220,220,.3)}
+html body .modes-container.event-games .tile-andar{--tile:#4c123f;--glow:rgba(255,65,180,.3)}
+html body .modes-container.event-games .joker-art b{position:absolute;font-size:45px;filter:drop-shadow(0 5px 4px #0009)}
+html body .modes-container.event-games .joker-art b:first-child{transform:translate(-23px,5px) rotate(-17deg)}
+html body .modes-container.event-games .joker-art b:nth-child(2){transform:translateY(-8px);z-index:2}
+html body .modes-container.event-games .joker-art b:last-child{transform:translate(23px,5px) rotate(17deg)}
+html body .modes-container.event-games .andar-art b{display:grid;place-items:center;width:51px;height:51px;margin:-3px;border:5px dashed #fff;border-radius:50%;background:radial-gradient(circle,#f5d66b,#ad071f 65%,#50000b);color:white;font:bold 27px Georgia;text-shadow:0 2px 3px #000;box-shadow:0 5px 8px #0009}
+html body .modes-container.event-games .andar-art b:last-child{background:radial-gradient(circle,#ffe07a,#1c4eaa 65%,#071a50)}
+html body .modes-container.event-games .code-tile:active{transform:translateY(4px) scale(.975)!important;filter:brightness(1.12)!important}
+@media(hover:hover){html body .modes-container.event-games .code-tile:hover{transform:translateY(-7px) scale(1.02)!important;filter:brightness(1.08)!important}}
+@media(max-width:900px){html body .modes-container.event-games{justify-content:flex-start!important;gap:12px!important;padding:16px 12px 24px!important}html body .modes-container.event-games .event-game-card.code-tile{flex-basis:clamp(112px,18.5vw,146px)!important;width:clamp(112px,18.5vw,146px)!important;min-width:clamp(112px,18.5vw,146px)!important;height:clamp(150px,25vw,196px)!important;min-height:clamp(150px,25vw,196px)!important}}
+@media(max-width:520px){html body .modes-container.event-games{gap:9px!important;padding:14px 10px 20px!important}html body .modes-container.event-games .event-game-card.code-tile{flex:0 0 clamp(100px,27vw,122px)!important;width:clamp(100px,27vw,122px)!important;min-width:clamp(100px,27vw,122px)!important;height:clamp(132px,35.6vw,164px)!important;min-height:clamp(132px,35.6vw,164px)!important}}
+
 </style>
 </head>
 <body>
@@ -2252,13 +2297,13 @@ html body .modes-container.event-games .event-game-card:active{
       
     </div>
     <section class="modes-container event-games" aria-label="Game modes">
-      <button class="event-game-card" id="classicBtn" aria-label="Teen Patti"><img src="./assets/images/teen-patti-event-frame.webp?v=3" alt="Teen Patti" loading="eager"></button>
-      <button class="event-game-card" id="privateBtn" aria-label="Rummy"><img src="./assets/images/rummy-event-frame.webp?v=3" alt="Rummy" loading="eager"></button>
-      <button class="event-game-card" id="pokerBtn" aria-label="Poker"><img src="./assets/images/poker-event-frame.webp?v=3" alt="Poker" loading="lazy"></button>
-      <button class="event-game-card" id="jokerBtn" aria-label="Joker"><img src="./assets/images/joker-event-frame.webp?v=3" alt="Joker" loading="lazy"></button>
-      <button class="event-game-card" id="noLimitBtn" aria-label="No Limit"><img src="./assets/images/no-limit-event-frame.webp?v=3" alt="No Limit" loading="lazy"></button>
-      <button class="event-game-card" id="blindBtn" aria-label="Blind"><img src="./assets/images/blind-event-frame.webp?v=3" alt="Blind" loading="lazy"></button>
-      <button class="event-game-card" id="andarBaharBtn" aria-label="Andar Bahar"><img src="./assets/images/andar-bahar-event-frame.webp?v=3" alt="Andar Bahar" loading="lazy"></button>
+      <button class="event-game-card code-tile tile-teen" id="classicBtn" aria-label="Teen Patti"><span class="tile-title">TEEN PATTI</span><span class="tile-art"><i class="play-card red">A<span>♥</span></i><i class="play-card black">A<span>♠</span></i><i class="play-card red">A<span>♦</span></i></span><span class="tile-chips"><i></i><i></i><i></i></span></button>
+      <button class="event-game-card code-tile tile-rummy" id="privateBtn" aria-label="Rummy"><span class="tile-title">RUMMY</span><span class="tile-art"><i class="play-card black">J<span>♠</span></i><i class="play-card red">Q<span>♥</span></i><i class="play-card black">K<span>♠</span></i><i class="play-card red">A<span>♦</span></i></span><span class="tile-chips"><i></i><i></i><i></i></span></button>
+      <button class="event-game-card code-tile tile-poker" id="pokerBtn" aria-label="Poker"><span class="tile-title">POKER</span><span class="tile-art"><i class="play-card black">A<span>♠</span></i><i class="play-card red">A<span>♥</span></i></span><span class="tile-chips"><i></i><i></i><i></i></span></button>
+      <button class="event-game-card code-tile tile-joker" id="jokerBtn" aria-label="Joker"><span class="tile-title">JOKER</span><span class="tile-art joker-art"><b>🃏</b><b>🃏</b><b>🃏</b></span><span class="tile-chips"><i></i><i></i><i></i></span></button>
+      <button class="event-game-card code-tile tile-nolimit" id="noLimitBtn" aria-label="No Limit"><span class="tile-title">NO LIMIT</span><span class="tile-art"><i class="play-card black">A<span>♠</span></i><i class="play-card red">A<span>♥</span></i><i class="play-card red">A<span>♦</span></i></span><span class="tile-chips"><i></i><i></i><i></i><i></i></span></button>
+      <button class="event-game-card code-tile tile-blind" id="blindBtn" aria-label="Blind"><span class="tile-title">POT BLIND</span><span class="tile-art"><i class="play-card black">A<span>♠</span></i><i class="play-card red">A<span>♥</span></i><i class="play-card red">A<span>♦</span></i></span><span class="tile-chips"><i></i><i></i><i></i></span></button>
+      <button class="event-game-card code-tile tile-andar" id="andarBaharBtn" aria-label="Andar Bahar"><span class="tile-title">ANDAR<br>BAHAR</span><span class="tile-art andar-art"><b>A</b><b>B</b></span><span class="tile-chips"><i></i><i></i></span></button>
     </section>
   </main>
   <footer class="bottom-bar">
