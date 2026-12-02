@@ -1938,6 +1938,73 @@ html body .modes-container.event-games .event-game-card:active{
  }
 }
 
+
+/* Reference-matched electric-blue glass button treatment */
+html body .modes-container.event-games{gap:13px!important;padding:22px 16px 30px!important}
+html body .modes-container.event-games .event-game-card{
+ position:relative!important;isolation:isolate!important;overflow:visible!important;
+ flex:0 0 130px!important;width:130px!important;min-width:130px!important;max-width:130px!important;
+ height:166px!important;min-height:166px!important;max-height:166px!important;
+ padding:7px!important;margin:0!important;border:0!important;border-radius:25px!important;
+ background:linear-gradient(145deg,#f7ffff 0%,#43eaff 7%,#087cff 19%,#061b78 42%,#04d9ff 73%,#f6ffff 91%,#087cff 100%)!important;
+ box-shadow:0 0 0 2px rgba(0,12,60,.95),inset 0 0 0 2px rgba(255,255,255,.78),
+ inset 0 0 9px 4px rgba(0,205,255,.85),0 0 9px 3px rgba(0,190,255,.95),
+ 0 0 22px 7px rgba(0,91,255,.55),0 9px 16px rgba(0,0,0,.62)!important;
+ transform:none!important;transition:transform .18s ease,filter .18s ease!important;
+ scroll-snap-align:center!important;
+}
+html body .modes-container.event-games .event-game-card:before{
+ content:""!important;position:absolute!important;inset:5px!important;z-index:3!important;
+ border-radius:19px!important;pointer-events:none!important;
+ border:2px solid rgba(194,250,255,.9)!important;
+ box-shadow:inset 0 0 8px rgba(40,213,255,.5),0 0 8px rgba(0,203,255,.75)!important;
+ background:
+ linear-gradient(132deg,rgba(255,255,255,.48) 0%,rgba(255,255,255,.12) 12%,transparent 31%),
+ linear-gradient(180deg,rgba(30,120,255,.13),transparent 48%,rgba(0,9,48,.22))!important;
+}
+html body .modes-container.event-games .event-game-card:after{
+ content:""!important;position:absolute!important;left:10px!important;right:10px!important;top:9px!important;
+ height:18%!important;z-index:4!important;pointer-events:none!important;border-radius:18px 18px 55% 55%!important;
+ background:linear-gradient(180deg,rgba(255,255,255,.48),rgba(255,255,255,.12) 38%,transparent)!important;
+ filter:blur(1px)!important;
+}
+html body .modes-container.event-games .event-game-card img{
+ position:absolute!important;inset:9px!important;display:block!important;
+ width:calc(100% - 18px)!important;height:calc(100% - 18px)!important;
+ min-width:0!important;max-width:none!important;min-height:0!important;max-height:none!important;
+ object-fit:cover!important;object-position:center!important;border:0!important;
+ border-radius:17px!important;z-index:1!important;
+ box-shadow:inset 0 0 14px rgba(0,0,0,.32)!important;
+}
+html body .modes-container.event-games .event-game-card:active{
+ transform:translateY(3px) scale(.98)!important;filter:brightness(1.12)!important;
+ box-shadow:inset 0 0 0 2px rgba(255,255,255,.8),0 0 12px 4px rgba(0,190,255,.9),0 3px 8px rgba(0,0,0,.55)!important;
+}
+@media(hover:hover){
+ html body .modes-container.event-games .event-game-card:hover{
+  transform:translateY(-3px)!important;filter:brightness(1.08)!important;
+  box-shadow:0 0 0 2px rgba(0,12,60,.95),inset 0 0 0 2px rgba(255,255,255,.9),
+  inset 0 0 12px 5px rgba(0,205,255,.9),0 0 14px 5px rgba(0,190,255,1),
+  0 0 28px 9px rgba(0,91,255,.68),0 12px 18px rgba(0,0,0,.62)!important;
+ }
+}
+@media(max-width:900px){
+ html body .modes-container.event-games{gap:11px!important;padding:18px 12px 25px!important}
+ html body .modes-container.event-games .event-game-card{
+  flex-basis:clamp(108px,18.5vw,130px)!important;width:clamp(108px,18.5vw,130px)!important;
+  min-width:clamp(108px,18.5vw,130px)!important;height:clamp(138px,23vw,166px)!important;
+  min-height:clamp(138px,23vw,166px)!important;
+ }
+}
+@media(max-width:520px){
+ html body .modes-container.event-games{gap:10px!important;padding:15px 10px 21px!important}
+ html body .modes-container.event-games .event-game-card{
+  flex:0 0 clamp(100px,29vw,122px)!important;width:clamp(100px,29vw,122px)!important;
+  min-width:clamp(100px,29vw,122px)!important;height:clamp(126px,36vw,150px)!important;
+  min-height:clamp(126px,36vw,150px)!important;border-radius:22px!important;
+ }
+}
+
 </style>
 </head>
 <body>
