@@ -1107,6 +1107,12 @@
       overflow:hidden!important;
     }
     .top-bar #profileAvatarTap .profile-avatar,
+    .top-bar #profileAvatarTap .profile-dragon-frame{
+      position:absolute!important;left:-14%!important;top:-14%!important;width:128%!important;height:128%!important;
+      max-width:none!important;max-height:none!important;display:block!important;object-fit:contain!important;
+      border:0!important;border-radius:0!important;padding:0!important;margin:0!important;
+      pointer-events:none!important;z-index:5!important
+    }
     .top-bar #profileAvatarTap #profileAvatarImage{
       display:block!important;width:100%!important;height:100%!important;
       min-width:0!important;min-height:0!important;border-radius:50%!important;
@@ -1518,11 +1524,11 @@
       transform:none!important;box-sizing:border-box!important;width:88px!important;height:88px!important;
       min-width:88px!important;max-width:88px!important;min-height:88px!important;max-height:88px!important;
       flex:0 0 88px!important;aspect-ratio:1/1!important;padding:2px!important;margin:0!important;
-      border:2px solid #d5dde3!important;border-radius:50%!important;overflow:hidden!important;
-      background:transparent!important;box-shadow:none!important
+      border:0!important;border-radius:50%!important;overflow:visible!important;
+      background:transparent!important;box-shadow:none!important;z-index:2!important
     }
     .top-bar #profileAvatarTap .profile-avatar{
-      position:absolute!important;inset:3px!important;display:block!important;box-sizing:border-box!important;
+      position:absolute!important;inset:12%!important;display:block!important;box-sizing:border-box!important;
       width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;
       margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;
       overflow:hidden!important;background:transparent!important;box-shadow:none!important
@@ -1550,7 +1556,7 @@
   <div class="bg-glow" aria-hidden="true"></div>
   <header class="top-bar">
     <section class="profile-banner" aria-label="Player profile">
-      <button class="profile-avatar-wrap" id="profileAvatarTap" type="button" aria-label="Choose an in-game avatar"><div class="profile-avatar" aria-label="Player avatar"><img id="profileAvatarImage" src="./assets/images/1000049624-512x512.png" alt="Player avatar"></div><span class="badge-crown" aria-hidden="true">♛</span><span class="badge-ruby" aria-hidden="true"></span></button>
+      <button class="profile-avatar-wrap" id="profileAvatarTap" type="button" aria-label="Choose an in-game avatar"><div class="profile-avatar" aria-label="Player avatar"><img id="profileAvatarImage" src="./assets/images/1000049624-512x512.png" alt="Player avatar"></div><img class="profile-dragon-frame" src="./assets/images/dragon_avatar_frame_1024.png" alt="" aria-hidden="true"><span class="badge-crown" aria-hidden="true">♛</span><span class="badge-ruby" aria-hidden="true"></span></button>
       <div class="profile-pill">
         <div class="profile-details">
           <div class="profile-name-row"><h4 id="playerName" aria-label="Player name"></h4></div>
