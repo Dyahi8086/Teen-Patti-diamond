@@ -2170,6 +2170,57 @@ html body .modes-container.event-games .event-game-card:active{
  }
 }
 
+
+/* Fit each existing WebP card artwork exactly: its gold frame is already inside the image */
+html body .modes-container.event-games{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ gap:14px!important;padding:18px 14px 26px!important;
+ overflow-x:auto!important;overflow-y:visible!important;scroll-snap-type:x mandatory!important;
+ box-sizing:border-box!important;
+}
+html body .modes-container.event-games .event-game-card{
+ position:relative!important;display:block!important;flex:0 0 146px!important;
+ width:146px!important;min-width:146px!important;max-width:146px!important;
+ height:196px!important;min-height:196px!important;max-height:196px!important;
+ padding:0!important;margin:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;overflow:visible!important;
+ box-shadow:none!important;outline:none!important;
+ transform:translateY(-3px)!important;transition:transform .18s ease,filter .18s ease!important;
+ scroll-snap-align:center!important;isolation:isolate!important;
+}
+html body .modes-container.event-games .event-game-card:before,
+html body .modes-container.event-games .event-game-card:after{content:none!important;display:none!important}
+html body .modes-container.event-games .event-game-card img{
+ position:absolute!important;inset:0!important;display:block!important;
+ width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;
+ max-width:100%!important;max-height:100%!important;
+ padding:0!important;margin:0!important;border:0!important;border-radius:0!important;
+ object-fit:fill!important;object-position:center!important;
+ filter:drop-shadow(0 4px 0 rgba(72,34,7,.85)) drop-shadow(0 9px 8px rgba(0,0,0,.42))!important;
+}
+html body .modes-container.event-games .event-game-card:active{
+ transform:translateY(3px) scale(.98)!important;filter:brightness(1.06)!important;
+}
+@media(hover:hover){html body .modes-container.event-games .event-game-card:hover{
+ transform:translateY(-6px)!important;filter:brightness(1.05)!important;
+}}
+@media(max-width:900px){
+ html body .modes-container.event-games{justify-content:flex-start!important;gap:12px!important;padding:16px 12px 24px!important}
+ html body .modes-container.event-games .event-game-card{
+  flex:0 0 clamp(112px,18.5vw,146px)!important;
+  width:clamp(112px,18.5vw,146px)!important;min-width:clamp(112px,18.5vw,146px)!important;
+  height:clamp(150px,25vw,196px)!important;min-height:clamp(150px,25vw,196px)!important;
+ }
+}
+@media(max-width:520px){
+ html body .modes-container.event-games{gap:9px!important;padding:14px 10px 20px!important}
+ html body .modes-container.event-games .event-game-card{
+  flex:0 0 clamp(100px,27vw,122px)!important;width:clamp(100px,27vw,122px)!important;
+  min-width:clamp(100px,27vw,122px)!important;height:clamp(132px,35.6vw,164px)!important;
+  min-height:clamp(132px,35.6vw,164px)!important;
+ }
+}
+
 </style>
 </head>
 <body>
