@@ -1630,14 +1630,109 @@
         min-width:84px!important;max-width:84px!important;min-height:84px!important;max-height:84px!important}
     }
 
-</style>
+
+    /* Warm autumn lobby + compact gold profile panel */
+    body{
+      background:
+        radial-gradient(ellipse at 12% 18%,rgba(255,205,91,.28),transparent 30%),
+        radial-gradient(ellipse at 82% 24%,rgba(255,111,28,.28),transparent 34%),
+        radial-gradient(ellipse at 50% 88%,rgba(110,30,12,.42),transparent 46%),
+        linear-gradient(145deg,#3b160b 0%,#8e3514 34%,#bd571c 62%,#3d170d 100%)!important;
+      background-color:#54200e!important;
+    }
+    body:before{
+      content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.24;
+      background:
+        radial-gradient(ellipse 9px 22px at 8% 18%,#f6a13d 0 48%,transparent 52%),
+        radial-gradient(ellipse 8px 19px at 19% 73%,#e58a2d 0 48%,transparent 52%),
+        radial-gradient(ellipse 10px 24px at 35% 12%,#f2b44a 0 48%,transparent 52%),
+        radial-gradient(ellipse 8px 20px at 68% 82%,#e87927 0 48%,transparent 52%),
+        radial-gradient(ellipse 10px 23px at 88% 15%,#f2a13a 0 48%,transparent 52%),
+        radial-gradient(ellipse 8px 18px at 94% 64%,#d87527 0 48%,transparent 52%);
+      filter:blur(.3px);
+    }
+    .bg-glow{background:radial-gradient(circle,rgba(255,190,67,.22),transparent 70%)!important}
+    header.top-bar{position:relative;z-index:3;align-items:center!important;gap:10px!important}
+    html body header.top-bar section.profile-banner{
+      position:relative!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;
+      flex:0 0 auto!important;width:auto!important;max-width:min(340px,48vw)!important;min-width:190px!important;
+      height:100px!important;min-height:100px!important;max-height:100px!important;
+      gap:10px!important;padding:8px 12px!important;margin:0!important;overflow:visible!important;
+      border:2px solid #f8c65a!important;border-radius:15px!important;
+      background:linear-gradient(120deg,rgba(65,24,10,.96),rgba(126,54,18,.92))!important;
+      box-shadow:inset 0 0 0 2px rgba(255,224,139,.28),0 5px 18px rgba(30,8,2,.42)!important;
+    }
+    html body header.top-bar section.profile-banner:before{
+      content:"";display:block!important;position:absolute;inset:4px;border:1px solid rgba(255,225,151,.55);
+      border-radius:10px;pointer-events:none;
+    }
+    html body header.top-bar section.profile-banner>button#profileAvatarTap{
+      position:relative!important;display:block!important;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important;
+      flex:0 0 66px!important;width:66px!important;height:66px!important;min-width:66px!important;max-width:66px!important;
+      min-height:66px!important;max-height:66px!important;padding:3px!important;margin:0!important;
+      border:2px solid #ffe18a!important;border-radius:50%!important;
+      background:linear-gradient(135deg,#fff2ad,#b66a16)!important;
+      box-shadow:0 0 0 3px #71300d,0 0 13px rgba(255,190,56,.48)!important;overflow:hidden!important;z-index:2!important;
+    }
+    html body header.top-bar section.profile-banner>button#profileAvatarTap>img#profileAvatarImage{
+      position:absolute!important;display:block!important;inset:3px!important;width:calc(100% - 6px)!important;
+      height:calc(100% - 6px)!important;min-width:0!important;max-width:none!important;min-height:0!important;max-height:none!important;
+      object-fit:cover!important;border:0!important;border-radius:50%!important;transform:none!important;z-index:2!important;
+    }
+    html body header.top-bar section.profile-banner .profile-pill{
+      display:flex!important;position:relative!important;flex:1 1 auto!important;min-width:0!important;
+      padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;
+      box-shadow:none!important;z-index:1!important;
+    }
+    html body header.top-bar section.profile-banner .profile-details{display:flex!important;flex-direction:column!important;gap:4px!important;min-width:0!important}
+    html body header.top-bar section.profile-banner .profile-name-row{
+      display:flex!important;align-items:center!important;gap:4px!important;border:0!important;padding:0!important;
+    }
+    html body header.top-bar section.profile-banner .profile-name-row h4{
+      color:#ffe6a0!important;font:800 14px Poppins,sans-serif!important;max-width:145px!important;
+      white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;text-shadow:0 1px 3px #351006!important;
+    }
+    html body header.top-bar section.profile-banner .profile-id-row{
+      display:flex!important;align-items:center!important;gap:5px!important;padding:0!important;
+      color:#f4d2a0!important;font-size:9px!important;
+    }
+    html body header.top-bar section.profile-banner .profile-id-row b{color:#fff1c9!important;font-size:9px!important}
+    html body header.top-bar section.profile-banner .copy-id{width:22px!important;height:20px!important;font-size:12px!important}
+    html body header.top-bar section.profile-banner .profile-meta-row{
+      display:flex!important;align-items:center!important;gap:7px!important;margin:0!important;
+      color:#ffd56b!important;font-size:8px!important;font-weight:800!important;
+    }
+    .top-right-group{position:relative;z-index:2}
+    @media(max-width:650px){
+      header.top-bar{flex-direction:row!important;align-items:center!important;flex-wrap:wrap!important;gap:7px!important;padding:7px 9px!important}
+      html body header.top-bar section.profile-banner{
+        flex:0 0 auto!important;width:min(270px,calc(100vw - 105px))!important;max-width:270px!important;min-width:0!important;
+        height:82px!important;min-height:82px!important;max-height:82px!important;padding:6px 8px!important;gap:8px!important;
+      }
+      html body header.top-bar section.profile-banner>button#profileAvatarTap{
+        flex-basis:56px!important;width:56px!important;height:56px!important;min-width:56px!important;max-width:56px!important;
+        min-height:56px!important;max-height:56px!important;
+      }
+      html body header.top-bar section.profile-banner .profile-name-row h4{font-size:12px!important;max-width:120px!important}
+      html body header.top-bar section.profile-banner .profile-id-row,
+      html body header.top-bar section.profile-banner .profile-id-row b{font-size:8px!important}
+      html body header.top-bar section.profile-banner .profile-meta-row{gap:5px!important;font-size:7px!important}
+      .top-bar>.top-right-group{width:auto!important;max-width:100%!important;min-width:0!important;flex:1 1 auto!important}
+    }
+    @media(max-width:390px){
+      html body header.top-bar section.profile-banner{width:calc(100vw - 100px)!important;height:76px!important;min-height:76px!important;max-height:76px!important}
+      html body header.top-bar section.profile-banner>button#profileAvatarTap{width:50px!important;height:50px!important;flex-basis:50px!important;min-width:50px!important;max-width:50px!important}
+      html body header.top-bar section.profile-banner .profile-name-row h4{font-size:11px!important}
+    }
+
+  </style>
 </head>
 <body>
   <div class="bg-glow" aria-hidden="true"></div>
   <header class="top-bar">
-    <section class="profile-banner" aria-label="Player profile" style="position:relative!important;display:block!important;flex:0 0 112px!important;width:112px!important;height:112px!important;min-width:112px!important;max-width:112px!important;min-height:112px!important;max-height:112px!important;padding:0!important;margin:0!important;overflow:visible!important;transform:none!important">
-      <button class="profile-avatar-wrap" id="profileAvatarTap" type="button" aria-label="Choose an in-game avatar" style="position:absolute!important;display:block!important;left:0!important;top:0!important;right:auto!important;bottom:auto!important;width:112px!important;height:112px!important;min-width:112px!important;max-width:112px!important;min-height:112px!important;max-height:112px!important;flex:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important;transform:none!important">
-        <img id="profileAvatarImage" class="profile-avatar-photo" src="./assets/images/1000049624-512x512.png" alt="Player avatar" style="position:absolute!important;display:block!important;left:24%!important;top:24%!important;right:auto!important;bottom:auto!important;width:52%!important;height:52%!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center!important;margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;transform:none!important;z-index:2!important">
+    <section class="profile-banner" aria-label="Player profile" >
+      <button class="profile-avatar-wrap" id="profileAvatarTap" type="button" aria-label="Choose an in-game avatar" >
+        <img id="profileAvatarImage" class="profile-avatar-photo" src="./assets/images/1000049624-512x512.png" alt="Player avatar" >
         
       <div class="profile-pill">
         <div class="profile-details">
