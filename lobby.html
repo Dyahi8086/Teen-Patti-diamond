@@ -2554,6 +2554,34 @@ html body .modes-container.event-games .event-game-card:not(.image-tile){
  backdrop-filter:blur(14px) saturate(155%)!important;-webkit-backdrop-filter:blur(14px) saturate(155%)!important;
 }
 
+
+/* Final title correction: mask baked decorative lettering and overlay clean bold casino titles. */
+html body .modes-container.event-games .event-game-card.image-tile:before{
+ content:""!important;display:block!important;position:absolute!important;top:0!important;
+ left:0!important;right:0!important;height:29%!important;z-index:2!important;
+ border:0!important;border-radius:21px 21px 8px 8px!important;pointer-events:none!important;
+ background:linear-gradient(180deg,var(--title-mask) 0%,var(--title-mask) 72%,transparent 100%)!important;
+ box-shadow:none!important;
+}
+html body .modes-container.event-games .tile-teen{--title-mask:#3b071d!important}
+html body .modes-container.event-games .tile-rummy{--title-mask:#061b54!important}
+html body .modes-container.event-games .tile-poker{--title-mask:#032b1c!important}
+html body .modes-container.event-games .tile-joker{--title-mask:#26053d!important}
+html body .modes-container.event-games .tile-nolimit{--title-mask:#351606!important}
+html body .modes-container.event-games .event-game-card.image-tile .game-frame-label,
+html body .modes-container.event-games .event-game-card:not(.image-tile) .tile-title{
+ position:absolute!important;top:8px!important;left:4px!important;right:4px!important;
+ z-index:4!important;display:block!important;text-align:center!important;
+ white-space:normal!important;overflow:visible!important;
+ font-family:Arial,Helvetica,sans-serif!important;font-size:clamp(13px,2vw,22px)!important;
+ font-weight:1000!important;font-style:italic!important;letter-spacing:.25px!important;line-height:1.02!important;
+ color:#ffe15a!important;-webkit-text-fill-color:#ffe15a!important;-webkit-text-stroke:.7px #8d3c00!important;
+ background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;
+ text-shadow:0 1px 0 #fff5b0,0 2px 0 #e5a300,0 3px 0 #934000,0 5px 6px rgba(0,0,0,.9),0 0 10px rgba(255,202,55,.65)!important;
+ filter:none!important;pointer-events:none!important;
+}
+html body .modes-container.event-games .event-game-card.image-tile .game-frame-image{z-index:0!important}
+
 </style>
 </head>
 <body>
