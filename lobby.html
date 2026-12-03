@@ -2398,6 +2398,58 @@ html body .modes-container.event-games .event-game-card.image-tile .game-frame-l
 /* Use the five supplied WebP game frames without changing the seven-tile layout. */
 html body .modes-container.event-games .event-game-card.image-tile{padding:0!important;overflow:hidden!important;}
 html body .modes-container.event-games .event-game-card.image-tile .game-frame-image{display:block!important;width:100%!important;height:100%!important;object-fit:fill!important;flex:none!important;position:absolute!important;inset:0!important;}
+
+/* Unified purple-magenta liquid glass lobby theme */
+html body{
+ background:
+  radial-gradient(ellipse at 12% 18%,rgba(255,35,190,.34) 0%,transparent 36%),
+  radial-gradient(ellipse at 88% 22%,rgba(133,42,255,.38) 0%,transparent 38%),
+  radial-gradient(ellipse at 50% 82%,rgba(208,20,155,.24) 0%,transparent 42%),
+  radial-gradient(ellipse at 50% 45%,rgba(54,15,105,.58) 0%,transparent 62%),
+  linear-gradient(135deg,#10051f 0%,#250638 42%,#120522 100%)!important;
+ background-color:#10051f!important;
+}
+html body .bg-glow{
+ background:radial-gradient(circle,rgba(255,44,203,.28) 0%,rgba(126,42,255,.16) 38%,transparent 72%)!important;
+ width:480px!important;height:480px!important;
+}
+html body .modes-container.event-games .event-game-card{
+ position:relative!important;
+ border:1.5px solid rgba(255,210,255,.62)!important;
+ border-radius:23px!important;
+ background:linear-gradient(145deg,rgba(255,255,255,.23),rgba(179,91,255,.10) 38%,rgba(37,8,65,.52))!important;
+ box-shadow:inset 0 1px 2px rgba(255,255,255,.72),inset 0 -12px 22px rgba(15,0,35,.42),
+ 0 0 0 1px rgba(255,65,211,.22),0 9px 24px rgba(0,0,0,.42),0 0 18px rgba(210,55,255,.20)!important;
+ backdrop-filter:blur(16px) saturate(145%)!important;
+ -webkit-backdrop-filter:blur(16px) saturate(145%)!important;
+}
+html body .modes-container.event-games .event-game-card.image-tile{
+ border:2px solid rgba(255,222,255,.78)!important;
+ border-radius:23px!important;
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.42),0 0 0 2px rgba(188,63,255,.34),
+ 0 8px 22px rgba(0,0,0,.48),0 0 18px rgba(223,54,255,.24)!important;
+}
+html body .modes-container.event-games .event-game-card.image-tile .game-frame-image{
+ border-radius:20px!important;
+}
+html body .modes-container.event-games .event-game-card.image-tile .game-frame-label,
+html body .modes-container.event-games .event-game-card .tile-title{
+ color:#fff1a6!important;
+ font-family:Georgia,"Times New Roman",serif!important;
+ font-weight:900!important;
+ letter-spacing:1px!important;
+ -webkit-text-stroke:.35px #9a4a00!important;
+ text-shadow:0 1px 0 #fff8d0,0 2px 0 #c47a12,0 3px 0 #743000,
+ 0 5px 7px rgba(0,0,0,.92),0 0 12px rgba(255,190,45,.82)!important;
+ filter:drop-shadow(0 1px 2px rgba(0,0,0,.65))!important;
+}
+html body .modes-container.event-games .event-game-card .tile-title{
+ font-size:clamp(14px,1.45vw,19px)!important;
+}
+html body .modes-container.event-games .event-game-card.image-tile .game-frame-label{
+ top:7px!important;font-size:clamp(11px,1.25vw,16px)!important;
+}
+
 </style>
 </head>
 <body>
