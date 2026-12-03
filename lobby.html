@@ -2384,6 +2384,17 @@ html body .modes-container.event-games .andar-chip{display:grid!important;place-
 html body .modes-container.event-games .andar-chip.blue{background:radial-gradient(circle at 30% 25%,#b8e6ff,#1266c7 60%,#071b4d)!important}
 
 
+
+/* Game names sit in the empty space above each supplied frame image. */
+html body .modes-container.event-games .event-game-card.image-tile .game-frame-label{
+ position:absolute!important;top:5px!important;left:4px!important;right:4px!important;z-index:2!important;
+ display:block!important;text-align:center!important;white-space:nowrap!important;
+ font-family:Georgia,serif!important;font-size:clamp(10px,1.25vw,15px)!important;
+ line-height:1.15!important;font-weight:900!important;letter-spacing:.7px!important;
+ color:#fff1b0!important;text-shadow:0 1px 1px #2b0900,0 2px 4px #000,0 0 7px #d28b20!important;
+ pointer-events:none!important;
+}
+
 /* Use the five supplied WebP game frames without changing the seven-tile layout. */
 html body .modes-container.event-games .event-game-card.image-tile{padding:0!important;overflow:hidden!important;}
 html body .modes-container.event-games .event-game-card.image-tile .game-frame-image{display:block!important;width:100%!important;height:100%!important;object-fit:fill!important;flex:none!important;position:absolute!important;inset:0!important;}
@@ -2418,11 +2429,11 @@ html body .modes-container.event-games .event-game-card.image-tile .game-frame-i
       
     </div>
     <section class="modes-container event-games" aria-label="Game modes">
-      <button class="event-game-card code-tile tile-teen image-tile" id="classicBtn" aria-label="Teen Patti"><img class="game-frame-image" src="./assets/images/teen-patti-event-frame.webp" alt="Teen Patti"></button>
-      <button class="event-game-card code-tile tile-rummy image-tile" id="privateBtn" aria-label="Rummy"><img class="game-frame-image" src="./assets/images/rummy-event-frame.webp" alt="Rummy"></button>
-      <button class="event-game-card code-tile tile-poker image-tile" id="pokerBtn" aria-label="Poker"><img class="game-frame-image" src="./assets/images/poker-event-frame.webp" alt="Poker"></button>
-      <button class="event-game-card code-tile tile-joker image-tile" id="jokerBtn" aria-label="Joker"><img class="game-frame-image" src="./assets/images/joker-event-frame.webp" alt="Joker"></button>
-      <button class="event-game-card code-tile tile-nolimit image-tile" id="noLimitBtn" aria-label="No Limit"><img class="game-frame-image" src="./assets/images/no-limit-event-frame.webp" alt="No Limit"></button>
+      <button class="event-game-card code-tile tile-teen image-tile" id="classicBtn" aria-label="Teen Patti"><span class="game-frame-label">TEEN PATTI</span><img class="game-frame-image" src="./assets/images/teen-patti-event-frame.webp" alt="Teen Patti"></button>
+      <button class="event-game-card code-tile tile-rummy image-tile" id="privateBtn" aria-label="Rummy"><span class="game-frame-label">RUMMY</span><img class="game-frame-image" src="./assets/images/rummy-event-frame.webp" alt="Rummy"></button>
+      <button class="event-game-card code-tile tile-poker image-tile" id="pokerBtn" aria-label="Poker"><span class="game-frame-label">POKER</span><img class="game-frame-image" src="./assets/images/poker-event-frame.webp" alt="Poker"></button>
+      <button class="event-game-card code-tile tile-joker image-tile" id="jokerBtn" aria-label="Joker"><span class="game-frame-label">JOKER</span><img class="game-frame-image" src="./assets/images/joker-event-frame.webp" alt="Joker"></button>
+      <button class="event-game-card code-tile tile-nolimit image-tile" id="noLimitBtn" aria-label="No Limit"><span class="game-frame-label">NO LIMIT</span><img class="game-frame-image" src="./assets/images/no-limit-event-frame.webp" alt="No Limit"></button>
       <button class="event-game-card code-tile tile-blind" id="blindBtn" aria-label="Pot Blind"><span class="tile-title">POT BLIND</span><span class="tile-art"><span class="playing-card black" style="--rot:-17deg"><b>A</b><em>♠</em><small>♠</small></span><span class="playing-card red" style="--rot:0deg"><b>A</b><em>♥</em><small>♥</small></span><span class="playing-card red" style="--rot:17deg"><b>A</b><em>♦</em><small>♦</small></span></span><span class="tile-chips"><i class="casino-chip chip-red"></i><i class="casino-chip chip-blue"></i><i class="casino-chip chip-red"></i></span></button>
       <button class="event-game-card code-tile tile-andar" id="andarBaharBtn" aria-label="Andar Bahar"><span class="tile-title">ANDAR<br>BAHAR</span><span class="tile-art"><span class="andar-chip">A</span><span class="andar-chip blue">B</span></span><span class="tile-chips"><i class="casino-chip chip-red"></i><i class="casino-chip chip-blue"></i><i class="casino-chip chip-red"></i></span></button>
     </section>
