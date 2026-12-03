@@ -2450,6 +2450,60 @@ html body .modes-container.event-games .event-game-card.image-tile .game-frame-l
  top:7px!important;font-size:clamp(11px,1.25vw,16px)!important;
 }
 
+
+/* Rebuild lobby tile headings to match the large embossed gold POKER reference. */
+html body .modes-container.event-games .event-game-card.image-tile{
+ border:2px solid #55ff9b!important;
+ border-radius:24px!important;
+ background:linear-gradient(145deg,rgba(15,255,135,.26),rgba(5,30,25,.55))!important;
+ box-shadow:inset 0 0 0 2px rgba(220,255,235,.72),
+ inset 0 0 18px rgba(0,255,125,.38),
+ 0 0 8px #00ff83,0 0 22px rgba(0,255,120,.58),
+ 0 10px 22px rgba(0,0,0,.45)!important;
+}
+html body .modes-container.event-games .event-game-card.image-tile:before{
+ content:""!important;display:block!important;position:absolute!important;
+ left:3px!important;right:3px!important;top:3px!important;height:22%!important;
+ z-index:1!important;border-radius:18px 18px 8px 8px!important;
+ background:linear-gradient(180deg,rgba(0,35,18,.98),rgba(0,48,25,.90) 72%,rgba(0,25,16,.18))!important;
+ box-shadow:inset 0 1px 5px rgba(255,255,255,.28)!important;
+ pointer-events:none!important;
+}
+html body .modes-container.event-games .event-game-card.image-tile .game-frame-label,
+html body .modes-container.event-games .event-game-card .tile-title{
+ position:absolute!important;top:5px!important;left:4px!important;right:4px!important;
+ z-index:3!important;display:block!important;text-align:center!important;
+ white-space:nowrap!important;overflow:visible!important;
+ font-family:Arial Black,Impact,Georgia,serif!important;
+ font-size:clamp(13px,1.75vw,22px)!important;font-weight:1000!important;
+ font-style:italic!important;letter-spacing:.35px!important;line-height:1.12!important;
+ color:#fff0a0!important;
+ -webkit-text-stroke:.55px #9b4b00!important;
+ background:linear-gradient(180deg,#fffbd0 0%,#ffe75b 28%,#ffb800 58%,#c66a00 82%,#fff0a0 100%)!important;
+ -webkit-background-clip:text!important;background-clip:text!important;
+ -webkit-text-fill-color:transparent!important;
+ text-shadow:0 1px 0 #fff6c4,0 2px 0 #d88a00,0 3px 0 #8b3c00,
+ 0 5px 1px #250d00,0 7px 8px rgba(0,0,0,.95),0 0 12px rgba(255,194,48,.75)!important;
+ filter:drop-shadow(0 2px 2px rgba(0,0,0,.9))!important;
+ pointer-events:none!important;
+}
+html body .modes-container.event-games .event-game-card.image-tile .game-frame-image{
+ z-index:0!important;border-radius:20px!important;
+}
+html body .modes-container.event-games .event-game-card:not(.image-tile){
+ border:2px solid #55ff9b!important;border-radius:24px!important;
+ background:linear-gradient(145deg,rgba(0,255,120,.28),rgba(10,34,35,.72))!important;
+ box-shadow:inset 0 0 0 2px rgba(220,255,235,.62),
+ inset 0 0 20px rgba(0,255,125,.32),0 0 9px #00ff83,
+ 0 0 22px rgba(0,255,120,.48),0 10px 22px rgba(0,0,0,.48)!important;
+ backdrop-filter:blur(15px) saturate(150%)!important;
+ -webkit-backdrop-filter:blur(15px) saturate(150%)!important;
+}
+html body .modes-container.event-games .event-game-card:not(.image-tile) .tile-title{
+ position:relative!important;top:auto!important;left:auto!important;right:auto!important;
+ width:100%!important;font-size:clamp(13px,1.75vw,22px)!important;
+}
+
 </style>
 </head>
 <body>
