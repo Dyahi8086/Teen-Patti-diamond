@@ -2643,6 +2643,26 @@ html body .modes-container.event-games .event-game-card.image-tile:before{
 }
 html body .modes-container.event-games .event-game-card.image-tile .game-frame-label{display:none!important}
 
+
+/* Reduce all seven game cards evenly without changing their artwork or order. */
+html body .modes-container.event-games .event-game-card{
+ width:200px!important;height:210px!important;min-width:0!important;max-width:200px!important;
+ flex:0 0 200px!important;aspect-ratio:auto!important;
+}
+@media(max-width:900px){
+ html body .modes-container.event-games .event-game-card{
+  width:clamp(112px,25vw,170px)!important;height:clamp(118px,26.25vw,179px)!important;
+  max-width:170px!important;flex:0 0 clamp(112px,25vw,170px)!important;
+ }
+}
+@media(max-width:520px){
+ html body .modes-container.event-games{gap:8px!important;flex-wrap:wrap!important}
+ html body .modes-container.event-games .event-game-card{
+  width:clamp(96px,26vw,126px)!important;height:clamp(101px,27.3vw,132px)!important;
+  max-width:126px!important;flex:0 0 clamp(96px,26vw,126px)!important;
+ }
+}
+
 </style>
 </head>
 <body>
