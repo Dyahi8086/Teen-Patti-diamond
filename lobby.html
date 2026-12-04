@@ -2636,6 +2636,13 @@ html body .modes-container.event-games .tile-andar{--tile-neon:#ff39ce!important
 html body .modes-container.event-games .tile-blind{--title-fill:rgba(0,62,78,.98)!important;--tile-neon:#25eaff!important}
 html body .modes-container.event-games .tile-andar{--title-fill:rgba(76,5,59,.98)!important;--tile-neon:#ff39ce!important}
 
+
+/* Keep titles baked into the WebP artwork; remove all code-drawn title overlays. */
+html body .modes-container.event-games .event-game-card.image-tile:before{
+ content:none!important;display:none!important;background:none!important;box-shadow:none!important;
+}
+html body .modes-container.event-games .event-game-card.image-tile .game-frame-label{display:none!important}
+
 </style>
 </head>
 <body>
@@ -2667,13 +2674,13 @@ html body .modes-container.event-games .tile-andar{--title-fill:rgba(76,5,59,.98
       
     </div>
     <section class="modes-container event-games" aria-label="Game modes">
-      <button class="event-game-card code-tile tile-teen image-tile" id="classicBtn" aria-label="Teen Patti"><span class="game-frame-label">TEEN PATTI</span><img class="game-frame-image" src="./assets/images/teen-patti-event-frame.webp" alt="Teen Patti"></button>
-      <button class="event-game-card code-tile tile-rummy image-tile" id="privateBtn" aria-label="Rummy"><span class="game-frame-label">RUMMY</span><img class="game-frame-image" src="./assets/images/rummy-event-frame.webp" alt="Rummy"></button>
-      <button class="event-game-card code-tile tile-poker image-tile" id="pokerBtn" aria-label="Poker"><span class="game-frame-label">POKER</span><img class="game-frame-image" src="./assets/images/poker-event-frame.webp" alt="Poker"></button>
-      <button class="event-game-card code-tile tile-joker image-tile" id="jokerBtn" aria-label="Joker"><span class="game-frame-label">JOKER</span><img class="game-frame-image" src="./assets/images/joker-event-frame.webp" alt="Joker"></button>
-      <button class="event-game-card code-tile tile-nolimit image-tile" id="noLimitBtn" aria-label="No Limit"><span class="game-frame-label">NO LIMIT</span><img class="game-frame-image" src="./assets/images/no-limit-event-frame.webp" alt="No Limit"></button>
-      <button class="event-game-card code-tile tile-blind image-tile" id="blindBtn" aria-label="Pot Blind"><span class="game-frame-label">POT BLIND</span><img class="game-frame-image" src="./assets/images/pot-blind-event-frame.webp" alt="Pot Blind"></button>
-      <button class="event-game-card code-tile tile-andar image-tile" id="andarBaharBtn" aria-label="Andar Bahar"><span class="game-frame-label">ANDAR BAHAR</span><img class="game-frame-image" src="./assets/images/andar-bahar-event-frame.webp" alt="Andar Bahar"></button>
+      <button class="event-game-card code-tile tile-teen image-tile" id="classicBtn" aria-label="Teen Patti"><img class="game-frame-image" src="./assets/images/teen-patti-event-frame.webp" alt="Teen Patti"></button>
+      <button class="event-game-card code-tile tile-rummy image-tile" id="privateBtn" aria-label="Rummy"><img class="game-frame-image" src="./assets/images/rummy-event-frame.webp" alt="Rummy"></button>
+      <button class="event-game-card code-tile tile-poker image-tile" id="pokerBtn" aria-label="Poker"><img class="game-frame-image" src="./assets/images/poker-event-frame.webp" alt="Poker"></button>
+      <button class="event-game-card code-tile tile-joker image-tile" id="jokerBtn" aria-label="Joker"><img class="game-frame-image" src="./assets/images/joker-event-frame.webp" alt="Joker"></button>
+      <button class="event-game-card code-tile tile-nolimit image-tile" id="noLimitBtn" aria-label="No Limit"><img class="game-frame-image" src="./assets/images/no-limit-event-frame.webp" alt="No Limit"></button>
+      <button class="event-game-card code-tile tile-blind image-tile" id="blindBtn" aria-label="Pot Blind"><img class="game-frame-image" src="./assets/images/pot-blind-event-frame.webp" alt="Pot Blind"></button>
+      <button class="event-game-card code-tile tile-andar image-tile" id="andarBaharBtn" aria-label="Andar Bahar"><img class="game-frame-image" src="./assets/images/andar-bahar-event-frame.webp" alt="Andar Bahar"></button>
     </section>
   </main>
   <footer class="bottom-bar">
