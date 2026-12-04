@@ -2697,23 +2697,39 @@ html body .modes-container.event-games .event-game-card.image-tile .game-frame-i
 }
 
 
-/* Force genuinely compact cards on every screen size; keep all seven in one row. */
-html body .center-stage{min-width:0!important;overflow:hidden!important}
+/* Seven equal compact WebP cards: one fixed row, no wrapping or vertical jumps. */
+html body .center-stage{min-width:0!important;width:100%!important;overflow:hidden!important}
 html body .modes-container.event-games{
- display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;align-items:center!important;
- gap:6px!important;width:100%!important;min-width:0!important;overflow-x:auto!important;overflow-y:hidden!important;
- scrollbar-width:none!important;-webkit-overflow-scrolling:touch!important;
+ display:grid!important;
+ grid-template-columns:repeat(7,minmax(0,1fr))!important;
+ grid-auto-flow:column!important;
+ gap:4px!important;
+ width:100%!important;max-width:100%!important;min-width:0!important;
+ padding:6px 4px!important;box-sizing:border-box!important;
+ align-items:stretch!important;justify-content:stretch!important;
+ overflow:hidden!important;
 }
-html body .modes-container.event-games::-webkit-scrollbar{display:none!important}
 html body .modes-container.event-games .event-game-card{
- display:block!important;width:64px!important;height:78px!important;
- min-width:64px!important;min-height:0!important;max-width:64px!important;max-height:78px!important;
- flex:0 0 64px!important;padding:0!important;aspect-ratio:auto!important;
+ display:block!important;
+ width:100%!important;min-width:0!important;max-width:none!important;
+ height:auto!important;min-height:0!important;max-height:none!important;
+ aspect-ratio:3/4!important;flex:none!important;
+ padding:0!important;margin:0!important;box-sizing:border-box!important;
+ align-self:stretch!important;justify-self:stretch!important;
+ transform:none!important;filter:none!important;box-shadow:none!important;
 }
 html body .modes-container.event-games .event-game-card .game-frame-image{
- display:block!important;width:100%!important;height:100%!important;object-fit:fill!important;
+ display:block!important;position:absolute!important;inset:0!important;
+ width:100%!important;height:100%!important;object-fit:fill!important;
 }
-
+html body .modes-container.event-games .event-game-card.image-tile{
+ position:relative!important;overflow:hidden!important;
+}
+html body .modes-container.event-games .event-game-card:hover,
+html body .modes-container.event-games .event-game-card:active,
+html body .modes-container.event-games .event-game-card:focus{
+ transform:none!important;filter:none!important;box-shadow:none!important;
+}
 </style>
 </head>
 <body>
