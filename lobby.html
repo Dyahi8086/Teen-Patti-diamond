@@ -2697,20 +2697,19 @@ html body .modes-container.event-games .event-game-card.image-tile .game-frame-i
 }
 
 
-/* Seven small, equal cards in one centered row. Fixed flex-basis prevents overlap and wrapping. */
+/* Seven visibly smaller equal cards; preserve WebP artwork and keep one row. */
 html body .center-stage{min-width:0!important;width:100%!important;overflow:hidden!important}
 html body .modes-container.event-games{
  display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
  justify-content:center!important;align-items:center!important;
- gap:6px!important;width:100%!important;max-width:100%!important;min-width:0!important;
- padding:6px 4px!important;box-sizing:border-box!important;
- overflow:hidden!important;
+ gap:5px!important;width:100%!important;max-width:100%!important;min-width:0!important;
+ padding:5px 3px!important;box-sizing:border-box!important;overflow:hidden!important;
 }
 html body .modes-container.event-games .event-game-card{
  display:block!important;position:relative!important;
- flex:0 0 clamp(48px,6vw,78px)!important;
- width:clamp(48px,6vw,78px)!important;
- min-width:clamp(48px,6vw,78px)!important;max-width:78px!important;
+ flex:0 0 clamp(38px,4.2vw,58px)!important;
+ width:clamp(38px,4.2vw,58px)!important;
+ min-width:clamp(38px,4.2vw,58px)!important;max-width:58px!important;
  height:auto!important;min-height:0!important;max-height:none!important;
  aspect-ratio:3/4!important;padding:0!important;margin:0!important;
  box-sizing:border-box!important;overflow:hidden!important;
