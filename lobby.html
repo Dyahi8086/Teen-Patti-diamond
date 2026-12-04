@@ -2697,29 +2697,24 @@ html body .modes-container.event-games .event-game-card.image-tile .game-frame-i
 }
 
 
-/* Seven compact cards: fixed small width, centered as one row. */
+/* Seven small, equal cards in one centered row. Fixed flex-basis prevents overlap and wrapping. */
 html body .center-stage{min-width:0!important;width:100%!important;overflow:hidden!important}
 html body .modes-container.event-games{
- display:grid!important;
- grid-template-columns:repeat(7,clamp(42px,6.5vw,96px))!important;
- grid-auto-flow:row!important;
- gap:6px!important;
- width:100%!important;max-width:100%!important;min-width:0!important;
+ display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+ justify-content:center!important;align-items:center!important;
+ gap:6px!important;width:100%!important;max-width:100%!important;min-width:0!important;
  padding:6px 4px!important;box-sizing:border-box!important;
- align-items:stretch!important;justify-content:center!important;
  overflow:hidden!important;
 }
 html body .modes-container.event-games .event-game-card{
- display:block!important;
- width:100%!important;min-width:0!important;max-width:96px!important;
+ display:block!important;position:relative!important;
+ flex:0 0 clamp(48px,6vw,78px)!important;
+ width:clamp(48px,6vw,78px)!important;
+ min-width:clamp(48px,6vw,78px)!important;max-width:78px!important;
  height:auto!important;min-height:0!important;max-height:none!important;
- aspect-ratio:3/4!important;flex:none!important;
- padding:0!important;margin:0!important;box-sizing:border-box!important;
- align-self:stretch!important;justify-self:center!important;
+ aspect-ratio:3/4!important;padding:0!important;margin:0!important;
+ box-sizing:border-box!important;overflow:hidden!important;
  transform:none!important;filter:none!important;box-shadow:none!important;
-}
-html body .modes-container.event-games .event-game-card.image-tile{
- position:relative!important;overflow:hidden!important;
 }
 html body .modes-container.event-games .event-game-card .game-frame-image{
  display:block!important;position:absolute!important;inset:0!important;
@@ -2729,10 +2724,6 @@ html body .modes-container.event-games .event-game-card:hover,
 html body .modes-container.event-games .event-game-card:active,
 html body .modes-container.event-games .event-game-card:focus{
  transform:none!important;filter:none!important;box-shadow:none!important;
-}
-@media(max-width:520px){
- html body .modes-container.event-games{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:3px!important}
- html body .modes-container.event-games .event-game-card{width:100%!important;max-width:none!important}
 }
 </style>
 </head>
