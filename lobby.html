@@ -2696,6 +2696,34 @@ html body .modes-container.event-games .event-game-card.image-tile .game-frame-i
  }
 }
 
+
+/* Match the reference: compact portrait cards in one unbroken horizontal row. */
+html body .center-stage{min-width:0!important;overflow:hidden!important}
+html body .modes-container.event-games{
+ display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;
+ align-items:center!important;gap:8px!important;width:100%!important;min-width:0!important;
+ overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none!important;
+ -webkit-overflow-scrolling:touch!important;touch-action:pan-x pan-y!important;
+}
+html body .modes-container.event-games::-webkit-scrollbar{display:none!important}
+html body .modes-container.event-games .event-game-card{
+ width:120px!important;height:145px!important;min-width:120px!important;max-width:120px!important;
+ flex:0 0 120px!important;aspect-ratio:120/145!important;
+}
+@media(max-width:900px){
+ html body .modes-container.event-games .event-game-card{
+  width:100px!important;height:121px!important;min-width:100px!important;max-width:100px!important;
+  flex:0 0 100px!important;
+ }
+}
+@media(max-width:520px){
+ html body .modes-container.event-games{gap:6px!important;padding:8px 5px!important;flex-wrap:nowrap!important}
+ html body .modes-container.event-games .event-game-card{
+  width:82px!important;height:99px!important;min-width:82px!important;max-width:82px!important;
+  flex:0 0 82px!important;
+ }
+}
+
 </style>
 </head>
 <body>
