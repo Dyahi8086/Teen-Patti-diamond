@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
   <meta name="theme-color" content="#0f0524">
   <link rel="manifest" href="./manifest.json">
   <title>Teen Patti Diamond - Royal Lobby</title>
@@ -2660,6 +2660,39 @@ html body .modes-container.event-games .event-game-card{
  html body .modes-container.event-games .event-game-card{
   width:clamp(96px,26vw,126px)!important;height:clamp(101px,27.3vw,132px)!important;
   max-width:126px!important;flex:0 0 clamp(96px,26vw,126px)!important;
+ }
+}
+
+
+/* Final lobby sizing and no-zoom/no-glow behavior */
+html,body{max-width:100%;overflow-x:hidden;overscroll-behavior: none;touch-action:pan-x pan-y}
+html body .modes-container.event-games{justify-content:center!important;align-items:center!important;gap:10px!important;flex-wrap:wrap!important}
+html body .modes-container.event-games .event-game-card{
+ width:150px!important;height:158px!important;min-width:0!important;max-width:150px!important;
+ flex:0 0 150px!important;transform:none!important;filter:none!important;
+ border:1px solid rgba(255,255,255,.22)!important;
+ box-shadow:none!important;transition:none!important;
+}
+html body .modes-container.event-games .event-game-card:hover,
+html body .modes-container.event-games .event-game-card:active,
+html body .modes-container.event-games .event-game-card:focus{
+ transform:none!important;filter:none!important;box-shadow:none!important;
+}
+html body .modes-container.event-games .event-game-card.image-tile{
+ box-shadow:none!important;border:1px solid rgba(255,255,255,.22)!important;
+}
+html body .modes-container.event-games .event-game-card.image-tile .game-frame-image{
+ filter:none!important;box-shadow:none!important;
+}
+@media(max-width:900px){
+ html body .modes-container.event-games .event-game-card{
+  width:112px!important;height:118px!important;max-width:112px!important;flex:0 0 112px!important;
+ }
+}
+@media(max-width:520px){
+ html body .modes-container.event-games{gap:7px!important;padding:8px 6px!important}
+ html body .modes-container.event-games .event-game-card{
+  width:88px!important;height:94px!important;max-width:88px!important;flex:0 0 88px!important;
  }
 }
 
