@@ -2582,6 +2582,55 @@ html body .modes-container.event-games .event-game-card:not(.image-tile) .tile-t
 }
 html body .modes-container.event-games .event-game-card.image-tile .game-frame-image{z-index:0!important}
 
+
+/* Seven lobby titles: clean bold gold lettering over softly blended title zones. */
+html body .modes-container.event-games .event-game-card.image-tile{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+}
+html body .modes-container.event-games .event-game-card.image-tile .game-frame-image{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ object-fit:fill!important;z-index:0!important;
+}
+html body .modes-container.event-games .event-game-card.image-tile:before{
+ content:""!important;position:absolute!important;z-index:3!important;
+ top:7%!important;left:8%!important;width:84%!important;height:21%!important;
+ border-radius:48%!important;pointer-events:none!important;filter:blur(7px)!important;
+ background:radial-gradient(ellipse at center,var(--title-fill) 0%,var(--title-fill) 58%,transparent 100%)!important;
+}
+html body .modes-container.event-games .tile-teen{--title-fill:rgba(92,8,42,.98)!important;--tile-neon:#ff35bb!important}
+html body .modes-container.event-games .tile-rummy{--title-fill:rgba(5,29,87,.98)!important;--tile-neon:#3d8cff!important}
+html body .modes-container.event-games .tile-poker{--title-fill:rgba(0,52,29,.98)!important;--tile-neon:#21ff78!important}
+html body .modes-container.event-games .tile-joker{--title-fill:rgba(48,5,66,.98)!important;--tile-neon:#d64aff!important}
+html body .modes-container.event-games .tile-nolimit{--title-fill:rgba(66,29,5,.98)!important;--tile-neon:#ffb12e!important}
+html body .modes-container.event-games .event-game-card.image-tile .game-frame-label,
+html body .modes-container.event-games .event-game-card .tile-title{
+ position:absolute!important;top:9%!important;left:3%!important;right:3%!important;
+ z-index:5!important;display:block!important;text-align:center!important;
+ white-space:normal!important;overflow:visible!important;
+ font-family:Arial,Helvetica,sans-serif!important;
+ font-size:clamp(15px,2.15vw,25px)!important;font-weight:900!important;
+ font-style:italic!important;letter-spacing:.2px!important;line-height:1.02!important;
+ color:#ffe45c!important;-webkit-text-fill-color:#ffe45c!important;
+ -webkit-text-stroke:.65px #9a4700!important;background:transparent!important;
+ text-shadow:0 1px 0 #fff7bd,0 2px 0 #f0b51c,0 3px 0 #9b4b00,
+ 0 5px 5px rgba(0,0,0,.88),0 0 9px rgba(255,211,70,.72)!important;
+ filter:none!important;pointer-events:none!important;
+}
+html body .modes-container.event-games .event-game-card.image-tile{
+ border:2px solid rgba(255,255,255,.9)!important;
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.72),inset 0 0 18px rgba(255,255,255,.16),
+ 0 0 9px var(--tile-neon),0 0 20px var(--tile-neon),0 9px 20px rgba(0,0,0,.48)!important;
+}
+html body .modes-container.event-games .event-game-card:not(.image-tile){
+ border:2px solid rgba(255,255,255,.9)!important;border-radius:24px!important;
+ background:linear-gradient(145deg,rgba(255,255,255,.25),rgba(255,255,255,.07) 42%,rgba(18,4,42,.55))!important;
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.72),inset 0 0 18px rgba(255,255,255,.16),
+ 0 0 9px var(--tile-neon),0 0 20px var(--tile-neon),0 9px 20px rgba(0,0,0,.48)!important;
+ backdrop-filter:blur(14px) saturate(155%)!important;-webkit-backdrop-filter:blur(14px) saturate(155%)!important;
+}
+html body .modes-container.event-games .tile-blind{--tile-neon:#25eaff!important}
+html body .modes-container.event-games .tile-andar{--tile-neon:#ff39ce!important}
+
 </style>
 </head>
 <body>
