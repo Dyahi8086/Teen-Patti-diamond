@@ -2724,6 +2724,20 @@ html body .modes-container.event-games .event-game-card:active,
 html body .modes-container.event-games .event-game-card:focus{
  transform:none!important;filter:none!important;box-shadow:none!important;
 }
+
+/* Highest-priority override for the actual WebP tiles (they also carry .code-tile). */
+html body .modes-container.event-games .event-game-card.code-tile.image-tile{
+ flex:0 0 48px!important;
+ width:48px!important;min-width:48px!important;max-width:48px!important;
+ height:64px!important;min-height:64px!important;max-height:64px!important;
+ aspect-ratio:auto!important;padding:0!important;margin:0!important;
+ position:relative!important;overflow:hidden!important;
+}
+html body .modes-container.event-games .event-game-card.code-tile.image-tile .game-frame-image{
+ width:100%!important;height:100%!important;object-fit:fill!important;
+ position:absolute!important;inset:0!important;display:block!important;
+}
+html body .modes-container.event-games{display:flex!important;flex-wrap:nowrap!important;justify-content:center!important;gap:5px!important;overflow:hidden!important}
 </style>
 </head>
 <body>
