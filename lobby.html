@@ -2725,11 +2725,16 @@ html body .modes-container.event-games .event-game-card:focus{
  transform:none!important;filter:none!important;box-shadow:none!important;
 }
 
-/* Highest-priority override for the actual WebP tiles (they also carry .code-tile). */
+/* Balanced card size: seven readable portrait cards in one row. */
+html body .modes-container.event-games{
+ display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+ justify-content:center!important;align-items:center!important;gap:8px!important;
+ width:100%!important;max-width:100%!important;min-width:0!important;
+ overflow:hidden!important;padding:6px 4px!important;box-sizing:border-box!important;
+}
 html body .modes-container.event-games .event-game-card.code-tile.image-tile{
- flex:0 0 48px!important;
- width:48px!important;min-width:48px!important;max-width:48px!important;
- height:64px!important;min-height:64px!important;max-height:64px!important;
+ flex:0 0 104px!important;width:104px!important;min-width:104px!important;max-width:104px!important;
+ height:139px!important;min-height:139px!important;max-height:139px!important;
  aspect-ratio:auto!important;padding:0!important;margin:0!important;
  position:relative!important;overflow:hidden!important;
 }
@@ -2737,7 +2742,6 @@ html body .modes-container.event-games .event-game-card.code-tile.image-tile .ga
  width:100%!important;height:100%!important;object-fit:fill!important;
  position:absolute!important;inset:0!important;display:block!important;
 }
-html body .modes-container.event-games{display:flex!important;flex-wrap:nowrap!important;justify-content:center!important;gap:5px!important;overflow:hidden!important}
 </style>
 </head>
 <body>
