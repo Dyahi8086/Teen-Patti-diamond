@@ -2889,6 +2889,23 @@ html body .bottom-bar{
  box-shadow:inset 0 1px 0 rgba(225,255,235,.12),0 8px 28px rgba(0,20,8,.12)!important;
 }
 html body .bg-glow{display:none!important;}
+
+/* Player profile: show avatar, stable player ID, XP progress and Diamond VIP level */
+.top-bar>.profile-banner .profile-progress-row{display:flex!important;align-items:center!important;gap:9px!important;min-width:0!important;margin-top:7px!important;}
+.top-bar>.profile-banner .profile-xp{display:flex!important;align-items:center!important;gap:6px!important;min-width:0!important;flex:1 1 auto!important;color:#fff0a0!important;font:700 10px/1 Georgia,serif!important;white-space:nowrap!important;}
+.top-bar>.profile-banner .profile-xp>span{flex:0 0 auto!important;}
+.top-bar>.profile-banner .profile-xp-track{display:block!important;position:relative!important;flex:1 1 auto!important;min-width:35px!important;height:8px!important;overflow:hidden!important;border:1px solid #ffdc75!important;border-radius:9px!important;background:#330900!important;}
+.top-bar>.profile-banner .profile-xp-track>b{display:block!important;width:0%;height:100%!important;border-radius:8px!important;background:linear-gradient(90deg,#e58b00,#fff3a0)!important;box-shadow:0 0 7px #ffcf36!important;}
+.top-bar>.profile-banner .diamond-vip-level{flex:0 0 auto!important;padding:4px 7px!important;border:1px solid #ffe58a!important;border-radius:12px!important;background:linear-gradient(110deg,#3d2400,#a66b08,#3d2400)!important;color:#fff5be!important;font:900 9px/1 Georgia,serif!important;white-space:nowrap!important;text-shadow:0 1px 2px #260900!important;}
+@media(max-width:650px){
+ .top-bar>.profile-banner{height:110px!important;min-height:110px!important;}
+ .top-bar>.profile-banner .profile-progress-row{gap:5px!important;margin-top:5px!important;}
+ .top-bar>.profile-banner .profile-xp{gap:4px!important;font-size:8px!important;}
+ .top-bar>.profile-banner .profile-xp-track{min-width:18px!important;height:6px!important;}
+ .top-bar>.profile-banner .diamond-vip-level{padding:3px 4px!important;font-size:7px!important;}
+ .top-bar>.profile-banner .profile-id-row{font-size:8px!important;}
+}
+@media(max-width:380px){.top-bar>.profile-banner .diamond-vip-level{font-size:6px!important;padding:3px 3px!important}.top-bar>.profile-banner .profile-xp{font-size:7px!important}}
 </style>
 </head>
 <body>
@@ -2901,8 +2918,11 @@ html body .bg-glow{display:none!important;}
       <div class="profile-pill">
         <div class="profile-details">
           <div class="profile-name-row"><h4 id="playerName" aria-label="Player name"></h4></div>
-          <div class="profile-id-row"><span>ID: <b id="playerId">123456789</b></span><button class="copy-id" id="copyIdBtn" type="button" aria-label="Copy player ID">⧉</button></div>
-          <div class="profile-meta-row"><span>LEVEL 1</span><span>WINS 0</span><span>GAMES 0</span></div>
+          <div class="profile-id-row"><span>ID: <b id="playerId">—</b></span><button class="copy-id" id="copyIdBtn" type="button" aria-label="Copy player ID">⧉</button></div>
+          <div class="profile-progress-row">
+            <div class="profile-xp"><span>XP <b id="playerXp">0 / 1,000</b></span><i class="profile-xp-track"><b id="playerXpFill"></b></i></div>
+            <span class="diamond-vip-level" id="diamondVipLevel">💎 DIAMOND VIP · LV 1</span>
+          </div>
           
         </div>
       </div>
@@ -3004,7 +3024,7 @@ html body .bg-glow{display:none!important;}
     function claimFreeChips(){chips+=50000;updateCurrency();modal('🎁 Reward Claimed!','You received +50,000 free practice chips. Have fun!')}
     function claimDailySpin(){const today=new Date().toDateString();if(localStorage.getItem('tpd_last_spin')===today){modal('🎡 Daily Spin','You have already claimed today’s spin. Come back tomorrow!');return}const prizes=[25000,50000,100000];const won=prizes[Math.floor(Math.random()*prizes.length)];chips+=won;localStorage.setItem('tpd_last_spin',today);updateCurrency();modal('🎉 Spin Reward',`You won +${won.toLocaleString('en-IN')} practice chips!`)}
     function openSoon(name){modal(name,'This feature is coming in a future update. No real-money play or cash prizes.')}
-    async function initPlayer(){if(!auth){location.replace('./login.html?v=40');return}try{const {data,error}=await auth.auth.getSession();if(error||!data.session){location.replace('./login.html?v=40');return}const user=data.session.user;let name=user.is_anonymous?'Guest Player':(user.user_metadata?.full_name||user.user_metadata?.name||user.email?.split('@')[0]||'Player');try{const {data:profile}=await auth.from('profiles').select('display_name').eq('id',user.id).maybeSingle();if(profile?.display_name)name=profile.display_name}catch(e){console.warn('Profile lookup unavailable',e)}$('playerName').textContent=name;$('copyIdBtn').addEventListener('click',()=>{const id=$('playerId').textContent;if(navigator.clipboard?.writeText)navigator.clipboard.writeText(id).then(()=>modal('Player ID Copied',id)).catch(()=>modal('Player ID',id));else modal('Player ID',id)})}catch(e){console.error('Session check failed',e);location.replace('./login.html?v=40')}}
+    async function initPlayer(){if(!auth){location.replace('./login.html?v=40');return}try{const {data,error}=await auth.auth.getSession();if(error||!data.session){location.replace('./login.html?v=40');return}const user=data.session.user;let name=user.is_anonymous?'Guest Player':(user.user_metadata?.full_name||user.user_metadata?.name||user.email?.split('@')[0]||'Player');try{const {data:profile}=await auth.from('profiles').select('display_name').eq('id',user.id).maybeSingle();if(profile?.display_name)name=profile.display_name}catch(e){console.warn('Profile lookup unavailable',e)}$('playerName').textContent=name;const savedPlayerId=user.user_metadata?.player_id;let numericId=String(savedPlayerId||'');if(!/^\\d{6,12}$/.test(numericId)){let hash=0;for(const ch of String(user.id||''))hash=(hash*31+ch.charCodeAt(0))>>>0;numericId=String(100000000+(hash%900000000))}$('playerId').textContent=numericId;const xp=Math.min(readNumber('tpd_xp',0),1000);$('playerXp').textContent=xp.toLocaleString('en-IN')+' / 1,000';$('playerXpFill').style.width=(xp/10)+'%';const vipLevel=Math.max(1,Math.floor(readNumber('tpd_diamond_vip_level',1)));$('diamondVipLevel').textContent='💎 DIAMOND VIP · LV '+vipLevel;$('copyIdBtn').addEventListener('click',()=>{const id=$('playerId').textContent;if(navigator.clipboard?.writeText)navigator.clipboard.writeText(id).then(()=>modal('Player ID Copied',id)).catch(()=>modal('Player ID',id));else modal('Player ID',id)})}catch(e){console.error('Session check failed',e);location.replace('./login.html?v=40')}}
     $('addChips').addEventListener('click',claimFreeChips);$('freeChipsBtn').addEventListener('click',claimFreeChips);
     $('addDiamonds').addEventListener('click',()=>feature('Diamond Collection','Diamonds are currently display-only practice points.'));
     $('vipBtn').addEventListener('click',()=>feature('Royal Diamond Pass','VIP cosmetic rewards are planned for a future update.'));
