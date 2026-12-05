@@ -2,7 +2,7 @@
   "name": "Teen Patti Diamond",
   "short_name": "TP Diamond",
   "description": "Teen Patti Diamond game",
-  "start_url": "./login.html?v=40",
+  "start_url": "./login.html?v=53",
   "scope": "./",
   "display": "fullscreen",
   "display_override": [
@@ -10,8 +10,8 @@
     "standalone"
   ],
   "orientation": "landscape",
-  "background_color": "#210039",
-  "theme_color": "#210039",
+  "background_color": "#20b99c",
+  "theme_color": "#20b99c",
   "icons": [
     {
       "src": "./icon-192.svg",
