@@ -2772,39 +2772,43 @@ html body::after{
 }
 html body>*{position:relative;z-index:1}
 
-/* Cyan neon casino background inspired by the supplied reference. */
+/* Match reference palette: deep teal, turquoise center and electric-cyan waves. */
 html,body{
- background-color:#002d3b!important;
+ background-color:#00343f!important;
  background-image:
-  radial-gradient(ellipse at 50% 16%,rgba(0,224,230,.34) 0%,transparent 46%),
-  radial-gradient(ellipse at 8% 55%,rgba(0,183,220,.22) 0%,transparent 38%),
-  radial-gradient(ellipse at 92% 48%,rgba(0,142,255,.22) 0%,transparent 42%),
-  radial-gradient(ellipse at 50% 100%,rgba(0,220,225,.20) 0%,transparent 43%),
-  linear-gradient(145deg,#003c49 0%,#002638 52%,#001b2d 100%)!important;
+  radial-gradient(ellipse 64% 48% at 50% 25%,rgba(0,128,139,.68) 0%,rgba(0,93,109,.36) 45%,transparent 78%),
+  radial-gradient(ellipse 46% 40% at 12% 55%,rgba(0,105,126,.30) 0%,transparent 72%),
+  radial-gradient(ellipse 44% 42% at 92% 57%,rgba(0,96,133,.34) 0%,transparent 72%),
+  radial-gradient(ellipse 80% 30% at 50% 100%,rgba(0,127,151,.30) 0%,transparent 75%),
+  linear-gradient(180deg,#00343f 0%,#003b4b 38%,#002e43 68%,#003c4b 100%)!important;
  background-attachment:fixed!important;background-size:cover!important;
 }
 html body::before{
- content:"♠     ♦     ♥     ♣";position:fixed;inset:0;z-index:0;
- display:flex;align-items:flex-start;justify-content:space-around;
- padding-top:7vh;box-sizing:border-box;
- color:rgba(72,244,255,.23);font-family:Georgia,serif;
- font-size:clamp(38px,7vw,86px);letter-spacing:clamp(12px,4vw,42px);
- pointer-events:none;white-space:pre;
- text-shadow:0 0 12px rgba(0,232,255,.28),0 0 30px rgba(0,190,255,.18);
+ content:"♠";position:fixed;inset:0;z-index:0;pointer-events:none;
+ display:block;color:rgba(67,235,239,.18);
+ font-family:Georgia,serif;font-size:76px;line-height:1;
+ text-shadow:0 0 14px rgba(0,234,255,.20);
  background:
-  radial-gradient(ellipse at 50% 96%,rgba(0,245,255,.12),transparent 26%),
-  repeating-linear-gradient(0deg,transparent 0 44px,rgba(0,232,255,.10) 45px,transparent 47px),
-  repeating-linear-gradient(90deg,transparent 0 62px,rgba(0,232,255,.09) 63px,transparent 65px);
+  radial-gradient(circle at 8% 9%,#18eaff 0 2px,transparent 5px),
+  radial-gradient(circle at 21% 24%,#0be9f7 0 1px,transparent 4px),
+  radial-gradient(circle at 65% 18%,#1ceeff 0 1px,transparent 4px),
+  radial-gradient(circle at 90% 8%,#1ceeff 0 2px,transparent 5px),
+  radial-gradient(circle at 14% 63%,#10e7f1 0 1px,transparent 4px),
+  radial-gradient(circle at 82% 69%,#10e7f1 0 1px,transparent 4px),
+  radial-gradient(ellipse 75% 28% at -6% 37%,transparent 59%,rgba(0,238,255,.90) 60%,rgba(0,168,255,.62) 61%,transparent 66%),
+  radial-gradient(ellipse 75% 30% at 106% 48%,transparent 59%,rgba(0,238,255,.88) 60%,rgba(0,168,255,.56) 61%,transparent 66%),
+  radial-gradient(ellipse 78% 23% at 52% 63%,transparent 59%,rgba(0,226,255,.88) 60%,rgba(0,148,255,.55) 61%,transparent 67%),
+  repeating-linear-gradient(0deg,transparent 0 39px,rgba(0,225,239,.08) 40px,transparent 42px),
+  repeating-linear-gradient(90deg,transparent 0 58px,rgba(0,225,239,.07) 59px,transparent 61px);
+ background-repeat:no-repeat;
+ background-position:top right,0 0,0 0,0 0,0 0,0 0,center,center,center,center,center;
 }
 html body::after{
  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
  background:
-  radial-gradient(ellipse 42% 8% at 50% 88%,transparent 54%,rgba(0,242,255,.96) 57%,rgba(0,126,255,.72) 60%,transparent 67%),
-  radial-gradient(ellipse 38% 7% at 50% 91%,transparent 52%,rgba(0,222,255,.78) 56%,transparent 66%),
-  radial-gradient(ellipse 80% 27% at -4% 48%,transparent 58%,rgba(0,224,255,.70) 60%,rgba(0,104,255,.28) 63%,transparent 70%),
-  radial-gradient(ellipse 78% 25% at 104% 59%,transparent 58%,rgba(0,235,255,.68) 60%,rgba(0,104,255,.26) 64%,transparent 70%),
-  radial-gradient(circle at 13% 78%,rgba(0,245,255,.85) 0 1px,transparent 5px),
-  radial-gradient(circle at 82% 73%,rgba(0,245,255,.85) 0 1px,transparent 5px);
+  radial-gradient(ellipse 38% 7% at 50% 90%,transparent 55%,rgba(0,244,255,.96) 57%,rgba(0,140,255,.62) 60%,transparent 68%),
+  radial-gradient(ellipse 35% 6% at 50% 93%,transparent 54%,rgba(0,224,255,.82) 57%,transparent 68%),
+  linear-gradient(180deg,transparent 0%,transparent 76%,rgba(0,226,237,.05) 78%,rgba(0,226,237,.12) 100%);
 }
 html body>*{position:relative;z-index:1}
 </style>
