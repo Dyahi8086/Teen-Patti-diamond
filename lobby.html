@@ -2848,6 +2848,31 @@ html body>*{position:relative;z-index:1}
 html body .modes-container.event-games .event-game-card.image-tile{
  border:0!important;outline:0!important;background:transparent!important;box-shadow:none!important;
 }
+/* FINAL OVERRIDE: bright green lobby background must win over all legacy purple/teal rules. */
+html,body,body.bg-glow{
+ background:#20b99c!important;
+ background-image:
+  radial-gradient(ellipse 70% 58% at 50% 38%,rgba(198,255,226,.62),transparent 72%),
+  radial-gradient(ellipse 65% 50% at 12% 8%,rgba(0,255,210,.42),transparent 72%),
+  radial-gradient(ellipse 65% 50% at 90% 10%,rgba(0,220,185,.34),transparent 72%),
+  linear-gradient(180deg,#27c9a8 0%,#079d86 52%,#087d70 100%)!important;
+ background-attachment:fixed!important;background-size:cover!important;
+}
+html body::before{
+ content:"♠     ♥     ♦     ♣"!important;position:fixed!important;inset:0!important;
+ display:flex!important;align-items:flex-start!important;justify-content:space-around!important;
+ padding-top:5vh!important;pointer-events:none!important;z-index:0!important;
+ color:rgba(240,255,248,.20)!important;font-size:clamp(38px,6vw,82px)!important;
+ text-shadow:0 0 18px rgba(255,255,255,.18)!important;
+ background:linear-gradient(150deg,transparent 0 12%,rgba(255,255,255,.14) 12.2%,transparent 14% 100%),
+ linear-gradient(25deg,transparent 0 82%,rgba(255,255,255,.12) 82.2%,transparent 84% 100%)!important;
+}
+html body::after{
+ content:"♛"!important;position:fixed!important;top:3%!important;left:50%!important;
+ transform:translateX(-50%)!important;z-index:0!important;pointer-events:none!important;
+ color:#ffe28a!important;font-size:clamp(58px,8vw,100px)!important;
+ text-shadow:0 2px 0 #9b6a16,0 0 12px rgba(255,240,150,.75),0 0 28px rgba(0,255,190,.55)!important;
+}
 </style>
 </head>
 <body>
