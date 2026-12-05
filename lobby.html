@@ -2873,9 +2873,27 @@ html body::after{
  color:#ffe28a!important;font-size:clamp(58px,8vw,100px)!important;
  text-shadow:0 2px 0 #9b6a16,0 0 12px rgba(255,240,150,.75),0 0 28px rgba(0,255,190,.55)!important;
 }
+/* v55: force the visible page canvas to bright emerald green */
+html{
+ background:#20b99c!important;
+ background-image:radial-gradient(ellipse at 50% 35%,#65e8c0 0%,#20b99c 52%,#087d70 100%)!important;
+ background-attachment:fixed!important;
+}
+html body{
+ background:#20b99c!important;
+ background-image:
+  radial-gradient(ellipse 75% 65% at 50% 30%,rgba(180,255,222,.72),transparent 72%),
+  radial-gradient(ellipse 65% 55% at 8% 10%,rgba(0,255,210,.42),transparent 72%),
+  radial-gradient(ellipse 65% 55% at 92% 12%,rgba(0,220,185,.36),transparent 72%),
+  linear-gradient(180deg,#36d9b1 0%,#18bd9d 48%,#078b78 100%)!important;
+ background-color:#20b99c!important;
+ background-attachment:fixed!important;
+}
+html body .bg-glow{display:none!important;background:none!important}
+html body::before,html body::after{pointer-events:none!important}
 </style>
 </head>
-<body>
+<body style="background:#20b99c!important;background-image:linear-gradient(180deg,#36d9b1 0%,#18bd9d 48%,#078b78 100%)!important;background-color:#20b99c!important;">
   <div class="bg-glow" aria-hidden="true"></div>
   <header class="top-bar">
     <section class="profile-banner" aria-label="Player profile" >
@@ -3008,7 +3026,7 @@ html body::after{
     $('leaderboardBtn').addEventListener('click',()=>feature('Global Leaderboard','Friendly leaderboard is coming soon.'));
     $('saveBtn').addEventListener('click',()=>feature('Save Progress','Your sign-in is active. Account linking options are coming soon.'));
     updateCurrency();initPlayer();
-    if('serviceWorker'in navigator){let reloading=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)return;reloading=true;location.reload()});window.addEventListener('load',async()=>{try{const reg=await navigator.serviceWorker.register('./sw.js?v=54',{updateViaCache:'none'});await reg.update();if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}catch(e){console.warn('Service worker update check failed',e)}})}
+    if('serviceWorker'in navigator){let reloading=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)return;reloading=true;location.reload()});window.addEventListener('load',async()=>{try{const reg=await navigator.serviceWorker.register('./sw.js?v=55',{updateViaCache:'none'});await reg.update();if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}catch(e){console.warn('Service worker update check failed',e)}})}
   </script>
 </body>
 </html>
