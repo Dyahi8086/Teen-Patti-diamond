@@ -2906,6 +2906,33 @@ html body .bg-glow{display:none!important;}
  .top-bar>.profile-banner .profile-id-row{font-size:8px!important;}
 }
 @media(max-width:380px){.top-bar>.profile-banner .diamond-vip-level{font-size:6px!important;padding:3px 3px!important}.top-bar>.profile-banner .profile-xp{font-size:7px!important}}
+
+/* FIX: profile header was hidden by the temporary clean-lobby rule; restore it */
+html body header.top-bar{
+ display:flex!important;visibility:visible!important;opacity:1!important;
+ position:relative!important;z-index:5!important;width:100%!important;
+}
+html body header.top-bar section.profile-banner{
+ display:flex!important;visibility:visible!important;opacity:1!important;
+}
+html body header.top-bar section.profile-banner .profile-pill,
+html body header.top-bar section.profile-banner .profile-details{
+ display:flex!important;visibility:visible!important;opacity:1!important;
+ flex-direction:column!important;min-width:0!important;
+}
+html body header.top-bar section.profile-banner .profile-name-row,
+html body header.top-bar section.profile-banner .profile-id-row,
+html body header.top-bar section.profile-banner .profile-progress-row{
+ display:flex!important;visibility:visible!important;opacity:1!important;
+}
+html body header.top-bar section.profile-banner .profile-xp,
+html body header.top-bar section.profile-banner .diamond-vip-level{
+ display:flex!important;visibility:visible!important;opacity:1!important;
+}
+@media(max-width:650px){
+ html body header.top-bar{flex-direction:column!important;align-items:stretch!important;}
+ html body header.top-bar section.profile-banner{width:100%!important;max-width:100%!important;flex:0 0 auto!important;}
+}
 </style>
 </head>
 <body>
