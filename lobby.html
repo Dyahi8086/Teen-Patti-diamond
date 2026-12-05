@@ -2812,31 +2812,35 @@ html body::after{
 }
 html body>*{position:relative;z-index:1}
 
-/* Purple-magenta casino background matched to the supplied reference image. */
+/* Premium dark emerald casino background; remove the old purple/magenta palette. */
 html,body{
- background-color:#21002f!important;
+ background-color:#00130f!important;
  background-image:
-  radial-gradient(ellipse 76% 62% at 50% 43%,rgba(112,0,112,.34),transparent 72%),
-  radial-gradient(ellipse 62% 72% at 2% 8%,rgba(116,0,75,.46),transparent 70%),
-  radial-gradient(ellipse 58% 64% at 94% 10%,rgba(55,0,125,.48),transparent 72%),
-  radial-gradient(ellipse 70% 55% at 50% 100%,rgba(70,0,83,.34),transparent 72%),
-  linear-gradient(115deg,#31002f 0%,#260044 48%,#100022 100%)!important;
+  radial-gradient(ellipse 70% 58% at 50% 42%,rgba(0,88,63,.28),transparent 72%),
+  radial-gradient(ellipse 54% 55% at 0% 0%,rgba(0,120,88,.20),transparent 70%),
+  radial-gradient(ellipse 54% 55% at 100% 0%,rgba(0,83,105,.17),transparent 70%),
+  linear-gradient(135deg,#001c17 0%,#00110f 52%,#020b10 100%)!important;
  background-attachment:fixed!important;background-size:cover!important;
 }
 html body::before{
  content:"♠     ♥     ♣     ♦";position:fixed;inset:0;z-index:0;
  display:flex;align-items:flex-start;justify-content:space-around;
  padding-top:7vh;box-sizing:border-box;pointer-events:none;
- color:rgba(210,150,230,.055);font-family:Georgia,serif;
+ color:rgba(116,205,170,.045);font-family:Georgia,serif;
  font-size:clamp(38px,6vw,82px);letter-spacing:clamp(10px,3vw,34px);
- text-shadow:0 0 22px rgba(190,70,220,.10);
+ text-shadow:0 0 20px rgba(0,190,140,.08);
  background:
-  radial-gradient(circle at 15% 24%,rgba(255,150,245,.20) 0 1px,transparent 4px),
-  radial-gradient(circle at 82% 18%,rgba(190,130,255,.18) 0 1px,transparent 4px),
-  radial-gradient(circle at 29% 76%,rgba(255,130,225,.15) 0 1px,transparent 4px),
-  radial-gradient(circle at 76% 68%,rgba(190,130,255,.16) 0 1px,transparent 4px);
+  radial-gradient(circle at 15% 24%,rgba(80,255,205,.12) 0 1px,transparent 4px),
+  radial-gradient(circle at 82% 18%,rgba(60,210,220,.10) 0 1px,transparent 4px),
+  radial-gradient(circle at 29% 76%,rgba(80,255,205,.08) 0 1px,transparent 4px),
+  radial-gradient(circle at 76% 68%,rgba(60,210,220,.08) 0 1px,transparent 4px);
 }
 html body>*{position:relative;z-index:1}
+/* Remove the extra thin white CSS outline behind each uploaded card image. */
+html body .modes-container.event-games .event-game-card.image-tile{
+ border:0!important;outline:0!important;background:transparent!important;
+ box-shadow:none!important;
+}
 </style>
 </head>
 <body>
