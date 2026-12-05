@@ -2771,6 +2771,42 @@ html body::after{
   linear-gradient(62deg,transparent 32%,rgba(151,92,255,.055) 49%,transparent 67%);
 }
 html body>*{position:relative;z-index:1}
+
+/* Cyan neon casino background inspired by the supplied reference. */
+html,body{
+ background-color:#002d3b!important;
+ background-image:
+  radial-gradient(ellipse at 50% 16%,rgba(0,224,230,.34) 0%,transparent 46%),
+  radial-gradient(ellipse at 8% 55%,rgba(0,183,220,.22) 0%,transparent 38%),
+  radial-gradient(ellipse at 92% 48%,rgba(0,142,255,.22) 0%,transparent 42%),
+  radial-gradient(ellipse at 50% 100%,rgba(0,220,225,.20) 0%,transparent 43%),
+  linear-gradient(145deg,#003c49 0%,#002638 52%,#001b2d 100%)!important;
+ background-attachment:fixed!important;background-size:cover!important;
+}
+html body::before{
+ content:"♠     ♦     ♥     ♣";position:fixed;inset:0;z-index:0;
+ display:flex;align-items:flex-start;justify-content:space-around;
+ padding-top:7vh;box-sizing:border-box;
+ color:rgba(72,244,255,.23);font-family:Georgia,serif;
+ font-size:clamp(38px,7vw,86px);letter-spacing:clamp(12px,4vw,42px);
+ pointer-events:none;white-space:pre;
+ text-shadow:0 0 12px rgba(0,232,255,.28),0 0 30px rgba(0,190,255,.18);
+ background:
+  radial-gradient(ellipse at 50% 96%,rgba(0,245,255,.12),transparent 26%),
+  repeating-linear-gradient(0deg,transparent 0 44px,rgba(0,232,255,.10) 45px,transparent 47px),
+  repeating-linear-gradient(90deg,transparent 0 62px,rgba(0,232,255,.09) 63px,transparent 65px);
+}
+html body::after{
+ content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+ background:
+  radial-gradient(ellipse 42% 8% at 50% 88%,transparent 54%,rgba(0,242,255,.96) 57%,rgba(0,126,255,.72) 60%,transparent 67%),
+  radial-gradient(ellipse 38% 7% at 50% 91%,transparent 52%,rgba(0,222,255,.78) 56%,transparent 66%),
+  radial-gradient(ellipse 80% 27% at -4% 48%,transparent 58%,rgba(0,224,255,.70) 60%,rgba(0,104,255,.28) 63%,transparent 70%),
+  radial-gradient(ellipse 78% 25% at 104% 59%,transparent 58%,rgba(0,235,255,.68) 60%,rgba(0,104,255,.26) 64%,transparent 70%),
+  radial-gradient(circle at 13% 78%,rgba(0,245,255,.85) 0 1px,transparent 5px),
+  radial-gradient(circle at 82% 73%,rgba(0,245,255,.85) 0 1px,transparent 5px);
+}
+html body>*{position:relative;z-index:1}
 </style>
 </head>
 <body>
