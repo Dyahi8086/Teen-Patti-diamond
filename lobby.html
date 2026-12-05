@@ -2873,27 +2873,40 @@ html body::after{
  color:#ffe28a!important;font-size:clamp(58px,8vw,100px)!important;
  text-shadow:0 2px 0 #9b6a16,0 0 12px rgba(255,240,150,.75),0 0 28px rgba(0,255,190,.55)!important;
 }
-/* v55: force the visible page canvas to bright emerald green */
-html{
- background:#20b99c!important;
- background-image:radial-gradient(ellipse at 50% 35%,#65e8c0 0%,#20b99c 52%,#087d70 100%)!important;
- background-attachment:fixed!important;
-}
-html body{
- background:#20b99c!important;
+/* v56: deep emerald casino background with subtle glass reflections only */
+html,body{
+ background-color:#003b20!important;
  background-image:
-  radial-gradient(ellipse 75% 65% at 50% 30%,rgba(180,255,222,.72),transparent 72%),
-  radial-gradient(ellipse 65% 55% at 8% 10%,rgba(0,255,210,.42),transparent 72%),
-  radial-gradient(ellipse 65% 55% at 92% 12%,rgba(0,220,185,.36),transparent 72%),
-  linear-gradient(180deg,#36d9b1 0%,#18bd9d 48%,#078b78 100%)!important;
- background-color:#20b99c!important;
+  radial-gradient(ellipse 90% 55% at 50% 0%,rgba(0,255,112,.30),transparent 70%),
+  radial-gradient(ellipse 75% 58% at 8% 42%,rgba(0,210,90,.20),transparent 72%),
+  radial-gradient(ellipse 75% 58% at 92% 48%,rgba(0,255,128,.16),transparent 72%),
+  radial-gradient(ellipse 90% 48% at 50% 100%,rgba(0,170,76,.24),transparent 72%),
+  linear-gradient(180deg,#005329 0%,#00421f 48%,#002b18 100%)!important;
  background-attachment:fixed!important;
+ background-size:cover!important;
 }
-html body .bg-glow{display:none!important;background:none!important}
-html body::before,html body::after{pointer-events:none!important}
+/* No crown, no card suits, no decorative symbols */
+html body::before,html body::after{
+ content:none!important;display:none!important;
+}
+/* Keep the page panels softly translucent; leave all seven WebP cards untouched */
+html body .top-bar,
+html body .bottom-bar{
+ background:rgba(0,75,38,.24)!important;
+ border-color:rgba(150,255,190,.16)!important;
+ backdrop-filter:blur(18px) saturate(145%)!important;
+ -webkit-backdrop-filter:blur(18px) saturate(145%)!important;
+ box-shadow:inset 0 1px 0 rgba(225,255,235,.12),0 8px 28px rgba(0,20,8,.12)!important;
+}
+html body .bg-glow{
+ display:block!important;
+ width:min(76vw,760px)!important;height:min(76vw,760px)!important;
+ background:radial-gradient(circle,rgba(0,255,125,.13) 0%,rgba(0,190,85,.07) 42%,transparent 72%)!important;
+ filter:blur(24px)!important;pointer-events:none!important;
+}
 </style>
 </head>
-<body style="background:#20b99c!important;background-image:linear-gradient(180deg,#36d9b1 0%,#18bd9d 48%,#078b78 100%)!important;background-color:#20b99c!important;">
+<body>
   <div class="bg-glow" aria-hidden="true"></div>
   <header class="top-bar">
     <section class="profile-banner" aria-label="Player profile" >
@@ -3026,7 +3039,7 @@ html body::before,html body::after{pointer-events:none!important}
     $('leaderboardBtn').addEventListener('click',()=>feature('Global Leaderboard','Friendly leaderboard is coming soon.'));
     $('saveBtn').addEventListener('click',()=>feature('Save Progress','Your sign-in is active. Account linking options are coming soon.'));
     updateCurrency();initPlayer();
-    if('serviceWorker'in navigator){let reloading=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)return;reloading=true;location.reload()});window.addEventListener('load',async()=>{try{const reg=await navigator.serviceWorker.register('./sw.js?v=55',{updateViaCache:'none'});await reg.update();if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}catch(e){console.warn('Service worker update check failed',e)}})}
+    if('serviceWorker'in navigator){let reloading=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)return;reloading=true;location.reload()});window.addEventListener('load',async()=>{try{const reg=await navigator.serviceWorker.register('./sw.js?v=56',{updateViaCache:'none'});await reg.update();if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}catch(e){console.warn('Service worker update check failed',e)}})}
   </script>
 </body>
 </html>
