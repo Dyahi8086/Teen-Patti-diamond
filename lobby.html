@@ -2842,13 +2842,13 @@ html body>*{position:relative;z-index:1}
       
     </div>
     <section class="modes-container event-games" aria-label="Game modes">
-      <button class="event-game-card code-tile tile-teen image-tile" id="classicBtn" aria-label="Teen Patti"><img class="game-frame-image" src="./assets/images/teen-patti-event-frame.webp" alt="Teen Patti"></button>
-      <button class="event-game-card code-tile tile-rummy image-tile" id="privateBtn" aria-label="Rummy"><img class="game-frame-image" src="./assets/images/rummy-event-frame.webp" alt="Rummy"></button>
-      <button class="event-game-card code-tile tile-poker image-tile" id="pokerBtn" aria-label="Poker"><img class="game-frame-image" src="./assets/images/poker-event-frame.webp" alt="Poker"></button>
-      <button class="event-game-card code-tile tile-joker image-tile" id="jokerBtn" aria-label="Joker"><img class="game-frame-image" src="./assets/images/joker-event-frame.webp" alt="Joker"></button>
-      <button class="event-game-card code-tile tile-nolimit image-tile" id="noLimitBtn" aria-label="No Limit"><img class="game-frame-image" src="./assets/images/no-limit-event-frame.webp" alt="No Limit"></button>
-      <button class="event-game-card code-tile tile-blind image-tile" id="blindBtn" aria-label="Pot Blind"><img class="game-frame-image" src="./assets/images/pot-blind-event-frame.webp" alt="Pot Blind"></button>
-      <button class="event-game-card code-tile tile-andar image-tile" id="andarBaharBtn" aria-label="Andar Bahar"><img class="game-frame-image" src="./assets/images/andar-bahar-event-frame.webp" alt="Andar Bahar"></button>
+      <button class="event-game-card code-tile tile-teen image-tile" id="classicBtn" aria-label="Royal Teen Patti"><img class="game-frame-image" src="./assets/images/Royal%20Teen%20Patti.webp" alt="Royal Teen Patti"></button>
+      <button class="event-game-card code-tile tile-rummy image-tile" id="privateBtn" aria-label="Royal Rummy"><img class="game-frame-image" src="./assets/images/Royal%20Rummy.webp" alt="Royal Rummy"></button>
+      <button class="event-game-card code-tile tile-poker image-tile" id="pokerBtn" aria-label="Diamond Poker"><img class="game-frame-image" src="./assets/images/Diamond%20Poker.webp" alt="Diamond Poker"></button>
+      <button class="event-game-card code-tile tile-joker image-tile" id="jokerBtn" aria-label="Joker King"><img class="game-frame-image" src="./assets/images/Joker%20King.webp" alt="Joker King"></button>
+      <button class="event-game-card code-tile tile-nolimit image-tile" id="noLimitBtn" aria-label="No Limit X"><img class="game-frame-image" src="./assets/images/No%20Limit%20X.webp" alt="No Limit X"></button>
+      <button class="event-game-card code-tile tile-blind image-tile" id="blindBtn" aria-label="Blind Master"><img class="game-frame-image" src="./assets/images/Blind%20Master.webp" alt="Blind Master"></button>
+      <button class="event-game-card code-tile tile-andar image-tile" id="andarBaharBtn" aria-label="Andar Bahar Gold"><img class="game-frame-image" src="./assets/images/Andar%20Bahar%20Gold.webp" alt="Andar Bahar Gold"></button>
     </section>
   </main>
   <footer class="bottom-bar">
@@ -2946,7 +2946,7 @@ html body>*{position:relative;z-index:1}
     $('leaderboardBtn').addEventListener('click',()=>feature('Global Leaderboard','Friendly leaderboard is coming soon.'));
     $('saveBtn').addEventListener('click',()=>feature('Save Progress','Your sign-in is active. Account linking options are coming soon.'));
     updateCurrency();initPlayer();
-    if('serviceWorker'in navigator){let reloading=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)return;reloading=true;location.reload()});window.addEventListener('load',async()=>{try{const reg=await navigator.serviceWorker.register('./sw.js?v=43',{updateViaCache:'none'});await reg.update();if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}catch(e){console.warn('Service worker update check failed',e)}})}
+    if('serviceWorker'in navigator){let reloading=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)return;reloading=true;location.reload()});window.addEventListener('load',async()=>{try{const reg=await navigator.serviceWorker.register('./sw.js?v=46',{updateViaCache:'none'});await reg.update();if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}catch(e){console.warn('Service worker update check failed',e)}})}
   </script>
 </body>
 </html>
