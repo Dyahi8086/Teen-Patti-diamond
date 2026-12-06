@@ -114,12 +114,12 @@ body{padding:0;background:
 .classic-currency b{font-size:10px;white-space:nowrap}
 .classic-currency button{width:19px;height:19px;border:0;border-radius:50%;background:#d9b66d;color:#1d2818;font-size:15px;font-weight:900;line-height:1}
 .install-app-btn{display:none;padding:7px 8px;border:1px solid #d7b66e;border-radius:7px;background:linear-gradient(135deg,#f0d184,#b98739);color:#2b210f;font-size:8px;font-weight:900;white-space:nowrap}.classic-gear{width:30px;height:30px;flex:0 0 30px;border:1px solid rgba(208,177,108,.38);border-radius:50%;background:#0a3825;color:#e8d29e;font-size:15px}
-.classic-main{display:flex;flex:1;flex-direction:column;justify-content:center;min-height:0;overflow:hidden;padding:0}
+.classic-main{position:relative;top:-36px;display:flex;flex:1;flex-direction:column;justify-content:center;min-height:0;overflow:hidden;padding:0}
 .lobby-caption{padding:18px 16px 9px;text-align:center}
 .lobby-caption span{display:block;color:#a78c55;font-size:8px;font-weight:800;letter-spacing:2.6px}
 .lobby-caption strong{display:block;margin-top:4px;color:#f0e1bf;font:700 18px Cinzel,serif;letter-spacing:.5px}
 .game-stage{position:relative;display:flex;align-items:center;width:min(100%,1120px);min-height:0;margin:0 auto;overflow:hidden}
-.game-rail{display:flex;align-items:center;gap:13px;width:100%;margin:0 auto;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:14px max(18px,calc((100% - min(40vw,160px))/2));scrollbar-width:none}
+.game-rail{box-sizing:border-box;display:flex;align-items:center;gap:13px;width:100%;margin:0 auto;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:14px 18px;scrollbar-width:none}
 .game-rail::-webkit-scrollbar{display:none}
 .game-tile{flex:0 0 min(40vw,160px);width:min(40vw,160px);aspect-ratio:3/4;border:1px solid rgba(220,185,108,.55);border-radius:15px;overflow:hidden;padding:0;background:#082719;scroll-snap-align:center;box-shadow:0 3px 8px rgba(0,0,0,.12);transition:transform .22s,filter .22s}
 .game-tile img{display:block;width:100%;height:100%;object-fit:cover}
@@ -145,7 +145,7 @@ body{padding:0;background:
  .app-shell{max-width:100%;min-height:100dvh}
  .app-header{padding-left:clamp(20px,5vw,70px);padding-right:clamp(20px,5vw,70px)}
  .classic-top{max-width:1100px;margin:auto}
- .game-rail{justify-content:flex-start;overflow-x:auto;padding:20px max(24px,calc((100% - clamp(115px,12vw,165px))/2));scroll-padding-inline:24px}
+ .game-rail{box-sizing:border-box;justify-content:flex-start;overflow-x:auto;padding:20px 24px;scroll-padding-inline:24px}
  .game-tile{flex-basis:clamp(115px,12vw,165px);width:clamp(115px,12vw,165px)}
  .carousel-arrow{display:none}
  .free-banner,.lobby-footer{width:min(620px,90%);margin-left:auto;margin-right:auto}
@@ -270,7 +270,7 @@ function setActiveTile(){let center=rail.scrollLeft+rail.clientWidth/2,best=0,di
 rail.addEventListener('scroll',()=>requestAnimationFrame(setActiveTile),{passive:true});
 dots.forEach((dot,i)=>dot.addEventListener('click',()=>tiles[i].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})));
 window.addEventListener('resize',setActiveTile);
-function resetLobbyRail(){rail.scrollTo({left:0,behavior:'instant'});setActiveTile()}
+function resetLobbyRail(){const first=tiles[0];rail.scrollTo({left:Math.max(0,first.offsetLeft-(rail.clientWidth-first.offsetWidth)/2),behavior:'instant'});setActiveTile()}
 setTimeout(resetLobbyRail,80);setTimeout(resetLobbyRail,450);
 window.addEventListener('pageshow',resetLobbyRail);
 let pullStartX=0,pullStartY=0,pullDistance=0,pullTracking=false,pullBusy=false;
