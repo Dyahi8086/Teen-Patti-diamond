@@ -266,7 +266,7 @@ $('settingsTop').addEventListener('click',()=>showInfo('Settings','Sound and app
 let deferredInstallPrompt=null;
 const installButton=$('installApp');
 function isStandalone(){return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true}
-if(isStandalone()){installButton.style.display='none'}
+if(isStandalone()||window.Capacitor?.isNativePlatform?.()||location.protocol==='capacitor:'){installButton.style.display='none'}
 window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();deferredInstallPrompt=event;installButton.style.display='inline-flex'});
 window.addEventListener('appinstalled',()=>{deferredInstallPrompt=null;installButton.style.display='none';toast('App installed successfully')});
 installButton.addEventListener('click',async()=>{if(deferredInstallPrompt){deferredInstallPrompt.prompt();const choice=await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;if(choice?.outcome==='accepted')toast('Installing Teen Patti Diamond');else toast('Install cancelled')}else showInfo('Install Teen Patti Diamond','Chrome mein is page ko open karo. Upar ⋮ menu dabao, phir Install app ya Add to Home screen chuno. Agar option nahi dikh raha, page ko Chrome mein kholkar dobara try karo.')});
