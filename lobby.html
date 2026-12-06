@@ -3021,6 +3021,61 @@ html body header.top-bar .top-right-group{
  }
  html body header.top-bar section.profile-banner .diamond-vip-level{font-size:6px!important;padding:3px!important}
 }
+
+/* Full player profile screen */
+#playerProfileScreen{display:none;position:fixed;inset:0;z-index:10010;overflow-y:auto;overscroll-behavior:contain;padding:clamp(12px,3vw,30px);background:radial-gradient(ellipse at 50% -15%,rgba(36,108,69,.38),transparent 48%),linear-gradient(145deg,#03170f,#062819 54%,#03170f);color:#f4ead2}
+#playerProfileScreen.open{display:flex!important;align-items:flex-start;justify-content:center}
+#playerProfileScreen .pp-shell{position:relative;width:min(760px,100%);margin:auto;border:1px solid rgba(198,164,94,.48);border-radius:18px;background:linear-gradient(155deg,rgba(8,48,31,.98),rgba(3,27,18,.99));box-shadow:0 24px 70px rgba(0,0,0,.55);overflow:hidden}
+#playerProfileScreen .pp-topline{height:3px;background:linear-gradient(90deg,transparent,#b8944e 18%,#f0d79a 50%,#b8944e 82%,transparent)}
+#playerProfileScreen .pp-head{display:flex;align-items:center;justify-content:space-between;padding:17px 20px;border-bottom:1px solid rgba(198,164,94,.2)}
+#playerProfileScreen .pp-kicker{color:#c8aa6c;font:700 10px/1 Arial,sans-serif;letter-spacing:2.2px;text-transform:uppercase}
+#playerProfileScreen .pp-title{margin-top:5px;color:#f2e6c9;font:700 21px/1.1 Georgia,serif;letter-spacing:.4px}
+#playerProfileScreen .pp-close{width:34px;height:34px;border:1px solid rgba(205,177,116,.42);border-radius:50%;background:rgba(255,255,255,.04);color:#ead9b4;font:22px/1 Arial;cursor:pointer}
+#playerProfileScreen .pp-hero{position:relative;display:grid;grid-template-columns:132px minmax(0,1fr);align-items:center;gap:22px;padding:25px 26px 22px;background:linear-gradient(105deg,rgba(172,132,60,.08),transparent 65%);border-bottom:1px solid rgba(198,164,94,.2)}
+#playerProfileScreen .pp-medallion{position:relative;width:118px;height:118px;padding:6px;border:1px solid #c6a45e;border-radius:50%;background:linear-gradient(145deg,#e7d39b,#88642c 48%,#d6bc7d);box-shadow:0 0 0 5px rgba(198,164,94,.08),0 8px 22px rgba(0,0,0,.4)}
+#playerProfileScreen .pp-medallion:before{content:"";position:absolute;inset:-9px;border:1px solid rgba(201,170,104,.34);border-radius:50%}
+#playerProfileScreen .pp-medallion img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;border:2px solid #183a29}
+#playerProfileScreen .pp-medallion:after{content:"♛";position:absolute;right:-4px;bottom:1px;width:31px;height:31px;display:grid;place-items:center;border:1px solid #e0c27b;border-radius:50%;background:#123c29;color:#e9d49c;font:20px/1 Georgia,serif}
+#playerProfileScreen .pp-name{color:#fff2d5;font:700 clamp(21px,4vw,30px)/1.1 Georgia,serif;overflow-wrap:anywhere}
+#playerProfileScreen .pp-member{margin-top:7px;color:#bca77d;font:700 10px/1.2 Arial,sans-serif;letter-spacing:1.6px;text-transform:uppercase}
+#playerProfileScreen .pp-idline{display:flex;align-items:center;gap:8px;margin-top:12px;color:#b7c6bb;font:12px Arial,sans-serif}
+#playerProfileScreen .pp-idline strong{color:#f1dfb7;letter-spacing:1.1px}
+#playerProfileScreen .pp-copy{padding:5px 8px;border:1px solid rgba(201,170,104,.4);border-radius:5px;background:rgba(255,255,255,.04);color:#e5d1a1;font:10px Arial,sans-serif}
+#playerProfileScreen .pp-change{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:8px 12px;border:1px solid rgba(201,170,104,.55);border-radius:5px;background:rgba(201,170,104,.1);color:#ead8ad;font:700 10px Arial,sans-serif;letter-spacing:.4px}
+#playerProfileScreen .pp-content{padding:20px 22px 24px}
+#playerProfileScreen .pp-section-title{margin:0 0 11px;color:#d7c18f;font:700 10px/1 Arial,sans-serif;letter-spacing:1.8px;text-transform:uppercase}
+#playerProfileScreen .pp-xp-card{padding:15px 16px;border:1px solid rgba(198,164,94,.28);border-radius:9px;background:rgba(0,0,0,.16)}
+#playerProfileScreen .pp-xp-top{display:flex;justify-content:space-between;gap:10px;align-items:center;color:#f1e5ca;font:700 13px Arial,sans-serif}
+#playerProfileScreen .pp-xp-top span:last-child{color:#c5ae79;font-size:11px}
+#playerProfileScreen .pp-xp-track{height:8px;margin-top:12px;border-radius:8px;background:#163c2a;overflow:hidden}
+#playerProfileScreen .pp-xp-track i{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,#98753b,#e4c77e);box-shadow:0 0 10px rgba(220,184,102,.25)}
+#playerProfileScreen .pp-xp-foot{display:flex;justify-content:space-between;margin-top:8px;color:#9eae9f;font:10px Arial,sans-serif}
+#playerProfileScreen .pp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+#playerProfileScreen .pp-stat{min-width:0;padding:14px 12px;border:1px solid rgba(198,164,94,.24);border-radius:8px;background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(0,0,0,.12))}
+#playerProfileScreen .pp-stat-label{color:#9daf9f;font:700 9px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase}
+#playerProfileScreen .pp-stat-value{margin-top:8px;color:#f1dfb7;font:700 clamp(16px,3vw,21px)/1 Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#playerProfileScreen .pp-vip{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding:14px 16px;border:1px solid rgba(198,164,94,.34);border-radius:8px;background:linear-gradient(100deg,rgba(166,126,54,.15),rgba(0,0,0,.12))}
+#playerProfileScreen .pp-vip-name{color:#f0dfb9;font:700 14px Georgia,serif}
+#playerProfileScreen .pp-vip-note{margin-top:4px;color:#aebcae;font:10px Arial,sans-serif}
+#playerProfileScreen .pp-vip-mark{color:#d7b66d;font:28px Georgia,serif}
+#playerProfileScreen .pp-footnote{margin:15px 2px 0;color:#80988a;font:10px/1.5 Arial,sans-serif;text-align:center}
+@media(max-width:520px){
+ #playerProfileScreen{padding:8px}
+ #playerProfileScreen .pp-shell{border-radius:13px}
+ #playerProfileScreen .pp-head{padding:14px 15px}
+ #playerProfileScreen .pp-title{font-size:18px}
+ #playerProfileScreen .pp-hero{grid-template-columns:88px minmax(0,1fr);gap:15px;padding:20px 15px}
+ #playerProfileScreen .pp-medallion{width:82px;height:82px;padding:4px}
+ #playerProfileScreen .pp-medallion:after{width:25px;height:25px;font-size:16px}
+ #playerProfileScreen .pp-name{font-size:21px}
+ #playerProfileScreen .pp-member{font-size:8px;letter-spacing:1px}
+ #playerProfileScreen .pp-idline{font-size:10px;gap:5px;flex-wrap:wrap}
+ #playerProfileScreen .pp-content{padding:16px 13px 18px}
+ #playerProfileScreen .pp-grid{gap:7px}
+ #playerProfileScreen .pp-stat{padding:11px 8px}
+ #playerProfileScreen .pp-stat-label{font-size:8px}
+ #playerProfileScreen .pp-stat-value{font-size:16px}
+}
 </style>
 </head>
 <body>
@@ -3082,6 +3137,37 @@ html body header.top-bar .top-right-group{
       <p class="avatar-gallery-note">Choose from the avatars available in Teen Patti Diamond</p>
     </section>
   </div>
+
+  <div id="playerProfileScreen" aria-hidden="true">
+    <section class="pp-shell" role="dialog" aria-modal="true" aria-labelledby="ppTitle">
+      <div class="pp-topline"></div>
+      <header class="pp-head"><div><div class="pp-kicker">Teen Patti Diamond</div><div class="pp-title" id="ppTitle">Player Profile</div></div><button class="pp-close" id="ppClose" type="button" aria-label="Close profile">×</button></header>
+      <div class="pp-hero">
+        <div class="pp-medallion"><img id="ppAvatar" src="./assets/images/1000049624-512x512.png" alt="Player avatar"></div>
+        <div class="pp-identity">
+          <div class="pp-name" id="ppName">Player</div>
+          <div class="pp-member">Registered Player</div>
+          <div class="pp-idline">PLAYER ID <strong id="ppId">—</strong><button class="pp-copy" id="ppCopy" type="button">COPY</button></div>
+          <button class="pp-change" id="ppChangeAvatar" type="button">✦ CHANGE AVATAR</button>
+        </div>
+      </div>
+      <div class="pp-content">
+        <div class="pp-section-title">Player progression</div>
+        <div class="pp-xp-card">
+          <div class="pp-xp-top"><span>Experience points</span><span id="ppXpText">0 / 1,000 XP</span></div>
+          <div class="pp-xp-track"><i id="ppXpFill"></i></div>
+          <div class="pp-xp-foot"><span id="ppLevelText">Level 1</span><span id="ppXpRemaining">1,000 XP to next level</span></div>
+        </div>
+        <div class="pp-grid">
+          <div class="pp-stat"><div class="pp-stat-label">Practice chips</div><div class="pp-stat-value" id="ppChips">500,000</div></div>
+          <div class="pp-stat"><div class="pp-stat-label">Diamonds</div><div class="pp-stat-value" id="ppDiamonds">50</div></div>
+          <div class="pp-stat"><div class="pp-stat-label">VIP level</div><div class="pp-stat-value" id="ppVipLevel">LV 1</div></div>
+        </div>
+        <div class="pp-vip"><div><div class="pp-vip-name" id="ppVipName">Diamond VIP</div><div class="pp-vip-note">Current cosmetic membership tier</div></div><div class="pp-vip-mark">♛</div></div>
+        <div class="pp-footnote">Practice profile · Virtual chips only · No cash value</div>
+      </div>
+    </section>
+  </div>
   <script>
   (function(){
     const files=['1000049125-512x512.png','1000049126-512x512.png','1000049370-512x512.png','1000049372-512x512.png','1000049373-512x512.png','1000049624-512x512.png'];
@@ -3115,8 +3201,8 @@ html body header.top-bar .top-right-group{
       backdrop.classList.add('open');
       backdrop.setAttribute('aria-hidden','false');
     }
-    avatarButton.addEventListener('click',function(event){event.preventDefault();event.stopImmediatePropagation();show();},true);
-    avatarButton.addEventListener('touchend',function(event){event.preventDefault();show();},{passive:false});
+    avatarButton.addEventListener('click',function(event){event.preventDefault();event.stopImmediatePropagation();window.openPlayerProfile?.();},true);
+    avatarButton.addEventListener('touchend',function(event){event.preventDefault();window.openPlayerProfile?.();},{passive:false});
     closeButton.addEventListener('click',hide);
     backdrop.addEventListener('click',event=>{if(event.target===backdrop)hide();});
     document.addEventListener('keydown',event=>{if(event.key==='Escape')hide();});
@@ -3130,7 +3216,7 @@ html body header.top-bar .top-right-group{
     const $=id=>document.getElementById(id);
     let chips=readNumber('tpd_chips',500000),diamonds=readNumber('tpd_diamonds',50);
     function readNumber(key,fallback){const n=Number(localStorage.getItem(key));return Number.isFinite(n)&&n>=0?n:fallback}
-    function updateCurrency(){ $('chipsDisplay').textContent=chips.toLocaleString('en-IN');$('diamondsDisplay').textContent=diamonds.toLocaleString('en-IN');localStorage.setItem('tpd_chips',String(chips));localStorage.setItem('tpd_diamonds',String(diamonds))}
+    function updateCurrency(){ $('chipsDisplay').textContent=chips.toLocaleString('en-IN');$('diamondsDisplay').textContent=diamonds.toLocaleString('en-IN');localStorage.setItem('tpd_chips',String(chips));localStorage.setItem('tpd_diamonds',String(diamonds));if($('playerProfileScreen')?.classList.contains('open'))syncPlayerProfile()}
     function modal(title,message){$('modalTitle').textContent=title;$('modalBody').textContent=message;$('customModal').style.display='flex'}
     function closeModal(){$('customModal').style.display='none'}
     $('modalClose').addEventListener('click',closeModal);
@@ -3140,6 +3226,32 @@ html body header.top-bar .top-right-group{
     function claimDailySpin(){const today=new Date().toDateString();if(localStorage.getItem('tpd_last_spin')===today){modal('🎡 Daily Spin','You have already claimed today’s spin. Come back tomorrow!');return}const prizes=[25000,50000,100000];const won=prizes[Math.floor(Math.random()*prizes.length)];chips+=won;localStorage.setItem('tpd_last_spin',today);updateCurrency();modal('🎉 Spin Reward',`You won +${won.toLocaleString('en-IN')} practice chips!`)}
     function openSoon(name){modal(name,'This feature is coming in a future update. No real-money play or cash prizes.')}
     async function initPlayer(){if(!auth){location.replace('./login.html?v=40');return}try{const {data,error}=await auth.auth.getSession();if(error||!data.session){location.replace('./login.html?v=40');return}const user=data.session.user;let name=user.is_anonymous?'Guest Player':(user.user_metadata?.full_name||user.user_metadata?.name||user.email?.split('@')[0]||'Player');try{const {data:profile}=await auth.from('profiles').select('display_name').eq('id',user.id).maybeSingle();if(profile?.display_name)name=profile.display_name}catch(e){console.warn('Profile lookup unavailable',e)}$('playerName').textContent=name;const savedPlayerId=user.user_metadata?.player_id;let numericId=String(savedPlayerId||'');if(!/^[0-9]{6,12}$/.test(numericId)){let hash=0;for(const ch of String(user.id||''))hash=(hash*31+ch.charCodeAt(0))>>>0;numericId=String(100000000+(hash%900000000))}$('playerId').textContent=numericId;const xp=Math.min(readNumber('tpd_xp',0),1000);$('playerXp').textContent=xp.toLocaleString('en-IN')+' / 1,000';$('playerXpFill').style.width=(xp/10)+'%';const vipLevel=Math.max(1,Math.floor(readNumber('tpd_diamond_vip_level',1)));$('diamondVipLevel').textContent='💎 DIAMOND VIP · LV '+vipLevel;$('copyIdBtn').addEventListener('click',()=>{const id=$('playerId').textContent;if(navigator.clipboard?.writeText)navigator.clipboard.writeText(id).then(()=>modal('Player ID Copied',id)).catch(()=>modal('Player ID',id));else modal('Player ID',id)})}catch(e){console.error('Session check failed',e);location.replace('./login.html?v=40')}}
+
+    function syncPlayerProfile(){
+      const name=$('playerName')?.textContent||'Player';
+      const id=$('playerId')?.textContent||'—';
+      const xp=Math.min(readNumber('tpd_xp',0),1000);
+      const vip=Math.max(1,Math.floor(readNumber('tpd_diamond_vip_level',1)));
+      const avatar=$('profileAvatarImage')?.src||'./assets/images/1000049624-512x512.png';
+      $('ppName').textContent=name;$('ppId').textContent=id;$('ppAvatar').src=avatar;
+      $('ppXpText').textContent=xp.toLocaleString('en-IN')+' / 1,000 XP';
+      $('ppXpFill').style.width=(xp/10)+'%';
+      $('ppLevelText').textContent='Level '+vip;
+      $('ppXpRemaining').textContent=Math.max(0,1000-xp).toLocaleString('en-IN')+' XP to next level';
+      $('ppChips').textContent=chips.toLocaleString('en-IN');
+      $('ppDiamonds').textContent=diamonds.toLocaleString('en-IN');
+      $('ppVipLevel').textContent='LV '+vip;
+      $('ppVipName').textContent='Diamond VIP · Level '+vip;
+    }
+    function openPlayerProfile(){syncPlayerProfile();$('playerProfileScreen').classList.add('open');$('playerProfileScreen').setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
+    function closePlayerProfile(){$('playerProfileScreen').classList.remove('open');$('playerProfileScreen').setAttribute('aria-hidden','true');document.body.style.overflow=''}
+    window.openPlayerProfile=openPlayerProfile;
+    $('ppClose').addEventListener('click',closePlayerProfile);
+    $('playerProfileScreen').addEventListener('click',e=>{if(e.target===$('playerProfileScreen'))closePlayerProfile()});
+    $('ppChangeAvatar').addEventListener('click',()=>{closePlayerProfile();window.openInGameAvatarGallery?.()});
+    $('ppCopy').addEventListener('click',()=>{const id=$('ppId').textContent;if(navigator.clipboard?.writeText)navigator.clipboard.writeText(id).then(()=>modal('Player ID Copied',id)).catch(()=>modal('Player ID',id));else modal('Player ID',id)});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('playerProfileScreen').classList.contains('open'))closePlayerProfile()});
+
     $('addChips').addEventListener('click',claimFreeChips);$('freeChipsBtn').addEventListener('click',claimFreeChips);
     $('addDiamonds').addEventListener('click',()=>feature('Diamond Collection','Diamonds are currently display-only practice points.'));
     $('vipBtn').addEventListener('click',()=>feature('Royal Diamond Pass','VIP cosmetic rewards are planned for a future update.'));
