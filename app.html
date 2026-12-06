@@ -135,10 +135,10 @@ body{padding:0 0 calc(12px + var(--safe-bottom));background:
 .free-banner b{color:#f1dfb6;font-size:9px;letter-spacing:.7px}
 .free-banner small{color:#9db29f;font-size:8px}
 .free-banner button{padding:7px 10px;border:1px solid #e3c57f;border-radius:6px;background:linear-gradient(135deg,#f2d27d,#b88732);color:#2a210e;font-size:8px;font-weight:900}
-.lobby-footer{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 13px 4px}
+.lobby-footer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:0 10px 4px}
 .footer-action{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:7px 4px;border:1px solid rgba(208,177,108,.24);border-radius:9px;background:linear-gradient(145deg,#0c3d28,#052518);color:#e8d5a9}
 .footer-action span{font-size:17px}
-.footer-action b{font-size:7px;letter-spacing:.5px}
+.footer-action b{font-size:7px;letter-spacing:.25px}
 .footer-action.invite{background:linear-gradient(145deg,#174b36,#082b1c)}
 .bottom-nav{display:none!important}
 @media(min-width:700px){
@@ -193,8 +193,9 @@ body{padding:0 0 calc(12px + var(--safe-bottom));background:
   <div class="carousel-dots" id="gameDots"><i class="active"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="free-banner"><span class="free-icon">🎁</span><span><b>FREE PRACTICE CHIPS</b><small>Collect your daily bonus</small></span><button id="freeChipsBtn">COLLECT</button></div>
   <section class="lobby-footer">
-    <button class="footer-action" id="missionsBtn"><span>🏆</span><b>LEADERBOARD</b></button>
-    <button class="footer-action invite" id="leaderboardBtn"><span>👥</span><b>INVITE FRIENDS</b></button>
+    <button class="footer-action" id="missionsBtn"><span>🎯</span><b>MISSIONS</b></button>
+    <button class="footer-action" id="leaderboardBtn"><span>🏆</span><b>LEADERBOARD</b></button>
+    <button class="footer-action invite" id="inviteFriendsBtn"><span>👥</span><b>INVITE FRIENDS</b></button>
     <button class="footer-action" id="logoutTop"><span>↪</span><b>LOG OUT</b></button>
   </section>
 </main>
@@ -264,6 +265,7 @@ $('settingsTop').addEventListener('click',()=>showInfo('Settings','Sound and app
 $('logoutTop').addEventListener('click',async()=>{if(auth)await auth.auth.signOut();location.replace('./login.html?v=40')});
 $('missionsBtn').addEventListener('click',()=>showInfo('Daily Missions','Practice missions are coming soon.'));
 $('leaderboardBtn').addEventListener('click',()=>showInfo('Leaderboard','Friendly leaderboard is coming soon.'));
+$('inviteFriendsBtn').addEventListener('click',()=>showInfo('Invite Friends','Friend invitations are coming soon.'));
 document.querySelectorAll('[data-game]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.game==='Royal Teen Patti'){location.href='./game.html'}else showInfo(b.dataset.game,'This game mode is not implemented yet. Virtual chips only; no cash prizes.')}));
 
 const rail=$('gameRail'),tiles=[...document.querySelectorAll('.game-tile')],dots=[...$('gameDots').children];
