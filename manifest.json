@@ -4,10 +4,10 @@
   "description": "Teen Patti Diamond practice game app",
   "start_url": "./app.html?v=6",
   "scope": "./",
-  "display": "standalone",
+  "display": "fullscreen",
   "display_override": [
-    "standalone",
-    "fullscreen"
+    "fullscreen",
+    "standalone"
   ],
   "orientation": "landscape",
   "background_color": "#041b12",
