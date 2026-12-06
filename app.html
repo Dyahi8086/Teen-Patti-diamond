@@ -178,7 +178,6 @@ body{padding:0;background:
 <main class="classic-main">
   <div class="lobby-caption"><span>WELCOME BACK</span><strong>Choose Your Game</strong></div>
   <section class="game-stage" aria-label="Swipe to choose a game">
-    <button class="carousel-arrow left" id="gamePrev" aria-label="Previous game">‹</button>
     <div class="game-rail" id="gameRail">
       <button class="game-tile" data-game="Royal Teen Patti" aria-label="Royal Teen Patti"><img src="./assets/images/Royal%20Teen%20Patti.webp" alt="Royal Teen Patti"></button>
       <button class="game-tile" data-game="Royal Rummy" aria-label="Royal Rummy"><img src="./assets/images/Royal%20Rummy.webp" alt="Royal Rummy"></button>
@@ -188,7 +187,6 @@ body{padding:0;background:
       <button class="game-tile" data-game="Blind Master" aria-label="Blind Master"><img src="./assets/images/Blind%20Master.webp" alt="Blind Master"></button>
       <button class="game-tile" data-game="Andar Bahar Gold" aria-label="Andar Bahar Gold"><img src="./assets/images/Andar%20Bahar%20Gold.webp" alt="Andar Bahar Gold"></button>
     </div>
-    <button class="carousel-arrow right" id="gameNext" aria-label="Next game">›</button>
   </section>
   <div class="carousel-dots" id="gameDots"><i class="active"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
@@ -270,8 +268,6 @@ document.querySelectorAll('[data-game]').forEach(b=>b.addEventListener('click',(
 const rail=$('gameRail'),tiles=[...document.querySelectorAll('.game-tile')],dots=[...$('gameDots').children];
 function setActiveTile(){let center=rail.scrollLeft+rail.clientWidth/2,best=0,dist=Infinity;tiles.forEach((tile,i)=>{const d=Math.abs(tile.offsetLeft+tile.offsetWidth/2-center);if(d<dist){dist=d;best=i}});tiles.forEach((tile,i)=>tile.classList.toggle('active-tile',i===best));dots.forEach((dot,i)=>dot.classList.toggle('active',i===best))}
 rail.addEventListener('scroll',()=>requestAnimationFrame(setActiveTile),{passive:true});
-$('gamePrev').addEventListener('click',()=>rail.scrollBy({left:-rail.clientWidth*.72,behavior:'smooth'}));
-$('gameNext').addEventListener('click',()=>rail.scrollBy({left:rail.clientWidth*.72,behavior:'smooth'}));
 dots.forEach((dot,i)=>dot.addEventListener('click',()=>tiles[i].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})));
 window.addEventListener('resize',setActiveTile);
 function resetLobbyRail(){rail.scrollTo({left:0,behavior:'instant'});setActiveTile()}
@@ -285,7 +281,7 @@ document.addEventListener('touchend',async()=>{if(!pullTracking)return;pullTrack
 
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));const tab=b.dataset.tab;if(tab==='profile'){paintProfile();showScreen('profileScreen')}else if(tab==='wallet')showInfo('Wallet','Practice chips: '+chips.toLocaleString('en-IN')+' · Diamonds: '+diamonds.toLocaleString('en-IN'));else if(tab==='vip')showInfo('Diamond VIP','VIP cosmetic rewards are planned for a future update.');else window.scrollTo({top:0,behavior:'smooth'})}));
 init();
-if('serviceWorker'in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=63',{updateViaCache:'none'}).catch(()=>{}))}
+if('serviceWorker'in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=64',{updateViaCache:'none'}).catch(()=>{}))}
 </script>
 </body>
 </html>
