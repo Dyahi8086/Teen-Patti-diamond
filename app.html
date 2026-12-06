@@ -113,7 +113,7 @@ body{padding:0;background:
 .classic-currency>span{font-size:15px}
 .classic-currency b{font-size:10px;white-space:nowrap}
 .classic-currency button{width:19px;height:19px;border:0;border-radius:50%;background:#d9b66d;color:#1d2818;font-size:15px;font-weight:900;line-height:1}
-.install-app-btn{display:none;padding:7px 8px;border:1px solid #d7b66e;border-radius:7px;background:linear-gradient(135deg,#f0d184,#b98739);color:#2b210f;font-size:8px;font-weight:900;white-space:nowrap}.classic-gear{width:30px;height:30px;border:1px solid rgba(208,177,108,.38);border-radius:50%;background:#0a3825;color:#e8d29e;font-size:15px}
+.install-app-btn{display:none;padding:7px 8px;border:1px solid #d7b66e;border-radius:7px;background:linear-gradient(135deg,#f0d184,#b98739);color:#2b210f;font-size:8px;font-weight:900;white-space:nowrap}.classic-gear,.classic-refresh{width:30px;height:30px;flex:0 0 30px;border:1px solid rgba(208,177,108,.38);border-radius:50%;background:#0a3825;color:#e8d29e;font-size:15px}.classic-refresh{font-size:19px;line-height:1}
 .classic-main{display:flex;flex:1;flex-direction:column;justify-content:center;min-height:0;overflow:hidden;padding:0}
 .lobby-caption{padding:18px 16px 9px;text-align:center}
 .lobby-caption span{display:block;color:#a78c55;font-size:8px;font-weight:800;letter-spacing:2.6px}
@@ -171,7 +171,7 @@ body{padding:0;background:
     <div class="classic-wallet">
       <div class="classic-currency"><span>🪙</span><b id="chipsDisplay">500,000</b><button id="addChips" aria-label="Add practice chips">+</button></div>
       <div class="classic-currency gems"><span>💎</span><b id="diamondsDisplay">50</b><button id="addDiamonds" aria-label="Add diamonds">+</button></div>
-      <button class="install-app-btn" id="installApp" type="button">INSTALL</button><button class="classic-gear" id="settingsTop" aria-label="Settings">⚙</button>
+      <button class="install-app-btn" id="installApp" type="button">INSTALL</button><button class="classic-refresh" id="refreshApp" type="button" aria-label="Refresh app" title="Refresh app">↻</button><button class="classic-gear" id="settingsTop" aria-label="Settings">⚙</button>
     </div>
   </div>
 </header>
@@ -255,6 +255,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelect
 $('addChips').addEventListener('click',()=>{chips+=50000;updateBalances();toast('+50,000 free practice chips')});
 $('addDiamonds').addEventListener('click',()=>showInfo('Diamond collection','Diamonds are currently display-only practice points.'));
 $('settingsTop').addEventListener('click',()=>showInfo('Settings','Sound and appearance settings are coming soon.'));
+$('refreshApp').addEventListener('click',async()=>{const btn=$('refreshApp');btn.disabled=true;btn.textContent='…';try{if('serviceWorker'in navigator){const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update()}location.reload()}catch(e){location.reload()}});
 
 let deferredInstallPrompt=null;
 const installButton=$('installApp');
