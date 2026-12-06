@@ -92,11 +92,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* Teen Patti Gold-inspired immersive game lobby */
 html,body{min-height:100%;background:#031b12}
-body{padding:0 0 calc(12px + var(--safe-bottom));background:
+html,body{height:100%;min-height:100%;overflow:hidden}
+body{padding:0;background:
  radial-gradient(ellipse at 50% 38%,rgba(31,110,67,.38),transparent 53%),
  radial-gradient(ellipse at 12% 10%,rgba(179,143,69,.10),transparent 32%),
  linear-gradient(180deg,#062b1c 0%,#041c13 58%,#02150d 100%)}
-.app-shell{width:100%;max-width:760px;min-height:100dvh;padding:0 0 calc(12px + var(--safe-bottom));display:flex;flex-direction:column}
+.app-shell{width:100%;max-width:760px;height:100svh;height:100dvh;min-height:0;max-height:100%;overflow:hidden;padding:0;display:flex;flex-direction:column}
 .app-header{position:relative;top:auto;padding:calc(10px + var(--safe-top)) 13px 12px;background:linear-gradient(180deg,rgba(2,28,17,.98),rgba(4,39,24,.93));border-bottom:1px solid rgba(207,175,104,.28);backdrop-filter:blur(12px)}
 .gold-topline{position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#c7a25d,#f1d99c,#c7a25d,transparent)}
 .classic-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -114,7 +115,7 @@ body{padding:0 0 calc(12px + var(--safe-bottom));background:
 .classic-currency b{font-size:10px;white-space:nowrap}
 .classic-currency button{width:19px;height:19px;border:0;border-radius:50%;background:#d9b66d;color:#1d2818;font-size:15px;font-weight:900;line-height:1}
 .install-app-btn{display:none;padding:7px 8px;border:1px solid #d7b66e;border-radius:7px;background:linear-gradient(135deg,#f0d184,#b98739);color:#2b210f;font-size:8px;font-weight:900;white-space:nowrap}.classic-gear{width:30px;height:30px;border:1px solid rgba(208,177,108,.38);border-radius:50%;background:#0a3825;color:#e8d29e;font-size:15px}
-.classic-main{display:flex;flex:1;flex-direction:column;justify-content:center;min-height:0;padding:0 0 calc(8px + var(--safe-bottom))}
+.classic-main{display:flex;flex:1;flex-direction:column;justify-content:center;min-height:0;overflow:hidden;padding:0}
 .lobby-caption{padding:18px 16px 9px;text-align:center}
 .lobby-caption span{display:block;color:#a78c55;font-size:8px;font-weight:800;letter-spacing:2.6px}
 .lobby-caption strong{display:block;margin-top:4px;color:#f0e1bf;font:700 18px Cinzel,serif;letter-spacing:.5px}
@@ -191,13 +192,7 @@ body{padding:0 0 calc(12px + var(--safe-bottom));background:
     <button class="carousel-arrow right" id="gameNext" aria-label="Next game">›</button>
   </section>
   <div class="carousel-dots" id="gameDots"><i class="active"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="free-banner"><span class="free-icon">🎁</span><span><b>FREE PRACTICE CHIPS</b><small>Collect your daily bonus</small></span><button id="freeChipsBtn">COLLECT</button></div>
-  <section class="lobby-footer">
-    <button class="footer-action" id="missionsBtn"><span>🎯</span><b>MISSIONS</b></button>
-    <button class="footer-action" id="leaderboardBtn"><span>🏆</span><b>LEADERBOARD</b></button>
-    <button class="footer-action invite" id="inviteFriendsBtn"><span>👥</span><b>INVITE FRIENDS</b></button>
-    <button class="footer-action" id="logoutTop"><span>↪</span><b>LOG OUT</b></button>
-  </section>
+
 </main>
 </div>
 <nav class="bottom-nav" aria-label="App navigation">
@@ -259,7 +254,6 @@ document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',
 document.querySelectorAll('.screen-overlay').forEach(el=>el.addEventListener('click',e=>{if(e.target===el)closeScreen(el.id)}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.screen-overlay.open').forEach(el=>closeScreen(el.id))});
 $('addChips').addEventListener('click',()=>{chips+=50000;updateBalances();toast('+50,000 free practice chips')});
-$('freeChipsBtn').addEventListener('click',()=>{chips+=50000;updateBalances();toast('+50,000 free practice chips')});
 $('addDiamonds').addEventListener('click',()=>showInfo('Diamond collection','Diamonds are currently display-only practice points.'));
 $('settingsTop').addEventListener('click',()=>showInfo('Settings','Sound and appearance settings are coming soon.'));
 
@@ -271,10 +265,6 @@ window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();def
 window.addEventListener('appinstalled',()=>{deferredInstallPrompt=null;installButton.style.display='none';toast('App installed successfully')});
 installButton.addEventListener('click',async()=>{if(deferredInstallPrompt){deferredInstallPrompt.prompt();const choice=await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;if(choice?.outcome==='accepted')toast('Installing Teen Patti Diamond');else toast('Install cancelled')}else showInfo('Install Teen Patti Diamond','Chrome mein is page ko open karo. Upar ⋮ menu dabao, phir Install app ya Add to Home screen chuno. Agar option nahi dikh raha, page ko Chrome mein kholkar dobara try karo.')});
 
-$('logoutTop').addEventListener('click',async()=>{if(auth)await auth.auth.signOut();location.replace('./login.html?v=40')});
-$('missionsBtn').addEventListener('click',()=>showInfo('Daily Missions','Practice missions are coming soon.'));
-$('leaderboardBtn').addEventListener('click',()=>showInfo('Leaderboard','Friendly leaderboard is coming soon.'));
-$('inviteFriendsBtn').addEventListener('click',()=>showInfo('Invite Friends','Friend invitations are coming soon.'));
 document.querySelectorAll('[data-game]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.game==='Royal Teen Patti'){location.href='./game.html'}else showInfo(b.dataset.game,'This game mode is not implemented yet. Virtual chips only; no cash prizes.')}));
 
 const rail=$('gameRail'),tiles=[...document.querySelectorAll('.game-tile')],dots=[...$('gameDots').children];
