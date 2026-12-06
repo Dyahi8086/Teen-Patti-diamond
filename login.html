@@ -514,7 +514,7 @@ const TPD_AUTH = TPD_CONFIG_READY && window.supabase
       auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
     })
   : null;
-const TPD_LOBBY_URL = new URL('./lobby.html?v=56', window.location.href).href;
+const TPD_LOBBY_URL = new URL('./app.html?v=3', window.location.href).href;
 
 function showAuthError(error) {
   console.error('Teen Patti Diamond sign-in error:', error);
@@ -557,19 +557,7 @@ document.getElementById('guestBtn').addEventListener('click', async () => {
 // Always show the login screen when the app opens.
 // Successful Google, Facebook, or Guest sign-in redirects to the lobby above.
 
-// Lock landscape when installed as PWA / App
-if (window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: fullscreen)').matches || window.navigator.standalone) {
-  const lock = () => {
-    if (screen.orientation && screen.orientation.lock) {
-      screen.orientation.lock('landscape').catch(() => {});
-    }
-  };
-  lock();
-  window.addEventListener('load', lock);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) lock(); });
-}
-
-// PWA auto-update: check on launch/return and reload once when a new worker takes control.
+// The installed app uses the portrait Android-style app shell; do not force landscape.\n\n// PWA auto-update: check on launch/return and reload once when a new worker takes control.
 if ('serviceWorker' in navigator) {
   let refreshingAfterUpdate = false;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
@@ -580,7 +568,7 @@ if ('serviceWorker' in navigator) {
 
   window.addEventListener('load', async () => {
     try {
-      const reg = await navigator.serviceWorker.register('./sw.js?v=56', { updateViaCache: 'none' });
+      const reg = await navigator.serviceWorker.register('./sw.js?v=58', { updateViaCache: 'none' });
       await reg.update();
       if (reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
       document.addEventListener('visibilitychange', () => {
