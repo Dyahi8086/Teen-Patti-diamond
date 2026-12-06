@@ -58,7 +58,7 @@ main{flex:1;display:grid;place-items:center;padding:12px;min-height:0}
 <script>
 const $=id=>document.getElementById(id);let balance=Number(localStorage.getItem('tpd_chips')||500000),pot=1000,bet=100,seen=false;
 function render(){$('balance').textContent=balance.toLocaleString('en-IN');$('pot').textContent=pot.toLocaleString('en-IN');$('betValue').textContent=bet;$('youBet').textContent=bet;localStorage.setItem('tpd_chips',String(balance))}
-$('back').onclick=()=>location.href='./lobby.html';$('minus').onclick=()=>{bet=Math.max(100,bet-100);render()};$('plus').onclick=()=>{bet=Math.min(10000,bet+100);render()};
+$('back').onclick=()=>location.href='./app.html?v=3';$('minus').onclick=()=>{bet=Math.max(100,bet-100);render()};$('plus').onclick=()=>{bet=Math.min(10000,bet+100);render()};
 $('blind').onclick=()=>{seen=false;$('blind').classList.add('gold');$('seen').classList.remove('gold')};$('seen').onclick=()=>{seen=true;$('seen').classList.add('gold');$('blind').classList.remove('gold')};
 $('chaal').onclick=()=>{if(balance<bet){alert('Not enough practice chips');return}balance-=bet;pot+=bet;render();$('chaal').textContent='PLAYED ✓';setTimeout(()=>$('chaal').textContent='CHAAL',650)};
 $('pack').onclick=()=>{alert('You packed this practice hand. Returning to lobby.');location.href='./lobby.html'};render();
