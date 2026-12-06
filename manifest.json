@@ -2,7 +2,7 @@
   "name": "Teen Patti Diamond",
   "short_name": "TP Diamond",
   "description": "Teen Patti Diamond practice game app",
-  "start_url": "./app.html?v=2",
+  "start_url": "./app.html?v=3",
   "scope": "./",
   "display": "standalone",
   "display_override": [
