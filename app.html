@@ -89,45 +89,113 @@ button{font:inherit;color:inherit;cursor:pointer}
 .message.show{display:block}
 @media(min-width:700px){.app-shell{border-left:1px solid rgba(216,182,109,.12);border-right:1px solid rgba(216,182,109,.12)}.game-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.game-tile.wide{grid-column:span 1;aspect-ratio:3/4}}
 @media(max-width:360px){.app-header{padding-left:11px;padding-right:11px}.section{padding-left:11px;padding-right:11px}.game-grid{gap:9px}.section-title{font-size:17px}}
+
+/* Teen Patti Gold-inspired immersive game lobby */
+html,body{min-height:100%;background:#031b12}
+body{padding:0 0 calc(12px + var(--safe-bottom));background:
+ radial-gradient(ellipse at 50% 38%,rgba(31,110,67,.38),transparent 53%),
+ radial-gradient(ellipse at 12% 10%,rgba(179,143,69,.10),transparent 32%),
+ linear-gradient(180deg,#062b1c 0%,#041c13 58%,#02150d 100%)}
+.app-shell{width:100%;max-width:760px;min-height:100dvh;padding:0 0 calc(12px + var(--safe-bottom));display:flex;flex-direction:column}
+.app-header{position:relative;top:auto;padding:calc(10px + var(--safe-top)) 13px 12px;background:linear-gradient(180deg,rgba(2,28,17,.98),rgba(4,39,24,.93));border-bottom:1px solid rgba(207,175,104,.28);backdrop-filter:blur(12px)}
+.gold-topline{position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#c7a25d,#f1d99c,#c7a25d,transparent)}
+.classic-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.classic-profile{display:flex;align-items:center;gap:9px;flex:1;min-width:0;padding:0;border:0;background:none;text-align:left}
+.classic-profile .avatar{width:48px;height:48px;flex-basis:48px;border:1px solid #d1ae67;box-shadow:0 0 0 3px rgba(209,174,103,.10);font-size:24px}
+.classic-player{display:block;min-width:0;flex:1}
+.classic-player .player-name{font-size:12px}
+.classic-player small{display:block;margin-top:3px;color:#aebfae;font-size:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.classic-player small b{color:#e4cb8e}
+.classic-player i{display:block;width:min(100%,130px);height:4px;margin-top:5px;border-radius:5px;background:#1b4930;overflow:hidden}
+.classic-player i em{display:block;width:12%;height:100%;background:linear-gradient(90deg,#9d793f,#e8c879)}
+.classic-wallet{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.classic-currency{display:flex;align-items:center;gap:5px;padding:6px 7px;border:1px solid rgba(208,177,108,.25);border-radius:22px;background:#031e13;min-width:0}
+.classic-currency>span{font-size:15px}
+.classic-currency b{font-size:10px;white-space:nowrap}
+.classic-currency button{width:19px;height:19px;border:0;border-radius:50%;background:#d9b66d;color:#1d2818;font-size:15px;font-weight:900;line-height:1}
+.classic-gear{width:30px;height:30px;border:1px solid rgba(208,177,108,.38);border-radius:50%;background:#0a3825;color:#e8d29e;font-size:15px}
+.classic-main{display:flex;flex:1;flex-direction:column;justify-content:center;min-height:0;padding:0 0 calc(8px + var(--safe-bottom))}
+.lobby-caption{padding:18px 16px 9px;text-align:center}
+.lobby-caption span{display:block;color:#a78c55;font-size:8px;font-weight:800;letter-spacing:2.6px}
+.lobby-caption strong{display:block;margin-top:4px;color:#f0e1bf;font:700 18px Cinzel,serif;letter-spacing:.5px}
+.game-stage{position:relative;display:flex;align-items:center;width:100%;min-height:0;margin:auto 0;overflow:hidden}
+.game-rail{display:flex;align-items:center;gap:13px;width:100%;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:14px max(18px,calc((100vw - 190px)/2));scrollbar-width:none}
+.game-rail::-webkit-scrollbar{display:none}
+.game-tile{flex:0 0 min(48vw,190px);width:min(48vw,190px);aspect-ratio:3/4;border:1px solid rgba(220,185,108,.55);border-radius:15px;overflow:hidden;padding:0;background:#082719;scroll-snap-align:center;box-shadow:0 12px 25px rgba(0,0,0,.36),0 0 0 2px rgba(0,0,0,.18);transition:transform .22s,filter .22s}
+.game-tile img{display:block;width:100%;height:100%;object-fit:cover}
+.game-tile.active-tile{transform:scale(1.045);border-color:#f0d28a;box-shadow:0 15px 30px rgba(0,0,0,.42),0 0 16px rgba(214,179,98,.2)}
+.carousel-arrow{position:absolute;z-index:2;top:50%;transform:translateY(-50%);width:27px;height:42px;border:1px solid rgba(220,185,108,.3);border-radius:8px;background:rgba(2,26,16,.72);color:#ead49d;font-size:25px}
+.carousel-arrow.left{left:4px}.carousel-arrow.right{right:4px}
+.carousel-dots{display:flex;justify-content:center;gap:6px;padding:9px 0 13px}
+.carousel-dots i{width:6px;height:6px;border-radius:9px;background:#55715e}
+.carousel-dots i.active{width:18px;background:#d9b66d}
+.free-banner{display:flex;align-items:center;gap:10px;margin:4px 13px 12px;padding:10px 11px;border:1px solid rgba(213,176,99,.36);border-radius:10px;background:linear-gradient(100deg,rgba(12,67,42,.96),rgba(5,39,25,.96));box-shadow:0 7px 16px #0003}
+.free-icon{font-size:24px}
+.free-banner>span:nth-child(2){display:flex;flex:1;flex-direction:column;gap:3px;min-width:0}
+.free-banner b{color:#f1dfb6;font-size:9px;letter-spacing:.7px}
+.free-banner small{color:#9db29f;font-size:8px}
+.free-banner button{padding:7px 10px;border:1px solid #e3c57f;border-radius:6px;background:linear-gradient(135deg,#f2d27d,#b88732);color:#2a210e;font-size:8px;font-weight:900}
+.lobby-footer{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 13px 4px}
+.footer-action{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:7px 4px;border:1px solid rgba(208,177,108,.24);border-radius:9px;background:linear-gradient(145deg,#0c3d28,#052518);color:#e8d5a9}
+.footer-action span{font-size:17px}
+.footer-action b{font-size:7px;letter-spacing:.5px}
+.footer-action.invite{background:linear-gradient(145deg,#174b36,#082b1c)}
+.bottom-nav{display:none!important}
+@media(min-width:700px){
+ .app-shell{max-width:100%;min-height:100dvh}
+ .app-header{padding-left:clamp(20px,5vw,70px);padding-right:clamp(20px,5vw,70px)}
+ .classic-top{max-width:1100px;margin:auto}
+ .game-rail{justify-content:center;overflow-x:auto;padding:20px 5vw}
+ .game-tile{flex-basis:clamp(130px,14vw,190px);width:clamp(130px,14vw,190px)}
+ .carousel-arrow{display:none}
+ .free-banner,.lobby-footer{width:min(620px,90%);margin-left:auto;margin-right:auto}
+}
+@media(max-width:380px){
+ .classic-top{gap:5px}.classic-profile{gap:6px}.classic-profile .avatar{width:40px;height:40px;flex-basis:40px}
+ .classic-currency{gap:3px;padding:5px}.classic-currency b{font-size:9px}.classic-currency button{width:17px;height:17px}
+ .classic-wallet{gap:4px}.classic-gear{width:27px;height:27px}
+ .game-rail{gap:10px;padding-left:calc((100vw - 170px)/2);padding-right:calc((100vw - 170px)/2)}
+ .game-tile{flex-basis:170px;width:170px}
+}
 </style>
 </head>
 <body>
 <div class="app-shell">
 <header class="app-header">
-  <div class="brand-row">
-    <div class="brand">TEEN PATTI DIAMOND<small>ROYAL GAME LOUNGE</small></div>
-    <div class="header-actions"><button class="round-action" id="settingsTop" aria-label="Settings">⚙</button><button class="round-action" id="logoutTop" aria-label="Log out">↗</button></div>
-  </div>
-  <button class="player-chip" id="openProfile" type="button">
-    <span class="avatar" id="smallAvatar">♛</span>
-    <span class="player-chip-info"><strong class="player-name" id="playerName">Player</strong><span class="player-sub">PLAYER ID · <b id="playerId">—</b></span></span>
-    <span class="player-chevron">›</span>
-  </button>
-  <div class="balance-row">
-    <div class="balance"><span class="balance-icon">🪙</span><strong id="chipsDisplay">500,000</strong><button id="addChips" aria-label="Add practice chips">+</button></div>
-    <div class="balance"><span class="balance-icon">💎</span><strong id="diamondsDisplay">50</strong><button id="addDiamonds" aria-label="Add diamonds">+</button></div>
+  <div class="gold-topline"></div>
+  <div class="classic-top">
+    <button class="classic-profile" id="openProfile" type="button">
+      <span class="avatar" id="smallAvatar">♛</span>
+      <span class="classic-player"><strong class="player-name" id="playerName">Player</strong><small>LEVEL 1 · ID <b id="playerId">—</b></small><i><em></em></i></span>
+    </button>
+    <div class="classic-wallet">
+      <div class="classic-currency"><span>🪙</span><b id="chipsDisplay">500,000</b><button id="addChips" aria-label="Add practice chips">+</button></div>
+      <div class="classic-currency gems"><span>💎</span><b id="diamondsDisplay">50</b><button id="addDiamonds" aria-label="Add diamonds">+</button></div>
+      <button class="classic-gear" id="settingsTop" aria-label="Settings">⚙</button>
+    </div>
   </div>
 </header>
-<main>
-  <section class="section">
-    <div class="section-heading"><div><div class="eyebrow">Choose your table</div><h1 class="section-title">Game Lobby</h1></div><div class="section-note">7 games</div></div>
-    <div class="game-grid">
+<main class="classic-main">
+  <div class="lobby-caption"><span>WELCOME BACK</span><strong>Choose Your Game</strong></div>
+  <section class="game-stage" aria-label="Swipe to choose a game">
+    <button class="carousel-arrow left" id="gamePrev" aria-label="Previous game">‹</button>
+    <div class="game-rail" id="gameRail">
       <button class="game-tile" data-game="Royal Teen Patti" aria-label="Royal Teen Patti"><img src="./assets/images/Royal%20Teen%20Patti.webp" alt="Royal Teen Patti"></button>
       <button class="game-tile" data-game="Royal Rummy" aria-label="Royal Rummy"><img src="./assets/images/Royal%20Rummy.webp" alt="Royal Rummy"></button>
       <button class="game-tile" data-game="Diamond Poker" aria-label="Diamond Poker"><img src="./assets/images/Diamond%20Poker.webp" alt="Diamond Poker"></button>
       <button class="game-tile" data-game="Joker King" aria-label="Joker King"><img src="./assets/images/Joker%20King.webp" alt="Joker King"></button>
       <button class="game-tile" data-game="No Limit X" aria-label="No Limit X"><img src="./assets/images/No%20Limit%20X.webp" alt="No Limit X"></button>
       <button class="game-tile" data-game="Blind Master" aria-label="Blind Master"><img src="./assets/images/Blind%20Master.webp" alt="Blind Master"></button>
-      <button class="game-tile wide" data-game="Andar Bahar Gold" aria-label="Andar Bahar Gold"><img src="./assets/images/Andar%20Bahar%20Gold.webp" alt="Andar Bahar Gold"></button>
+      <button class="game-tile" data-game="Andar Bahar Gold" aria-label="Andar Bahar Gold"><img src="./assets/images/Andar%20Bahar%20Gold.webp" alt="Andar Bahar Gold"></button>
     </div>
+    <button class="carousel-arrow right" id="gameNext" aria-label="Next game">›</button>
   </section>
-  <section class="section">
-    <div class="section-heading"><div><div class="eyebrow">Your shortcuts</div><h2 class="section-title">Quick Access</h2></div></div>
-    <div class="quick-row">
-      <button class="quick-btn" id="missionsBtn"><span>🎯</span>Missions</button>
-      <button class="quick-btn" id="leaderboardBtn"><span>🏆</span>Leaderboard</button>
-      <button class="quick-btn" id="freeChipsBtn"><span>🎁</span>Free Chips</button>
-    </div>
+  <div class="carousel-dots" id="gameDots"><i class="active"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="free-banner"><span class="free-icon">🎁</span><span><b>FREE PRACTICE CHIPS</b><small>Collect your daily bonus</small></span><button id="freeChipsBtn">COLLECT</button></div>
+  <section class="lobby-footer">
+    <button class="footer-action" id="missionsBtn"><span>🏆</span><b>LEADERBOARD</b></button>
+    <button class="footer-action invite" id="leaderboardBtn"><span>👥</span><b>INVITE FRIENDS</b></button>
+    <button class="footer-action" id="logoutTop"><span>↪</span><b>LOG OUT</b></button>
   </section>
 </main>
 </div>
@@ -197,6 +265,15 @@ $('logoutTop').addEventListener('click',async()=>{if(auth)await auth.auth.signOu
 $('missionsBtn').addEventListener('click',()=>showInfo('Daily Missions','Practice missions are coming soon.'));
 $('leaderboardBtn').addEventListener('click',()=>showInfo('Leaderboard','Friendly leaderboard is coming soon.'));
 document.querySelectorAll('[data-game]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.game==='Royal Teen Patti'){location.href='./game.html'}else showInfo(b.dataset.game,'This game mode is not implemented yet. Virtual chips only; no cash prizes.')}));
+
+const rail=$('gameRail'),tiles=[...document.querySelectorAll('.game-tile')],dots=[...$('gameDots').children];
+function setActiveTile(){let center=rail.scrollLeft+rail.clientWidth/2,best=0,dist=Infinity;tiles.forEach((tile,i)=>{const d=Math.abs(tile.offsetLeft+tile.offsetWidth/2-center);if(d<dist){dist=d;best=i}});tiles.forEach((tile,i)=>tile.classList.toggle('active-tile',i===best));dots.forEach((dot,i)=>dot.classList.toggle('active',i===best))}
+rail.addEventListener('scroll',()=>requestAnimationFrame(setActiveTile),{passive:true});
+$('gamePrev').addEventListener('click',()=>rail.scrollBy({left:-rail.clientWidth*.72,behavior:'smooth'}));
+$('gameNext').addEventListener('click',()=>rail.scrollBy({left:rail.clientWidth*.72,behavior:'smooth'}));
+dots.forEach((dot,i)=>dot.addEventListener('click',()=>tiles[i].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})));
+window.addEventListener('resize',setActiveTile);setTimeout(setActiveTile,80);
+
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));const tab=b.dataset.tab;if(tab==='profile'){paintProfile();showScreen('profileScreen')}else if(tab==='wallet')showInfo('Wallet','Practice chips: '+chips.toLocaleString('en-IN')+' · Diamonds: '+diamonds.toLocaleString('en-IN'));else if(tab==='vip')showInfo('Diamond VIP','VIP cosmetic rewards are planned for a future update.');else window.scrollTo({top:0,behavior:'smooth'})}));
 init();
 if('serviceWorker'in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=58',{updateViaCache:'none'}).catch(()=>{}))}
