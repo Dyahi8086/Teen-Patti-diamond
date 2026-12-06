@@ -3022,6 +3022,11 @@ html body header.top-bar .top-right-group{
  html body header.top-bar section.profile-banner .diamond-vip-level{font-size:6px!important;padding:3px!important}
 }
 
+/* Avatar fallback and full profile hit area */
+#profileAvatarFallback{display:none;position:absolute;inset:3px;align-items:center;justify-content:center;border-radius:50%;background:radial-gradient(circle at 35% 25%,#1d6240,#082719 72%);color:#d8bb79;font:30px Georgia,serif;line-height:1}
+#profileAvatarTap.avatar-fallback #profileAvatarImage{display:none!important}
+#profileAvatarTap.avatar-fallback #profileAvatarFallback{display:flex!important}
+html body header.top-bar section.profile-banner{cursor:pointer!important}
 /* Full player profile screen */
 #playerProfileScreen{display:none;position:fixed;inset:0;z-index:10010;overflow-y:auto;overscroll-behavior:contain;padding:clamp(12px,3vw,30px);background:radial-gradient(ellipse at 50% -15%,rgba(36,108,69,.38),transparent 48%),linear-gradient(145deg,#03170f,#062819 54%,#03170f);color:#f4ead2}
 #playerProfileScreen.open{display:flex!important;align-items:flex-start;justify-content:center}
@@ -3082,8 +3087,9 @@ html body header.top-bar .top-right-group{
   <div class="bg-glow" aria-hidden="true"></div>
   <header class="top-bar">
     <section class="profile-banner" aria-label="Player profile" >
-      <button class="profile-avatar-wrap" id="profileAvatarTap" type="button" aria-label="Choose an in-game avatar" >
+      <button class="profile-avatar-wrap" id="profileAvatarTap" type="button" aria-label="Open player profile" >
         <img id="profileAvatarImage" class="profile-avatar-photo" src="./assets/images/1000049624-512x512.png" alt="Player avatar" >
+        <span id="profileAvatarFallback" aria-hidden="true">♛</span>
       </button>
       <div class="profile-pill">
         <div class="profile-details">
@@ -3227,6 +3233,15 @@ html body header.top-bar .top-right-group{
     function openSoon(name){modal(name,'This feature is coming in a future update. No real-money play or cash prizes.')}
     async function initPlayer(){if(!auth){location.replace('./login.html?v=40');return}try{const {data,error}=await auth.auth.getSession();if(error||!data.session){location.replace('./login.html?v=40');return}const user=data.session.user;let name=user.is_anonymous?'Guest Player':(user.user_metadata?.full_name||user.user_metadata?.name||user.email?.split('@')[0]||'Player');try{const {data:profile}=await auth.from('profiles').select('display_name').eq('id',user.id).maybeSingle();if(profile?.display_name)name=profile.display_name}catch(e){console.warn('Profile lookup unavailable',e)}$('playerName').textContent=name;const savedPlayerId=user.user_metadata?.player_id;let numericId=String(savedPlayerId||'');if(!/^[0-9]{6,12}$/.test(numericId)){let hash=0;for(const ch of String(user.id||''))hash=(hash*31+ch.charCodeAt(0))>>>0;numericId=String(100000000+(hash%900000000))}$('playerId').textContent=numericId;const xp=Math.min(readNumber('tpd_xp',0),1000);$('playerXp').textContent=xp.toLocaleString('en-IN')+' / 1,000';$('playerXpFill').style.width=(xp/10)+'%';const vipLevel=Math.max(1,Math.floor(readNumber('tpd_diamond_vip_level',1)));$('diamondVipLevel').textContent='💎 DIAMOND VIP · LV '+vipLevel;$('copyIdBtn').addEventListener('click',()=>{const id=$('playerId').textContent;if(navigator.clipboard?.writeText)navigator.clipboard.writeText(id).then(()=>modal('Player ID Copied',id)).catch(()=>modal('Player ID',id));else modal('Player ID',id)})}catch(e){console.error('Session check failed',e);location.replace('./login.html?v=40')}}
 
+    const profileAvatarImage=$('profileAvatarImage');
+    profileAvatarImage.addEventListener('error',()=>{$('profileAvatarTap').classList.add('avatar-fallback')});
+    profileAvatarImage.addEventListener('load',()=>{$('profileAvatarTap').classList.remove('avatar-fallback')});
+    $('profileAvatarTap').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();openPlayerProfile()});
+    $('profileBannerUnused');
+    $('profileAvatarTap').parentElement.addEventListener('click',e=>{
+      if(e.target.closest('button'))return;
+      openPlayerProfile();
+    });
     function syncPlayerProfile(){
       const name=$('playerName')?.textContent||'Player';
       const id=$('playerId')?.textContent||'—';
