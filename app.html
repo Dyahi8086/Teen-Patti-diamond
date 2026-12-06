@@ -119,9 +119,9 @@ body{padding:0;background:
 .lobby-caption span{display:block;color:#a78c55;font-size:8px;font-weight:800;letter-spacing:2.6px}
 .lobby-caption strong{display:block;margin-top:4px;color:#f0e1bf;font:700 18px Cinzel,serif;letter-spacing:.5px}
 .game-stage{position:relative;display:flex;align-items:center;width:min(100%,1120px);min-height:0;margin:0 auto;overflow:hidden}
-.game-rail{box-sizing:border-box;display:flex;align-items:center;gap:13px;width:100%;margin:0 auto;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:14px 18px;scrollbar-width:none}
+.game-rail{box-sizing:border-box;display:flex;align-items:center;gap:13px;width:100%;min-width:0;flex:0 0 100%;margin:0 auto;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-x;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:14px 18px 14px;scrollbar-width:none}
 .game-rail::-webkit-scrollbar{display:none}
-.game-tile{flex:0 0 min(40vw,160px);width:min(40vw,160px);aspect-ratio:3/4;border:1px solid rgba(220,185,108,.55);border-radius:15px;overflow:hidden;padding:0;background:#082719;scroll-snap-align:center;box-shadow:0 3px 8px rgba(0,0,0,.12);transition:transform .22s,filter .22s}
+.game-tile{flex:0 0 min(40vw,160px);width:min(40vw,160px);flex-shrink:0;aspect-ratio:3/4;border:1px solid rgba(220,185,108,.55);border-radius:15px;overflow:hidden;padding:0;background:#082719;scroll-snap-align:center;box-shadow:0 3px 8px rgba(0,0,0,.12);transition:transform .22s,filter .22s}
 .game-tile img{display:block;width:100%;height:100%;object-fit:cover}
 .game-tile.active-tile{transform:scale(1.025);border-color:#f0d28a;box-shadow:0 4px 10px rgba(0,0,0,.14),0 0 10px rgba(214,179,98,.14)}
 .carousel-arrow{display:none!important}
@@ -281,7 +281,7 @@ document.addEventListener('touchend',async()=>{if(!pullTracking)return;pullTrack
 
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));const tab=b.dataset.tab;if(tab==='profile'){paintProfile();showScreen('profileScreen')}else if(tab==='wallet')showInfo('Wallet','Practice chips: '+chips.toLocaleString('en-IN')+' · Diamonds: '+diamonds.toLocaleString('en-IN'));else if(tab==='vip')showInfo('Diamond VIP','VIP cosmetic rewards are planned for a future update.');else window.scrollTo({top:0,behavior:'smooth'})}));
 init();
-if('serviceWorker'in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=64',{updateViaCache:'none'}).catch(()=>{}))}
+if('serviceWorker'in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=65',{updateViaCache:'none'}).catch(()=>{}))}
 </script>
 </body>
 </html>
