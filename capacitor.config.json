@@ -1,0 +1,8 @@
+{
+  "appId": "com.dyahi8086.teenpattidiamond",
+  "appName": "Teen Patti Diamond",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#041b12"
+  }
+}
