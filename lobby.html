@@ -3087,6 +3087,69 @@ html body header.top-bar section.profile-banner{cursor:pointer!important}
  #playerProfileScreen .pp-stat-label{font-size:8px}
  #playerProfileScreen .pp-stat-value{font-size:16px}
 }
+
+/* Compact lobby player chip — keep the full details inside the profile screen */
+html body header.top-bar{display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:space-between!important;gap:12px!important}
+html body header.top-bar section.profile-banner{
+ position:relative!important;display:flex!important;flex:0 1 285px!important;
+ width:285px!important;max-width:285px!important;min-width:210px!important;
+ height:62px!important;min-height:62px!important;max-height:62px!important;
+ box-sizing:border-box!important;padding:7px 10px!important;margin:0!important;
+ align-items:center!important;justify-content:flex-start!important;gap:10px!important;
+ border:1px solid rgba(196,164,99,.42)!important;border-radius:10px!important;
+ background:linear-gradient(100deg,rgba(5,43,27,.96),rgba(7,55,34,.92))!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.045)!important;overflow:hidden!important;
+}
+html body header.top-bar section.profile-banner .profile-pill{
+ position:static!important;display:flex!important;flex:1 1 auto!important;
+ width:auto!important;height:auto!important;min-width:0!important;max-width:none!important;
+ padding:0!important;margin:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;overflow:hidden!important;
+}
+html body header.top-bar section.profile-banner .profile-details{
+ position:static!important;display:flex!important;flex-direction:column!important;
+ justify-content:center!important;align-items:flex-start!important;gap:4px!important;
+ width:100%!important;height:auto!important;min-width:0!important;margin:0!important;padding:0!important;
+}
+html body header.top-bar section.profile-banner>button#profileAvatarTap{
+ position:relative!important;display:grid!important;place-items:center!important;flex:0 0 44px!important;
+ width:44px!important;height:44px!important;min-width:44px!important;max-width:44px!important;
+ min-height:44px!important;max-height:44px!important;padding:2px!important;margin:0!important;
+ border:1px solid #b99a5b!important;border-radius:50%!important;background:#123a28!important;
+ overflow:hidden!important;transform:none!important;box-shadow:none!important;
+}
+html body header.top-bar section.profile-banner>button#profileAvatarTap>img#profileAvatarImage{display:none!important}
+html body header.top-bar section.profile-banner>button#profileAvatarTap #profileAvatarFallback{
+ display:flex!important;position:absolute!important;inset:2px!important;
+ align-items:center!important;justify-content:center!important;border-radius:50%!important;
+ background:radial-gradient(circle at 35% 25%,#1d6240,#082719 72%)!important;
+ color:#e2ca91!important;font:22px/1 Georgia,serif!important;
+}
+html body header.top-bar section.profile-banner .profile-name-row{
+ display:flex!important;position:static!important;align-items:center!important;
+ width:100%!important;min-width:0!important;margin:0!important;padding:0!important;
+}
+html body header.top-bar section.profile-banner .profile-name-row h4{
+ display:block!important;position:static!important;float:none!important;
+ width:100%!important;max-width:100%!important;margin:0!important;padding:0!important;
+ color:#f3e5c4!important;font:700 13px/1.15 Arial,sans-serif!important;
+ letter-spacing:.15px!important;text-shadow:none!important;text-transform:none!important;
+ white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+}
+html body header.top-bar section.profile-banner .profile-id-row{
+ display:flex!important;position:static!important;align-items:center!important;gap:5px!important;
+ width:auto!important;margin:0!important;padding:0!important;color:#b9c9bd!important;
+ font:500 9px/1.1 Arial,sans-serif!important;
+}
+html body header.top-bar section.profile-banner .profile-id-row b{color:#ddc995!important;font-size:9px!important}
+html body header.top-bar section.profile-banner .copy-id{width:17px!important;height:16px!important;padding:0!important;font-size:10px!important}
+html body header.top-bar section.profile-banner .profile-progress-row{display:none!important}
+html body header.top-bar .top-right-group{display:flex!important;flex:0 0 auto!important;min-width:0!important;align-items:center!important;gap:10px!important}
+@media(max-width:650px){
+ html body header.top-bar{flex-wrap:wrap!important;gap:8px!important}
+ html body header.top-bar section.profile-banner{flex:0 0 100%!important;width:100%!important;max-width:none!important;min-width:0!important;height:58px!important;min-height:58px!important;max-height:58px!important}
+ html body header.top-bar .top-right-group{width:100%!important;justify-content:space-between!important}
+}
 </style>
 </head>
 <body>
