@@ -196,7 +196,7 @@ $('settingsTop').addEventListener('click',()=>showInfo('Settings','Sound and app
 $('logoutTop').addEventListener('click',async()=>{if(auth)await auth.auth.signOut();location.replace('./login.html?v=40')});
 $('missionsBtn').addEventListener('click',()=>showInfo('Daily Missions','Practice missions are coming soon.'));
 $('leaderboardBtn').addEventListener('click',()=>showInfo('Leaderboard','Friendly leaderboard is coming soon.'));
-document.querySelectorAll('[data-game]').forEach(b=>b.addEventListener('click',()=>showInfo(b.dataset.game,'This game mode is coming soon. Virtual chips only; no cash prizes.')));
+document.querySelectorAll('[data-game]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.game==='Royal Teen Patti'){location.href='./game.html'}else showInfo(b.dataset.game,'This game mode is not implemented yet. Virtual chips only; no cash prizes.')}));
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));const tab=b.dataset.tab;if(tab==='profile'){paintProfile();showScreen('profileScreen')}else if(tab==='wallet')showInfo('Wallet','Practice chips: '+chips.toLocaleString('en-IN')+' · Diamonds: '+diamonds.toLocaleString('en-IN'));else if(tab==='vip')showInfo('Diamond VIP','VIP cosmetic rewards are planned for a future update.');else window.scrollTo({top:0,behavior:'smooth'})}));
 init();
 if('serviceWorker'in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=58',{updateViaCache:'none'}).catch(()=>{}))}
