@@ -93,7 +93,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* Teen Patti Gold-inspired immersive game lobby */
 html,body{min-height:100%;background:#031b12}
 html,body{height:100%;min-height:100%;overflow:hidden}
-body{padding:0;background:radial-gradient(ellipse at 50% 42%,rgba(23,83,76,.72) 0%,rgba(7,43,39,.58) 34%,transparent 68%),radial-gradient(ellipse at 12% 8%,rgba(99,72,34,.24),transparent 38%),radial-gradient(ellipse at 88% 92%,rgba(20,67,57,.34),transparent 42%),linear-gradient(145deg,#071b22 0%,#062b2a 48%,#031711 100%) fixed}
+body{padding:0;background:#032619 url("./assets/images/lobby-bg.webp") center center / cover no-repeat fixed}
 .app-shell{width:100%;max-width:760px;height:100svh;height:100dvh;min-height:0;max-height:100%;overflow:hidden;padding:0;display:flex;flex-direction:column}
 .app-header{position:relative;top:auto;padding:calc(10px + var(--safe-top)) 13px 12px;background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .gold-topline{display:none!important}
@@ -323,7 +323,7 @@ function showScreen(id){$(id).classList.add('open');$(id).setAttribute('aria-hid
 function closeScreen(id){$(id).classList.remove('open');$(id).setAttribute('aria-hidden','true')}
 function showInfo(title,body){$('infoTitle').textContent=title;$('infoText').textContent=body;showScreen('infoScreen')}
 function updateBalances(){ $('chipsDisplay').textContent=chips.toLocaleString('en-IN');$('diamondsDisplay').textContent=diamonds.toLocaleString('en-IN');$('profileChips').textContent=chips.toLocaleString('en-IN');$('profileDiamonds').textContent=diamonds.toLocaleString('en-IN');localStorage.setItem('tpd_chips',String(chips));localStorage.setItem('tpd_diamonds',String(diamonds))}
-function avatarUrl(){const f=localStorage.getItem('tpd_profile_avatar');const allowed=['1000049125-512x512.png','1000049126-512x512.png','1000049370-512x512.png','1000049372-512x512.png','1000049373-512x512.png','1000049624-512x512.png'];return allowed.includes((f||'').split('/').pop())?'./assets/images/'+(f.split('/').pop()):null}
+function avatarUrl(){const fallback='1000049125-512x512.png';const f=localStorage.getItem('tpd_profile_avatar')||fallback;const allowed=['1000049125-512x512.png','1000049126-512x512.png','1000049370-512x512.png','1000049373-512x512.png','1000049624-512x512.png'];return allowed.includes((f||'').split('/').pop())?'./assets/images/'+f.split('/').pop():'./assets/images/'+fallback}
 function paintAvatar(){const src=avatarUrl();for(const id of ['smallAvatar','largeAvatar']){const el=$(id);el.innerHTML='';if(src){const img=document.createElement('img');img.src=src;img.alt='Player avatar';img.onerror=()=>{el.textContent='●'};el.appendChild(img)}else el.textContent='●'}}
 function paintProfile(){ $('profileName').textContent=playerName;$('playerId').textContent=playerId;$('profileId').textContent=playerId;const xp=Math.min(read('tpd_xp',0),1000);const vip=Math.max(1,Math.floor(read('tpd_diamond_vip_level',1)));$('xpText').textContent=xp.toLocaleString('en-IN')+' / 1,000 XP';$('xpFill').style.width=(xp/10)+'%';$('xpLeft').textContent=Math.max(0,1000-xp).toLocaleString('en-IN')+' XP to next level';$('vipLevel').textContent='LV '+vip;updateBalances();paintAvatar()}
 async function init(){
