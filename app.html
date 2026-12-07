@@ -165,7 +165,50 @@ body{padding:0;background:radial-gradient(ellipse at 50% 42%,rgba(23,83,76,.72) 
 .hud-level-badge{bottom:-11px!important;width:30px!important;height:26px!important;font-size:8px!important;background:linear-gradient(145deg,#d0d7e0,#586372 48%,#a0aab7)!important}
 .hud-id-panel{flex:0 0 120px!important;width:120px!important;max-width:120px!important;height:36px!important;margin-left:-8px!important;padding:0 10px 0 20px!important;border:2px solid #8994a2!important;border-left:0!important;border-radius:0 10px 10px 0!important;clip-path:polygon(0 0,91% 0,100% 50%,91% 100%,0 100%)!important;background:linear-gradient(110deg,#222b36,#101720)!important;box-shadow:inset 0 1px 2px #ffffff25,0 2px 5px #000a!important;font-size:11px!important;letter-spacing:.25px!important}
 
-/* Liquid-glass finish: player HUD + all seven lobby game cards */
+
+/* Keep the circular profile avatar glass; restore the rest of the HUD and all game cards */
+.hud-level-badge{
+ border:0;
+ background:linear-gradient(145deg,#d0d7e0,#586372 48%,#a0aab7)!important;
+ box-shadow:none;
+}
+.hud-id-panel{
+ border:2px solid #8994a2!important;border-left:0!important;
+ background:linear-gradient(110deg,#222b36,#101720)!important;
+ box-shadow:inset 0 1px 2px #ffffff25,0 2px 5px #000a!important;
+ backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+.classic-currency{
+ border:1px solid rgba(208,177,108,.25)!important;
+ background:#031e13!important;
+ box-shadow:none!important;backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+.classic-gear{
+ border:1px solid rgba(208,177,108,.38)!important;
+ background:#0a3825!important;box-shadow:none!important;
+ backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+.classic-currency button{
+ border:0!important;border-radius:50%!important;
+ background:#d9b66d!important;color:#1d2818!important;
+ box-shadow:none!important;
+}
+.game-tile{
+ border:1px solid rgba(224,245,234,.62)!important;
+ border-radius:15px!important;
+ background:rgba(190,225,208,.10)!important;
+ box-shadow:0 16px 26px rgba(0,0,0,.34),0 4px 9px rgba(0,0,0,.18),inset 0 1px 1px rgba(255,255,255,.42)!important;
+ backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);
+}
+.game-tile::after{
+ background:linear-gradient(145deg,rgba(255,255,255,.16),transparent 28%,transparent 72%,rgba(255,255,255,.07))!important;
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)!important;
+}
+.game-tile.active-tile{
+ border-color:#f0d28a!important;
+ box-shadow:0 17px 27px rgba(0,0,0,.32),0 0 13px rgba(214,179,98,.18),inset 0 1px 1px rgba(255,255,255,.48)!important;
+}
+
 .classic-profile{isolation:isolate}
 .classic-profile .hud-avatar{
  border:1px solid rgba(235,248,255,.72)!important;
