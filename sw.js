@@ -1,4 +1,4 @@
-const CACHE_NAME = 'teen-patti-diamond-v66';
+const CACHE_NAME = 'teen-patti-diamond-v67';
 const APP_SHELL = [
   './', './index.html', './login.html', './lobby.html', './app.html', './game.html', './manifest.json', './supabase-config.js',
   './icon-192.svg', './icon-512.svg',
