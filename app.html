@@ -166,6 +166,10 @@ body{padding:0;background:#032619 url("./assets/images/lobby-bg.webp") center ce
 .hud-id-panel{flex:0 0 120px!important;width:120px!important;max-width:120px!important;height:36px!important;margin-left:-8px!important;padding:0 10px 0 20px!important;border:2px solid #8994a2!important;border-left:0!important;border-radius:0 10px 10px 0!important;clip-path:polygon(0 0,91% 0,100% 50%,91% 100%,0 100%)!important;background:linear-gradient(110deg,#222b36,#101720)!important;box-shadow:inset 0 1px 2px #ffffff25,0 2px 5px #000a!important;font-size:11px!important;letter-spacing:.25px!important}
 
 
+
+/* Ensure the uploaded profile photo fills the round glass avatar */
+.classic-profile .hud-avatar{overflow:hidden!important;border-radius:50%!important}
+.classic-profile .hud-avatar img{display:block!important;width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;object-fit:cover!important;border-radius:50%!important}
 /* Keep the circular profile avatar glass; restore the rest of the HUD and all game cards */
 .hud-level-badge{
  border:0;
@@ -324,7 +328,7 @@ function closeScreen(id){$(id).classList.remove('open');$(id).setAttribute('aria
 function showInfo(title,body){$('infoTitle').textContent=title;$('infoText').textContent=body;showScreen('infoScreen')}
 function updateBalances(){ $('chipsDisplay').textContent=chips.toLocaleString('en-IN');$('diamondsDisplay').textContent=diamonds.toLocaleString('en-IN');$('profileChips').textContent=chips.toLocaleString('en-IN');$('profileDiamonds').textContent=diamonds.toLocaleString('en-IN');localStorage.setItem('tpd_chips',String(chips));localStorage.setItem('tpd_diamonds',String(diamonds))}
 function avatarUrl(){const fallback='1000049125-512x512.png';const f=localStorage.getItem('tpd_profile_avatar')||fallback;const allowed=['1000049125-512x512.png','1000049126-512x512.png','1000049370-512x512.png','1000049373-512x512.png','1000049624-512x512.png'];return allowed.includes((f||'').split('/').pop())?'./assets/images/'+f.split('/').pop():'./assets/images/'+fallback}
-function paintAvatar(){const src=avatarUrl();for(const id of ['smallAvatar','largeAvatar']){const el=$(id);el.innerHTML='';if(src){const img=document.createElement('img');img.src=src;img.alt='Player avatar';img.onerror=()=>{el.textContent='●'};el.appendChild(img)}else el.textContent='●'}}
+function paintAvatar(){const src=avatarUrl();for(const id of ['smallAvatar','largeAvatar']){const el=$(id);el.innerHTML='';if(src){const img=document.createElement('img');img.src=src+'?v=2';img.alt='Player avatar';img.style.cssText='display:block;width:100%;height:100%;min-width:100%;min-height:100%;object-fit:cover;border-radius:50%';img.onerror=()=>{el.textContent='●'};el.appendChild(img)}else el.textContent='●'}}
 function paintProfile(){ $('profileName').textContent=playerName;$('playerId').textContent=playerId;$('profileId').textContent=playerId;const xp=Math.min(read('tpd_xp',0),1000);const vip=Math.max(1,Math.floor(read('tpd_diamond_vip_level',1)));$('xpText').textContent=xp.toLocaleString('en-IN')+' / 1,000 XP';$('xpFill').style.width=(xp/10)+'%';$('xpLeft').textContent=Math.max(0,1000-xp).toLocaleString('en-IN')+' XP to next level';$('vipLevel').textContent='LV '+vip;updateBalances();paintAvatar()}
 async function init(){
  updateBalances();paintProfile();
