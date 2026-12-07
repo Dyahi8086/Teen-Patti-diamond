@@ -157,6 +157,13 @@ body{padding:0;background:#032619 url("https://bridge.c.digimaker.com/var/images
  .game-rail{gap:10px;padding-left:150px;padding-right:18px}
  .game-tile{flex-basis:130px;width:130px}
 }
+
+/* Compact metallic player HUD matching the supplied reference */
+.classic-profile{flex:0 0 auto!important;width:auto!important;gap:0!important}
+.hud-avatar-wrap{flex:0 0 30px!important;width:30px!important;height:30px!important}
+.classic-profile .hud-avatar{width:30px!important;height:30px!important;flex:0 0 30px!important;border:3px solid #8994a2!important;background:linear-gradient(145deg,#27313d,#0d141d 72%)!important;box-shadow:0 1px 4px #000b,inset 0 0 0 1px #343f4b!important;color:#aeb8c5!important;font-size:15px!important}
+.hud-level-badge{bottom:-7px!important;width:21px!important;height:19px!important;font-size:6px!important;background:linear-gradient(145deg,#d0d7e0,#586372 48%,#a0aab7)!important}
+.hud-id-panel{flex:0 0 128px!important;width:128px!important;max-width:128px!important;height:25px!important;margin-left:-5px!important;padding:0 7px 0 12px!important;border:2px solid #8994a2!important;border-left:0!important;border-radius:0 8px 8px 0!important;clip-path:polygon(0 0,91% 0,100% 50%,91% 100%,0 100%)!important;background:linear-gradient(110deg,#222b36,#101720)!important;box-shadow:inset 0 1px 2px #ffffff25,0 1px 4px #000a!important;font-size:9px!important;letter-spacing:.15px!important}
 </style>
 </head>
 <body>
@@ -273,6 +280,18 @@ setTimeout(resetLobbyRail,80);setTimeout(resetLobbyRail,450);
 window.addEventListener('pageshow',resetLobbyRail);
 /* Pull down anywhere in the installed app to refresh; ignore horizontal game-rail swipes. */
 let pullStartX=0,pullStartY=0,pullDistance=0,pullTracking=false,pullBusy=false;
+/* Hide Android status/navigation bars after the first user gesture when the installed browser permits fullscreen. */
+let immersiveRequested=false;
+function requestImmersive(){
+ if(immersiveRequested)return;
+ immersiveRequested=true;
+ const root=document.documentElement;
+ if(!document.fullscreenElement&&typeof root.requestFullscreen==='function'){
+  root.requestFullscreen({navigationUI:'hide'}).catch(()=>{immersiveRequested=false});
+ }
+}
+document.addEventListener('pointerdown',requestImmersive,{once:true,capture:true});
+document.addEventListener('touchstart',requestImmersive,{once:true,capture:true,passive:true});
 document.addEventListener('touchstart',e=>{
  if(e.touches.length!==1||document.querySelector('.screen-overlay.open')||pullBusy)return;
  pullStartX=e.touches[0].clientX;pullStartY=e.touches[0].clientY;pullDistance=0;pullTracking=true;
@@ -296,7 +315,7 @@ document.addEventListener('touchend',async()=>{
 
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));const tab=b.dataset.tab;if(tab==='profile'){paintProfile();showScreen('profileScreen')}else if(tab==='wallet')showInfo('Wallet','Practice chips: '+chips.toLocaleString('en-IN')+' · Diamonds: '+diamonds.toLocaleString('en-IN'));else if(tab==='vip')showInfo('Diamond VIP','VIP cosmetic rewards are planned for a future update.');else window.scrollTo({top:0,behavior:'smooth'})}));
 init();
-if('serviceWorker'in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=70',{updateViaCache:'none'}).catch(()=>{}))}
+if('serviceWorker'in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=71',{updateViaCache:'none'}).catch(()=>{}))}
 </script>
 </body>
 </html>
