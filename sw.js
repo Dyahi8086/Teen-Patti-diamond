@@ -1,8 +1,8 @@
-const CACHE_NAME = 'teen-patti-diamond-v70';
+const CACHE_NAME = 'teen-patti-diamond-v71';
 const APP_SHELL = [
   './', './index.html', './login.html', './lobby.html', './app.html', './game.html', './manifest.json', './supabase-config.js',
   './icon-192.svg', './icon-512.svg',
-  './teen-patti-diamond-logo.png', './bg-diamond.png'
+  './teen-patti-diamond-logo.png', './bg-diamond.png', './assets/images/1000049125-512x512.png'
 ];
 
 self.addEventListener('install', event => {
