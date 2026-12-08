@@ -334,7 +334,7 @@ async function init(){
  updateBalances();paintProfile();
  if(!auth){location.replace('./login.html?v=40');return}
  try{const {data,error}=await auth.auth.getSession();if(error||!data.session){location.replace('./login.html?v=40');return}
- const user=data.session.user;playerName=user.is_anonymous?'Guest Player':(user.user_metadata?.full_name||user.user_metadata?.name||user.email?.split('@')[0]||'Player');
+ const user=data.session.user;const savedAvatar=user.user_metadata?.avatar_file;if(typeof savedAvatar==='string'&&/^(1000049125-512x512|1000049126-512x512|1000049370-512x512|1000049372-512x512|1000049373-512x512|1000049624-512x512)\.png$/.test(savedAvatar)){localStorage.setItem('tpd_profile_avatar','./assets/images/'+savedAvatar)}playerName=user.is_anonymous?'Guest Player':(user.user_metadata?.full_name||user.user_metadata?.name||user.email?.split('@')[0]||'Player');
  try{const {data:p}=await auth.from('profiles').select('display_name').eq('id',user.id).maybeSingle();if(p?.display_name)playerName=p.display_name}catch(e){console.warn(e)}
  playerId=String(user.user_metadata?.player_id||'');if(!/^[0-9]{6,12}$/.test(playerId)){let h=0;for(const c of String(user.id||''))h=(h*31+c.charCodeAt(0))>>>0;playerId=String(100000000+(h%900000000))}
  paintProfile();
@@ -346,7 +346,7 @@ $('closeProfile').addEventListener('click',()=>closeScreen('profileScreen'));
 $('copyId').addEventListener('click',()=>{if(navigator.clipboard?.writeText)navigator.clipboard.writeText(playerId).then(()=>toast('Player ID copied')).catch(()=>toast('Player ID: '+playerId));else toast('Player ID: '+playerId)});
 $('changeAvatar').addEventListener('click',()=>{closeScreen('profileScreen');showScreen('avatarScreen')});
 $('avatarList').innerHTML='';
-['1000049125-512x512.png','1000049126-512x512.png','1000049370-512x512.png','1000049372-512x512.png','1000049373-512x512.png','1000049624-512x512.png'].forEach(file=>{const b=document.createElement('button');b.className='avatar-choice';const img=document.createElement('img');img.src='./assets/images/'+file;img.alt='Avatar';img.onerror=()=>b.remove();b.appendChild(img);b.addEventListener('click',()=>{localStorage.setItem('tpd_profile_avatar','./assets/images/'+file);paintAvatar();closeScreen('avatarScreen');toast('Avatar updated')});$('avatarList').appendChild(b)});
+['1000049125-512x512.png','1000049126-512x512.png','1000049370-512x512.png','1000049372-512x512.png','1000049373-512x512.png','1000049624-512x512.png'].forEach(file=>{const b=document.createElement('button');b.className='avatar-choice';const img=document.createElement('img');img.src='./assets/images/'+file;img.alt='Avatar';img.onerror=()=>b.remove();b.appendChild(img);b.addEventListener('click',async()=>{localStorage.setItem('tpd_profile_avatar','./assets/images/'+file);paintAvatar();closeScreen('avatarScreen');toast('Avatar saved');try{if(auth){const {error}=await auth.auth.updateUser({data:{avatar_file:file}});if(error)console.warn('Avatar cloud save failed',error)}}catch(e){console.warn('Avatar cloud save failed',e)}});$('avatarList').appendChild(b)});
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>closeScreen(b.dataset.close)));
 document.querySelectorAll('.screen-overlay').forEach(el=>el.addEventListener('click',e=>{if(e.target===el)closeScreen(el.id)}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.screen-overlay.open').forEach(el=>closeScreen(el.id))});
@@ -416,7 +416,7 @@ document.addEventListener('touchend',async()=>{
 
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));const tab=b.dataset.tab;if(tab==='profile'){paintProfile();showScreen('profileScreen')}else if(tab==='wallet')showInfo('Wallet','Practice chips: '+chips.toLocaleString('en-IN')+' · Diamonds: '+diamonds.toLocaleString('en-IN'));else if(tab==='vip')showInfo('Diamond VIP','VIP cosmetic rewards are planned for a future update.');else window.scrollTo({top:0,behavior:'smooth'})}));
 init();
-if('serviceWorker'in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=76',{updateViaCache:'none'}).catch(()=>{}))}
+if('serviceWorker'in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=77',{updateViaCache:'none'}).catch(()=>{}))}
 </script>
 </body>
 </html>
