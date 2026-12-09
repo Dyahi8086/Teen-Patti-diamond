@@ -298,11 +298,12 @@ body{padding:0;background:#032619 url("./assets/images/lobby-bg.webp") center ce
   .classic-profile .hud-avatar{width:52px;height:52px}
 }
 
-/* Minimal player avatar HUD: retain only the circular gold frame. */
-.classic-top{justify-content:space-between!important}
+/* Minimal player avatar HUD: compact gold circle with clear wallet separation. */
+.classic-top{justify-content:space-between!important;gap:12px!important}
+.classic-wallet{margin-left:76px!important}
 .avatar-box{
   position:fixed;top:calc(10px + var(--safe-top));left:12px;z-index:1000;
-  display:block;width:68px;height:68px;flex:0 0 68px;
+  display:block;width:52px;height:52px;flex:0 0 52px;
   padding:0;border:0;background:transparent;cursor:pointer;overflow:visible;
 }
 .avatar-img{
@@ -316,13 +317,14 @@ body{padding:0;background:#032619 url("./assets/images/lobby-bg.webp") center ce
   object-fit:cover;border-radius:50%;
 }
 .fantasy-gold-ring{
-  position:absolute;inset:-4px;border-radius:50%;border:4px solid transparent;
+  position:absolute;inset:-3px;border-radius:50%;border:3px solid transparent;
   background:linear-gradient(135deg,#fff3a1,#d4af37,#6e4700,#ffd700) border-box;
   -webkit-mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0);
   -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;
 }
 @media(max-width:380px){
-  .avatar-box{top:calc(8px + var(--safe-top));left:9px;width:60px;height:60px}
+  .avatar-box{top:calc(8px + var(--safe-top));left:9px;width:48px;height:48px}
+  .classic-wallet{margin-left:66px!important}
 }
 </style>
 </head>
