@@ -352,6 +352,81 @@ body{padding:0;background:#032619 url("./assets/images/lobby-bg.webp") center ce
   .hud-avatar-wrap{flex-basis:58px;width:58px;height:58px;margin-left:3px}
   .classic-profile .hud-avatar{width:58px;height:58px}
 }
+
+/* Top-left profile + buff + reward-timer cluster (scoped to this HUD only). */
+.classic-top{justify-content:flex-end!important}
+.top-left-hud-cluster{
+  position:fixed;top:calc(10px + var(--safe-top));left:12px;
+  display:flex;flex-direction:column;align-items:flex-start;gap:14px;
+  z-index:1000;user-select:none;pointer-events:auto;
+}
+.profile-row{display:flex;align-items:flex-start;gap:10px}
+.avatar-box{
+  position:relative;display:block;flex:0 0 68px;width:68px;height:68px;
+  padding:0;border:0;background:transparent;cursor:pointer;overflow:visible;
+}
+.avatar-img{
+  position:absolute;inset:0;display:block;width:100%;height:100%;
+  border-radius:50%;object-fit:cover;border:2px solid #ffd700;
+  background:radial-gradient(circle at 35% 25%,#583b78,#15152c 72%);
+  box-shadow:0 4px 12px rgba(0,0,0,.8);overflow:hidden;color:transparent;
+}
+.avatar-img img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.fantasy-gold-ring{
+  position:absolute;inset:-4px;border-radius:50%;border:4px solid transparent;
+  background:linear-gradient(135deg,#fff3a1,#d4af37,#6e4700,#ffd700) border-box;
+  -webkit-mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;
+}
+.red-notif{
+  position:absolute;top:-2px;right:-2px;width:12px;height:12px;
+  background:#ff2a2a;border:1.5px solid #fff;border-radius:50%;
+  box-shadow:0 0 7px #f00;z-index:8;
+}
+.vip-ribbon{
+  position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);
+  z-index:7;background:linear-gradient(180deg,#6a1b9a,#2c0747);
+  border:1.5px solid #ffd700;border-radius:8px;padding:2px 12px;
+  color:#ffd700;font-size:11px;font-weight:900;letter-spacing:.8px;
+  box-shadow:0 3px 6px rgba(0,0,0,.85);
+}
+.hud-level-badge{
+  z-index:6;left:-5px;bottom:0;transform:none;width:23px;height:27px;
+  font-size:10px;filter:drop-shadow(0 2px 3px #000b);
+}
+.buff-icons-row{display:flex;gap:6px;margin-top:2px;padding-top:2px}
+.buff-btn{
+  width:28px;height:28px;flex:0 0 28px;border-radius:50%;
+  border:1.5px solid #e6b800;
+  background:radial-gradient(circle,#3d1259,#180424);
+  color:#ffd700;font-size:10px;font-weight:bold;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 6px rgba(0,0,0,.7);
+}
+.vertical-timers-col{
+  display:flex;flex-direction:column;align-items:center;gap:8px;width:68px;
+}
+.timer-item{display:flex;flex-direction:column;align-items:center}
+.timer-icon{
+  width:40px;height:40px;border-radius:50%;
+  background:radial-gradient(circle,#2a4b7c,#101c33);
+  border:1.5px solid #ffd700;display:flex;align-items:center;
+  justify-content:center;font-size:18px;
+  box-shadow:0 3px 8px rgba(0,0,0,.7);
+}
+.timer-pill{
+  margin-top:-6px;background:rgba(10,14,26,.92);
+  border:1px solid #4a6b9c;border-radius:10px;padding:1px 7px;
+  color:#fff;font-size:9.5px;font-weight:700;white-space:nowrap;
+}
+.classic-wallet{position:relative;z-index:21;margin-left:auto}
+@media(max-width:380px){
+  .top-left-hud-cluster{left:9px;top:calc(8px + var(--safe-top))}
+  .avatar-box{width:60px;height:60px;flex-basis:60px}
+  .vertical-timers-col{width:60px}
+  .buff-icons-row{gap:4px}
+  .buff-btn{width:25px;height:25px;flex-basis:25px}
+}
 </style>
 </head>
 <body>
@@ -359,10 +434,27 @@ body{padding:0;background:#032619 url("./assets/images/lobby-bg.webp") center ce
 <header class="app-header">
   <div class="gold-topline"></div>
   <div class="classic-top">
-    <button class="classic-profile" id="openProfile" type="button" aria-label="Open player profile">
-      <span class="hud-avatar-wrap"><span class="avatar hud-avatar" id="smallAvatar">●</span><span class="hud-level-badge">1</span><span class="hud-vip-badge">VIP</span><span class="hud-online-dot" aria-hidden="true"></span></span>
-      
-    </button>
+    <div class="top-left-hud-cluster" aria-label="Player profile and timed bonuses">
+      <div class="profile-row">
+        <button class="avatar-box" id="openProfile" type="button" aria-label="Open player profile">
+          <span class="avatar-img" id="smallAvatar" aria-hidden="true">●</span>
+          <span class="fantasy-gold-ring" aria-hidden="true"></span>
+          <span class="hud-level-badge">1</span>
+          <span class="red-notif" aria-hidden="true"></span>
+          <span class="vip-ribbon">VIP</span>
+        </button>
+        <div class="buff-icons-row" aria-label="Player bonuses">
+          <span class="buff-btn" title="XP Boost">XP</span>
+          <span class="buff-btn" title="Gold Bonus">🪙</span>
+          <span class="buff-btn" title="Clan Shield">🛡️</span>
+        </div>
+      </div>
+      <div class="vertical-timers-col" aria-label="Timed rewards">
+        <div class="timer-item"><span class="timer-icon">💎</span><span class="timer-pill">4d 11h</span></div>
+        <div class="timer-item"><span class="timer-icon">🔮</span><span class="timer-pill">10h 11m</span></div>
+        <div class="timer-item"><span class="timer-icon">⏳</span><span class="timer-pill" id="live-mini-timer">3m 4s</span></div>
+      </div>
+    </div>
     <div class="classic-wallet">
       <div class="classic-currency"><span>🪙</span><b id="chipsDisplay">500,000</b><button id="addChips" aria-label="Add practice chips">+</button></div>
       <div class="classic-currency gems"><span>💎</span><b id="diamondsDisplay">50</b><button id="addDiamonds" aria-label="Add diamonds">+</button></div>
