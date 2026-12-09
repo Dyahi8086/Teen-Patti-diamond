@@ -258,6 +258,45 @@ body{padding:0;background:#032619 url("./assets/images/lobby-bg.webp") center ce
  border-color:rgba(244,252,255,.9)!important;
  box-shadow:inset 0 1px 2px #fff9,0 14px 30px #0007,0 0 20px rgba(180,225,238,.24)!important;
 }
+
+/* Profile HUD refresh: ornate avatar and level/VIP crest, scoped to the profile control only. */
+.hud-avatar-wrap{
+  position:relative;z-index:2;flex:0 0 58px;width:58px;height:58px;
+  margin:0 0 12px 2px;isolation:isolate;
+}
+.classic-profile{flex:0 0 auto;min-width:58px;align-items:center;justify-content:flex-start}
+.classic-profile .hud-avatar{
+  position:absolute;inset:0;width:58px;height:58px;flex:0 0 58px;
+  border:3px solid #f2d58b!important;border-radius:50%;
+  background:linear-gradient(145deg,#37265e,#111b37)!important;
+  box-shadow:0 0 0 2px #704d9e,0 0 0 4px rgba(246,213,139,.8),0 5px 15px #000b,inset 0 0 8px #fff5!important;
+  overflow:hidden;
+}
+.classic-profile .hud-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.hud-level-badge{
+  left:50%;bottom:-9px;transform:translateX(-50%);width:43px;height:22px;
+  padding:0 0 3px;clip-path:polygon(0 0,100% 0,100% 72%,50% 100%,0 72%);
+  border:1px solid #f4d58a;background:linear-gradient(180deg,#7950a5,#351d59);
+  color:#fff;font-size:10px;font-weight:900;text-shadow:0 1px 2px #170c25;
+  box-shadow:0 2px 5px #0009;
+}
+.hud-level-badge::before{inset:2px;clip-path:polygon(0 0,100% 0,100% 72%,50% 100%,0 72%);background:linear-gradient(180deg,#6a4692,#281743)}
+.hud-vip-badge{
+  position:absolute;z-index:4;left:50%;bottom:-20px;transform:translateX(-50%);
+  min-width:38px;padding:2px 7px;border:1px solid #f4d58a;border-radius:0 0 9px 9px;
+  background:linear-gradient(180deg,#6d4b94,#29173f);color:#f9e7ff;
+  font:900 9px Cinzel,serif;letter-spacing:1px;text-align:center;
+  box-shadow:0 2px 5px #0009;
+}
+.hud-online-dot{
+  position:absolute;z-index:5;top:-2px;right:-3px;width:13px;height:13px;
+  border:2px solid #17213c;border-radius:50%;background:#ff4a52;
+  box-shadow:0 0 9px #ff435b;
+}
+@media(max-width:420px){
+  .hud-avatar-wrap{flex-basis:52px;width:52px;height:52px}
+  .classic-profile .hud-avatar{width:52px;height:52px}
+}
 </style>
 </head>
 <body>
@@ -266,7 +305,7 @@ body{padding:0;background:#032619 url("./assets/images/lobby-bg.webp") center ce
   <div class="gold-topline"></div>
   <div class="classic-top">
     <button class="classic-profile" id="openProfile" type="button" aria-label="Open player profile">
-      <span class="hud-avatar-wrap"><span class="avatar hud-avatar" id="smallAvatar">●</span><span class="hud-level-badge">Lv.1</span></span>
+      <span class="hud-avatar-wrap"><span class="avatar hud-avatar" id="smallAvatar">●</span><span class="hud-level-badge">1</span><span class="hud-vip-badge">VIP</span><span class="hud-online-dot" aria-hidden="true"></span></span>
       
     </button>
     <div class="classic-wallet">
