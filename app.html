@@ -112,7 +112,7 @@ body{padding:0;background:#032619 url("./assets/images/lobby-bg.webp") center ce
 .classic-currency>span{font-size:15px}
 .classic-currency b{font-size:10px;white-space:nowrap}
 .classic-currency button{width:19px;height:19px;border:0;border-radius:50%;background:#d9b66d;color:#1d2818;font-size:15px;font-weight:900;line-height:1}
-.install-app-btn{display:none;padding:7px 8px;border:1px solid #d7b66e;border-radius:7px;background:linear-gradient(135deg,#f0d184,#b98739);color:#2b210f;font-size:8px;font-weight:900;white-space:nowrap}.refresh-app-btn{display:inline-grid;place-items:center;width:30px;height:30px;flex:0 0 30px;border:1px solid rgba(208,177,108,.42);border-radius:50%;background:rgba(10,56,37,.9);color:#f0d184;font-size:21px;font-weight:700;line-height:1}.classic-gear{width:30px;height:30px;flex:0 0 30px;border:1px solid rgba(208,177,108,.38);border-radius:50%;background:#0a3825;color:#e8d29e;font-size:15px}
+.install-app-btn{display:none;padding:7px 8px;border:1px solid #d7b66e;border-radius:7px;background:linear-gradient(135deg,#f0d184,#b98739);color:#2b210f;font-size:8px;font-weight:900;white-space:nowrap}.classic-gear{width:30px;height:30px;flex:0 0 30px;border:1px solid rgba(208,177,108,.38);border-radius:50%;background:#0a3825;color:#e8d29e;font-size:15px}
 .classic-main{position:relative;top:-16px;display:flex;flex:1;flex-direction:column;justify-content:center;min-height:0;overflow:hidden;padding:0}
 .lobby-caption{padding:18px 16px 9px;text-align:center}
 .lobby-caption span{display:block;color:#a78c55;font-size:8px;font-weight:800;letter-spacing:2.6px}
@@ -437,7 +437,7 @@ body{padding:0;background:#032619 url("./assets/images/lobby-bg.webp") center ce
       </span>
     </button>
     <div class="classic-wallet">
-      <button class="refresh-app-btn" id="refreshApp" type="button" aria-label="Refresh lobby" title="Refresh">↻</button><button class="install-app-btn" id="installApp" type="button">INSTALL</button><button class="classic-gear" id="settingsTop" aria-label="Settings">⚙</button>
+      <button class="install-app-btn" id="installApp" type="button">INSTALL</button><button class="classic-gear" id="settingsTop" aria-label="Settings">⚙</button>
     </div>
   </div>
 </header>
@@ -522,11 +522,8 @@ $('settingsTop').addEventListener('click',()=>showInfo('Settings','Sound and app
 
 let deferredInstallPrompt=null;
 const installButton=$('installApp');
-const refreshButton=$('refreshApp');
-async function refreshLobby(){refreshButton.disabled=true;refreshButton.textContent='…';toast('Refreshing…');try{if('serviceWorker'in navigator){const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update()}}catch(e){}location.reload()} 
-refreshButton.addEventListener('click',refreshLobby);
 function isStandalone(){return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true}
-if(isStandalone()||window.Capacitor?.isNativePlatform?.()||location.protocol==='capacitor:'){installButton.style.display='none';refreshButton.style.display='none'}
+if(isStandalone()||window.Capacitor?.isNativePlatform?.()||location.protocol==='capacitor:'){installButton.style.display='none'}
 window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();deferredInstallPrompt=event;installButton.style.display='inline-flex'});
 window.addEventListener('appinstalled',()=>{deferredInstallPrompt=null;installButton.style.display='none';toast('App installed successfully')});
 installButton.addEventListener('click',async()=>{if(deferredInstallPrompt){deferredInstallPrompt.prompt();const choice=await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;if(choice?.outcome==='accepted')toast('Installing Teen Patti Diamond');else toast('Install cancelled')}else showInfo('Install Teen Patti Diamond','Chrome mein is page ko open karo. Upar ⋮ menu dabao, phir Install app ya Add to Home screen chuno. Agar option nahi dikh raha, page ko Chrome mein kholkar dobara try karo.')});
