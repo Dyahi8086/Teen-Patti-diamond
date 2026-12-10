@@ -513,6 +513,35 @@ body{padding:0;background:#032619 url("./assets/images/lobby-bg-2.webp") center 
   .clay-avatar-wrap{width:64px!important;height:64px!important;flex-basis:64px!important}
 }
 
+
+/* Premium silver-purple 3D avatar frame */
+.clay-avatar-wrap{
+  isolation:isolate!important;
+  border-radius:50%!important;
+  background:linear-gradient(145deg,#f4f5ff 0%,#566174 18%,#151b2a 42%,#aeb8ce 58%,#242b3b 78%,#eef0ff 100%)!important;
+  padding:4px!important;
+  box-shadow:0 0 0 1px #d6d9e8,0 0 9px rgba(155,58,255,.8),0 0 19px rgba(112,35,255,.42),inset 0 0 5px #fff!important;
+}
+.clay-avatar-wrap:before{
+  content:"";position:absolute;inset:3px;border-radius:50%;z-index:3;pointer-events:none;
+  border:2px solid #a94cff;
+  box-shadow:inset 0 0 5px #d9a6ff,0 0 5px #a52dff;
+}
+.clay-avatar-wrap:after{
+  content:"";position:absolute;z-index:5;pointer-events:none;
+  width:15px;height:15px;top:-4px;left:calc(50% - 7.5px);
+  transform:rotate(45deg);border-radius:3px;
+  background:linear-gradient(135deg,#fff 0%,#c8d1e7 28%,#5d287e 55%,#e2c8ff 78%,#fff 100%);
+  border:1px solid #f1dcff;
+  box-shadow:0 0 8px #c13cff,0 2px 5px #000;
+}
+.clay-avatar-wrap .avatar-img{
+  inset:4px!important;width:calc(100% - 8px)!important;height:calc(100% - 8px)!important;
+  border:0!important;border-radius:50%!important;z-index:1!important;
+  box-shadow:inset 0 0 5px #000!important;
+}
+.clay-avatar-wrap .avatar-img img{border-radius:50%!important}
+
 </style>
 </head>
 <body>
