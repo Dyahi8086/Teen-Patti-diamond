@@ -167,6 +167,45 @@ body{padding:0;background:#032619 url("./assets/images/lobby-bg.webp") center ce
 
 
 
+/* Claymorphism profile HUD card based on the supplied reference */
+.avatar-box.clay-hud-card{
+  position:fixed;top:calc(9px + var(--safe-top));left:12px;z-index:1000;
+  display:flex;align-items:center;gap:10px;width:auto;height:auto;min-height:72px;
+  padding:8px 13px 8px 8px;border:0!important;border-radius:19px;
+  background:#f0f4f8!important;color:#4a5568;overflow:visible;
+  box-shadow:0 9px 18px rgba(0,0,0,.22),inset 0 -4px 8px rgba(0,0,0,.08),inset 0 4px 8px rgba(255,255,255,.9);
+  text-align:left;
+}
+.clay-avatar-wrap{
+  position:relative;display:grid;place-items:center;flex:0 0 58px;width:58px;height:58px;
+  border-radius:50%;background:#e2e8f0;
+  box-shadow:0 5px 10px rgba(0,0,0,.14),inset 0 -3px 5px rgba(0,0,0,.09),inset 0 3px 5px rgba(255,255,255,.95);
+}
+.clay-avatar-wrap .avatar-img{
+  position:absolute;inset:4px;width:50px;height:50px;border:2px solid #fff;border-radius:50%;
+  background:#e0e5ec;box-shadow:inset 3px 3px 7px rgba(163,177,198,.4),inset -3px -3px 7px rgba(255,255,255,.8);
+}
+.clay-level-badge{
+  position:absolute;z-index:4;left:50%;bottom:-7px;transform:translateX(-50%);
+  padding:3px 9px;border-radius:12px;background:#ff9f1c;color:#fff;
+  font-size:8px;font-weight:900;letter-spacing:.35px;white-space:nowrap;
+  box-shadow:0 3px 6px rgba(255,159,28,.35),inset 0 -2px 3px rgba(0,0,0,.18),inset 0 2px 3px rgba(255,255,255,.65);
+}
+.clay-player-info{display:flex;flex-direction:column;gap:5px;min-width:0}
+.clay-player-id{color:#4a5568;font-size:12px;font-weight:800;letter-spacing:.35px;white-space:nowrap}
+.clay-player-id strong{color:#354154;font-size:13px;letter-spacing:.45px}
+.clay-player-status{display:flex;align-items:center;gap:5px;color:#38a169;font-size:10px;font-weight:800;letter-spacing:.3px}
+.clay-player-status i{display:block;width:7px;height:7px;border-radius:50%;background:#48bb78;box-shadow:0 0 5px rgba(72,187,120,.35)}
+.classic-wallet{margin-left:205px!important}
+@media(max-width:380px){
+ .avatar-box.clay-hud-card{left:7px;top:calc(7px + var(--safe-top));gap:7px;min-height:62px;padding:6px 9px 6px 6px;border-radius:16px}
+ .clay-avatar-wrap{width:50px;height:50px;flex-basis:50px}
+ .clay-avatar-wrap .avatar-img{inset:3px;width:44px;height:44px}
+ .clay-player-id{font-size:10px}.clay-player-id strong{font-size:11px}
+ .clay-player-status{font-size:9px}
+ .classic-wallet{margin-left:178px!important}
+}
+
 /* Ensure the uploaded profile photo fills the round glass avatar */
 .classic-profile .hud-avatar{overflow:hidden!important;border-radius:50%!important}
 .classic-profile .hud-avatar img{display:block!important;width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;object-fit:cover!important;border-radius:50%!important}
@@ -359,9 +398,15 @@ body{padding:0;background:#032619 url("./assets/images/lobby-bg.webp") center ce
 <header class="app-header">
   <div class="gold-topline"></div>
   <div class="classic-top">
-    <button class="avatar-box" id="openProfile" type="button" aria-label="Open player profile">
-      <span class="avatar-img" id="smallAvatar" aria-hidden="true">●</span>
-      <span class="fantasy-gold-ring" aria-hidden="true"></span>
+    <button class="avatar-box clay-hud-card" id="openProfile" type="button" aria-label="Open player profile">
+      <span class="clay-avatar-wrap">
+        <span class="avatar-img" id="smallAvatar" aria-hidden="true">●</span>
+        <span class="clay-level-badge" id="hudLevel">LVL 1</span>
+      </span>
+      <span class="clay-player-info">
+        <span class="clay-player-id">ID: <strong id="hudPlayerId">—</strong></span>
+        <span class="clay-player-status"><i></i> Online</span>
+      </span>
     </button>
     <div class="classic-wallet">
       <div class="classic-currency"><span>🪙</span><b id="chipsDisplay">500,000</b><button id="addChips" aria-label="Add practice chips">+</button></div>
@@ -423,7 +468,7 @@ function showInfo(title,body){$('infoTitle').textContent=title;$('infoText').tex
 function updateBalances(){ $('chipsDisplay').textContent=chips.toLocaleString('en-IN');$('diamondsDisplay').textContent=diamonds.toLocaleString('en-IN');$('profileChips').textContent=chips.toLocaleString('en-IN');$('profileDiamonds').textContent=diamonds.toLocaleString('en-IN');localStorage.setItem('tpd_chips',String(chips));localStorage.setItem('tpd_diamonds',String(diamonds))}
 function avatarUrl(){const fallback='1000049125-512x512.png';const saved=localStorage.getItem('tpd_profile_avatar')||fallback;const file=(saved||'').split('/').pop();const allowed=['1000049125-512x512.png','1000049126-512x512.png','1000049370-512x512.png','1000049372-512x512.png','1000049373-512x512.png','1000049624-512x512.png'];const chosen=allowed.includes(file)?file:fallback;return 'https://dyahi8086.github.io/Teen-Patti-diamond/assets/images/'+encodeURIComponent(chosen)}
 function paintAvatar(){const saved=localStorage.getItem('tpd_profile_avatar');const src=avatarUrl()+'?v=3';for(const id of ['smallAvatar','largeAvatar']){const el=$(id);if(!el)continue;el.replaceChildren();el.classList.toggle('clay-default',!saved);if(!saved)continue;const img=document.createElement('img');img.alt='Player avatar';img.decoding='async';img.loading='eager';img.referrerPolicy='no-referrer';img.style.cssText='position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;z-index:1';el.style.position='relative';el.style.overflow='hidden';img.src=src;img.onerror=()=>{img.onerror=null;img.src='https://raw.githubusercontent.com/Dyahi8086/Teen-Patti-diamond/main/assets/images/1000049125-512x512.png?v=3'};el.appendChild(img)}}
-function paintProfile(){ $('profileName').textContent=playerName;$('playerId').textContent=playerId;$('profileId').textContent=playerId;const xp=Math.min(read('tpd_xp',0),1000);const vip=Math.max(1,Math.floor(read('tpd_diamond_vip_level',1)));$('xpText').textContent=xp.toLocaleString('en-IN')+' / 1,000 XP';$('xpFill').style.width=(xp/10)+'%';$('xpLeft').textContent=Math.max(0,1000-xp).toLocaleString('en-IN')+' XP to next level';$('vipLevel').textContent='LV '+vip;updateBalances();paintAvatar()}
+function paintProfile(){ $('profileName').textContent=playerName;$('playerId').textContent=playerId;$('profileId').textContent=playerId;$('hudPlayerId').textContent=playerId;const hudLevel=Math.max(1,Math.floor(read('tpd_diamond_vip_level',1)));$('hudLevel').textContent='LVL '+hudLevel;const xp=Math.min(read('tpd_xp',0),1000);const vip=Math.max(1,Math.floor(read('tpd_diamond_vip_level',1)));$('xpText').textContent=xp.toLocaleString('en-IN')+' / 1,000 XP';$('xpFill').style.width=(xp/10)+'%';$('xpLeft').textContent=Math.max(0,1000-xp).toLocaleString('en-IN')+' XP to next level';$('vipLevel').textContent='LV '+vip;updateBalances();paintAvatar()}
 async function init(){
  updateBalances();paintProfile();
  if(!auth){location.replace('./login.html?v=40');return}
