@@ -578,7 +578,39 @@ if(pullZone){
 
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));const tab=b.dataset.tab;if(tab==='profile'){paintProfile();showScreen('profileScreen')}else if(tab==='wallet')showInfo('Wallet','Practice chips: '+chips.toLocaleString('en-IN')+' · Diamonds: '+diamonds.toLocaleString('en-IN'));else if(tab==='vip')showInfo('Diamond VIP','VIP cosmetic rewards are planned for a future update.');else window.scrollTo({top:0,behavior:'smooth'})}));
 init();
-if('serviceWorker'in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=77',{updateViaCache:'none'}).catch(()=>{}))}
+// PWA auto-update: keep the installed app in sync with the login page registration.
+if ('serviceWorker' in navigator) {
+  let refreshingForWorkerUpdate = false;
+  let hadServiceWorkerController = Boolean(navigator.serviceWorker.controller);
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadServiceWorkerController) {
+      hadServiceWorkerController = true;
+      return;
+    }
+    if (refreshingForWorkerUpdate) return;
+    refreshingForWorkerUpdate = true;
+    window.location.reload();
+  });
+
+  window.addEventListener('load', async () => {
+    try {
+      // Keep the script URL identical on login.html and app.html to avoid registration churn.
+      const registration = await navigator.serviceWorker.register('./sw.js?v=61', { updateViaCache: 'none' });
+      await registration.update();
+      if (registration.waiting) registration.waiting.postMessage({ type: 'SKIP_WAITING' });
+
+      const checkForAppUpdate = () => registration.update().catch(() => {});
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) checkForAppUpdate();
+      });
+      window.addEventListener('focus', checkForAppUpdate);
+      window.addEventListener('online', checkForAppUpdate);
+      window.setInterval(checkForAppUpdate, 5 * 60 * 1000);
+    } catch (error) {
+      console.warn('PWA auto-update check failed', error);
+    }
+  });
+}
 </script>
 </body>
 </html>
