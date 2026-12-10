@@ -392,61 +392,39 @@ body{padding:0;background:#032619 url("./assets/images/lobby-bg.webp") center ce
   .classic-wallet{margin-left:66px!important}
 }
 
-/* Reference-matched dark glass profile HUD: single silver avatar ring */
+/* Full-size profile tile with avatar centered inside */
 .avatar-box.clay-hud-card{
   position:fixed;top:calc(9px + var(--safe-top));left:12px;z-index:1000;
-  display:flex;align-items:center;gap:15px;width:max-content;
-  max-width:calc(100vw - 62px);min-height:0;
-  padding:15px 30px 15px 15px;
-  border:1px solid rgba(255,255,255,.10)!important;
-  border-top:1px solid rgba(255,255,255,.20)!important;
-  border-radius:30px;background:rgba(40,40,40,.72)!important;
-  color:#fff;overflow:visible;text-align:left;
+  display:flex;align-items:center;justify-content:center;
+  width:190px;height:170px;min-width:190px;min-height:170px;
+  box-sizing:border-box;padding:0;margin:0;
+  border:1px solid rgba(255,255,255,.12)!important;
+  border-top:1px solid rgba(255,255,255,.22)!important;
+  border-radius:30px;background:rgba(40,40,40,.76)!important;
+  color:#fff;overflow:hidden;text-align:center;
   -webkit-backdrop-filter:blur(15px);backdrop-filter:blur(15px);
   box-shadow:0 10px 30px rgba(0,0,0,.5),inset 0 0 10px rgba(255,255,255,.05);
 }
 .clay-avatar-wrap{
-  position:relative;display:block;flex:0 0 75px;width:75px;height:75px;
-  border-radius:50%;background:transparent;box-shadow:none;
+  position:relative;display:block;flex:0 0 112px;width:112px;height:112px;
+  margin:auto;border-radius:50%;background:transparent;box-shadow:none;
 }
 .clay-avatar-wrap .avatar-img{
   position:absolute;inset:0;width:100%;height:100%;aspect-ratio:1/1;display:block;
   border:3px solid #dcdcdc;border-radius:50%;object-fit:cover;background:#333;
   box-shadow:0 4px 10px rgba(0,0,0,.8),inset 0 -4px 6px rgba(0,0,0,.5),inset 0 4px 6px rgba(255,255,255,.9);
 }
-.clay-player-info{
-  display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
-  gap:8px;min-width:0;
-}
-.clay-player-id{
-  color:#fff;font-family:'Kaushan Script','Segoe Script',cursive;
-  font-size:23px;font-weight:600;letter-spacing:1px;white-space:nowrap;
-  text-shadow:0 2px 4px rgba(0,0,0,.8);
-}
-.clay-player-id strong{color:#fff;font:inherit;letter-spacing:1px}
-.clay-level-badge{
-  position:static;display:inline-block;width:fit-content;margin:0;
-  padding:5px 18px;border:1px solid #ffc875;border-radius:22px;
-  background:linear-gradient(180deg,#ffb347 0%,#ff7b00 100%);color:#fff;
-  font-size:14px;font-weight:800;letter-spacing:.5px;white-space:nowrap;
-  text-transform:uppercase;
-  box-shadow:0 4px 8px rgba(0,0,0,.4),inset 0 1px 3px rgba(255,255,255,.5);
-}
-.clay-player-id::before,.clay-player-id::after,
-.clay-level-badge::before,.clay-level-badge::after{content:none!important;display:none!important}
+.clay-player-info,.clay-player-id,.clay-level-badge{display:none!important}
 .clay-player-status{display:none!important}
 .classic-wallet{margin-left:auto!important}
 @media(max-width:420px){
  .avatar-box.clay-hud-card{
-  left:8px;top:calc(7px + var(--safe-top));gap:11px;
-  padding:10px 17px 10px 10px;border-radius:23px;
-  max-width:calc(100vw - 56px);
+  left:8px;top:calc(7px + var(--safe-top));
+  width:190px;height:170px;min-width:190px;min-height:170px;
+  padding:0;border-radius:27px;
  }
- .clay-avatar-wrap{width:66px;height:66px;flex-basis:66px}
- .clay-player-id{font-size:17px;letter-spacing:.4px}
- .clay-level-badge{font-size:11px;padding:4px 14px}
+ .clay-avatar-wrap{width:112px;height:112px;flex-basis:112px}
 }
-
 </style>
 </head>
 <body>
