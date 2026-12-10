@@ -392,21 +392,21 @@ body{padding:0;background:#032619 url("./assets/images/lobby-bg.webp") center ce
   .classic-wallet{margin-left:66px!important}
 }
 
-/* Smaller profile tile with avatar centered */
+/* Compact complete profile tile with avatar centered and breathing room */
 .avatar-box.clay-hud-card{
   position:fixed;top:calc(9px + var(--safe-top));left:12px;z-index:1000;
   display:flex;align-items:center;justify-content:center;
-  width:112px;height:76px;min-width:112px;min-height:76px;
+  width:104px;height:86px;min-width:104px;min-height:86px;
   box-sizing:border-box;padding:0;margin:0;
   border:1px solid rgba(255,255,255,.12)!important;
   border-top:1px solid rgba(255,255,255,.22)!important;
-  border-radius:23px;background:rgba(40,40,40,.76)!important;
+  border-radius:21px;background:rgba(40,40,40,.76)!important;
   color:#fff;overflow:hidden;text-align:center;
   -webkit-backdrop-filter:blur(15px);backdrop-filter:blur(15px);
   box-shadow:0 10px 26px rgba(0,0,0,.48),inset 0 0 10px rgba(255,255,255,.05);
 }
 .clay-avatar-wrap{
-  position:relative;display:block;flex:0 0 68px;width:68px;height:68px;
+  position:relative;display:block;flex:0 0 62px;width:62px;height:62px;
   margin:auto;border-radius:50%;background:transparent;box-shadow:none;
 }
 .clay-avatar-wrap .avatar-img{
@@ -419,10 +419,10 @@ body{padding:0;background:#032619 url("./assets/images/lobby-bg.webp") center ce
 @media(max-width:420px){
  .avatar-box.clay-hud-card{
   left:8px;top:calc(7px + var(--safe-top));
-  width:112px;height:76px;min-width:112px;min-height:76px;
-  padding:0;border-radius:21px;
+  width:104px;height:86px;min-width:104px;min-height:86px;
+  padding:0;border-radius:20px;
  }
- .clay-avatar-wrap{width:68px;height:68px;flex-basis:68px}
+ .clay-avatar-wrap{width:62px;height:62px;flex-basis:62px}
 }
 </style>
 </head>
