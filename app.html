@@ -538,45 +538,34 @@ window.addEventListener('resize',setActiveTile);
 function resetLobbyRail(){const first=tiles[0];rail.scrollTo({left:Math.max(0,first.offsetLeft-(rail.clientWidth-first.offsetWidth)/2),behavior:'instant'});setActiveTile()}
 setTimeout(resetLobbyRail,80);setTimeout(resetLobbyRail,450);
 window.addEventListener('pageshow',resetLobbyRail);
-/* Pull down anywhere in the installed app to refresh; ignore horizontal game-rail swipes. */
-let pullStartX=0,pullStartY=0,pullDistance=0,pullTracking=false,pullBusy=false;
-/* Hide Android status/navigation bars after the first user gesture when the installed browser permits fullscreen. */
-let immersiveRequested=false;
-function requestImmersive(){
- if(immersiveRequested)return;
- immersiveRequested=true;
- const root=document.documentElement;
- if(!document.fullscreenElement&&typeof root.requestFullscreen==='function'){
-  root.requestFullscreen({navigationUI:'hide'}).catch(()=>{immersiveRequested=false});
- }
-}
-function stopImmersiveRetries(){
- if(!document.fullscreenElement)return;
- document.removeEventListener('pointerdown',requestImmersive,true);
- document.removeEventListener('touchstart',requestImmersive,true);
-}
-document.addEventListener('fullscreenchange',stopImmersiveRetries);
-document.addEventListener('pointerdown',requestImmersive,{capture:true});
-document.addEventListener('touchstart',requestImmersive,{capture:true,passive:true});
+/* Reliable pull-down-to-refresh for browser and installed app. */
+let pullStartX=0,pullStartY=0,pullDistance=0,pullTracking=false,pullBusy=false,pullVertical=false;
 document.addEventListener('touchstart',e=>{
  if(e.touches.length!==1||document.querySelector('.screen-overlay.open')||pullBusy)return;
- pullStartX=e.touches[0].clientX;pullStartY=e.touches[0].clientY;pullDistance=0;pullTracking=true;
+ pullStartX=e.touches[0].clientX;pullStartY=e.touches[0].clientY;
+ pullDistance=0;pullTracking=true;pullVertical=false;
 },{passive:true,capture:true});
 document.addEventListener('touchmove',e=>{
  if(!pullTracking||e.touches.length!==1)return;
  const dx=e.touches[0].clientX-pullStartX,dy=e.touches[0].clientY-pullStartY;
- if(Math.abs(dx)>12&&Math.abs(dx)>Math.max(0,dy)*1.15){pullTracking=false;return}
- if(dy>0)pullDistance=dy;
-},{passive:true,capture:true});
-document.addEventListener('touchcancel',()=>{pullTracking=false;pullDistance=0},{passive:true});
+ if(!pullVertical&&Math.abs(dx)>12&&Math.abs(dx)>Math.abs(dy)){pullTracking=false;return}
+ if(dy>10&&dy>Math.abs(dx)*1.15){
+  pullVertical=true;pullDistance=dy;
+  if(e.cancelable)e.preventDefault();
+ }
+},{passive:false,capture:true});
+document.addEventListener('touchcancel',()=>{pullTracking=false;pullDistance=0;pullVertical=false},{passive:true});
 document.addEventListener('touchend',async()=>{
  if(!pullTracking)return;
  pullTracking=false;
- if(pullBusy||pullDistance<65)return;
+ const shouldRefresh=pullVertical&&pullDistance>=55;
+ pullVertical=false;
+ if(!shouldRefresh||pullBusy)return;
  pullBusy=true;toast('Refreshing…');
  try{if('serviceWorker'in navigator){const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update()}}catch(e){}
  location.reload();
 },{passive:true,capture:true});
+
 
 
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));const tab=b.dataset.tab;if(tab==='profile'){paintProfile();showScreen('profileScreen')}else if(tab==='wallet')showInfo('Wallet','Practice chips: '+chips.toLocaleString('en-IN')+' · Diamonds: '+diamonds.toLocaleString('en-IN'));else if(tab==='vip')showInfo('Diamond VIP','VIP cosmetic rewards are planned for a future update.');else window.scrollTo({top:0,behavior:'smooth'})}));
