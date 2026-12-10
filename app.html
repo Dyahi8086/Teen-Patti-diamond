@@ -514,7 +514,7 @@ body{padding:0;background:#032619 url("./assets/images/lobby-bg-2.webp") center 
 }
 
 
-/* Avatar frame image loaded from hosted Frm1.webp */
+/* Render the repository avatar frame as a real image layer above the photo */
 .clay-avatar-wrap{
   isolation:isolate!important;
   padding:0!important;
@@ -522,21 +522,24 @@ body{padding:0;background:#032619 url("./assets/images/lobby-bg-2.webp") center 
   background:transparent!important;
   box-shadow:none!important;
 }
-.clay-avatar-wrap:before{
-  content:"";
-  position:absolute!important;
-  inset:-5px!important;
-  z-index:4!important;
-  pointer-events:none!important;
-  background:url("https://raw.githubusercontent.com/Dyahi8086/Teen-Patti-diamond/main/assets/images/Frm1.webp") center/100% 100% no-repeat!important;
-}
-.clay-avatar-wrap:after{display:none!important}
+.clay-avatar-wrap:before,.clay-avatar-wrap:after{content:none!important;display:none!important}
 .clay-avatar-wrap .avatar-img{
-  inset:0!important;width:100%!important;height:100%!important;
+  position:absolute!important;inset:0!important;
+  width:100%!important;height:100%!important;
   border:0!important;border-radius:50%!important;z-index:1!important;
   box-shadow:none!important;
 }
-.clay-avatar-wrap .avatar-img img{border-radius:50%!important}
+.clay-avatar-wrap .avatar-frame{
+  position:absolute!important;
+  inset:-7px!important;
+  display:block!important;
+  width:calc(100% + 14px)!important;
+  height:calc(100% + 14px)!important;
+  object-fit:fill!important;
+  border:0!important;border-radius:0!important;
+  z-index:5!important;
+  pointer-events:none!important;
+}
 
 </style>
 </head>
@@ -548,6 +551,7 @@ body{padding:0;background:#032619 url("./assets/images/lobby-bg-2.webp") center 
     <button class="avatar-box clay-hud-card" id="openProfile" type="button" aria-label="Open player profile">
       <span class="clay-avatar-wrap">
         <span class="avatar-img" id="smallAvatar" aria-hidden="true">●</span>
+        <img class="avatar-frame" src="https://raw.githubusercontent.com/Dyahi8086/Teen-Patti-diamond/main/assets/images/Frm1.webp" alt="" aria-hidden="true">
       </span>
     </button>
     <div class="classic-wallet">
