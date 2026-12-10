@@ -2,6 +2,10 @@
   "appId": "com.dyahi8086.teenpattidiamond",
   "appName": "Teen Patti Diamond",
   "webDir": "www",
+  "server": {
+    "url": "https://dyahi8086.github.io/Teen-Patti-diamond/",
+    "cleartext": false
+  },
   "android": {
     "backgroundColor": "#041b12"
   }
