@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
 <script src="./supabase-config.js"></script>
 <style>
 :root{color-scheme:dark;--bg:#041b12;--panel:#082b1c;--panel2:#0c3825;--gold:#d8b66d;--gold2:#f1d99c;--muted:#9cb4a3;--line:rgba(216,182,109,.22);--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px)}
@@ -532,17 +533,16 @@ body{padding:0;background:#032619 url("./assets/images/lobby-bg-2.webp") center 
 }
 
 
-.clay-avatar-wrap .avatar-frame{
+.clay-avatar-wrap .vip-avatar-model{
   position:absolute!important;
-  inset:-8px!important;
+  inset:-12px!important;
   display:block!important;
-  width:calc(100% + 16px)!important;
-  height:calc(100% + 16px)!important;
-  object-fit:contain!important;
+  width:calc(100% + 24px)!important;
+  height:calc(100% + 24px)!important;
   z-index:6!important;
-  opacity:1!important;
-  visibility:visible!important;
   pointer-events:none!important;
+  background:transparent!important;
+  --poster-color:transparent;
 }
 </style>
 </head>
@@ -554,7 +554,7 @@ body{padding:0;background:#032619 url("./assets/images/lobby-bg-2.webp") center 
     <button class="avatar-box clay-hud-card" id="openProfile" type="button" aria-label="Open player profile">
       <span class="clay-avatar-wrap">
         <span class="avatar-img" id="smallAvatar" aria-hidden="true">●</span>
-        <img class="avatar-frame" src="./assets/images/avatar_frame_600x600.webp?v=1" alt="" aria-hidden="true">
+        <model-viewer class="vip-avatar-model" src="./assets/models/vip_royal_avatar_frame_600x600.glb" alt="" aria-hidden="true" camera-orbit="0deg 75deg 105%" field-of-view="30deg" interaction-prompt="none" disable-zoom disable-pan></model-viewer>
         
       </span>
     </button>
