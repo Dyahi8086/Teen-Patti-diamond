@@ -391,6 +391,51 @@ body{padding:0;background:#032619 url("./assets/images/lobby-bg.webp") center ce
   .avatar-box{top:calc(8px + var(--safe-top));left:9px;width:48px;height:48px}
   .classic-wallet{margin-left:66px!important}
 }
+
+/* Liquid-glass profile HUD: adapted to the existing live player data */
+.avatar-box.clay-hud-card{
+  position:fixed;top:calc(9px + var(--safe-top));left:12px;z-index:1000;
+  display:flex;align-items:center;gap:16px;width:max-content;max-width:calc(100vw - 62px);
+  min-height:112px;padding:12px 22px 12px 12px;border:1px solid rgba(255,255,255,.18)!important;
+  border-top:1.5px solid rgba(255,255,255,.72)!important;
+  border-left:1.5px solid rgba(255,255,255,.48)!important;border-radius:24px;
+  background:rgba(255,255,255,.09)!important;color:#fff;overflow:visible;
+  -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+  box-shadow:0 20px 40px rgba(0,0,0,.38),0 0 20px rgba(255,255,255,.09),inset 0 0 15px rgba(255,255,255,.06);
+}
+.clay-avatar-wrap{
+  position:relative;display:grid;place-items:center;flex:0 0 85px;width:85px;height:85px;
+  border-radius:50%;background:rgba(255,255,255,.12);
+  box-shadow:0 6px 15px rgba(0,0,0,.4),inset 0 1px 5px rgba(255,255,255,.18);
+}
+.clay-avatar-wrap .avatar-img{
+  position:absolute;inset:0;width:100%;height:100%;border:2px solid rgba(255,255,255,.68);
+  border-radius:50%;background:rgba(255,255,255,.12);object-fit:cover;
+  box-shadow:0 6px 15px rgba(0,0,0,.4);
+}
+.clay-level-badge{
+  position:absolute;z-index:4;left:50%;bottom:-10px;transform:translateX(-50%);
+  padding:4px 13px;border:1px solid rgba(255,255,255,.55);border-radius:14px;
+  background:rgba(255,255,255,.25);color:#fff;font-size:11px;font-weight:900;
+  letter-spacing:.5px;white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.6);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  box-shadow:0 4px 8px rgba(0,0,0,.3);
+}
+.clay-player-info{display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:0}
+.clay-player-id{color:#fff;font-size:17px;font-weight:800;letter-spacing:1px;white-space:nowrap;text-shadow:0 2px 5px rgba(0,0,0,.5)}
+.clay-player-id strong{color:#fff;font-size:18px;letter-spacing:1px}
+.clay-player-status{display:flex;align-items:center;gap:7px;color:rgba(255,255,255,.84);font-size:12px;font-weight:700;letter-spacing:.8px}
+.clay-player-status i{display:block;width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade80}
+.classic-wallet{margin-left:auto!important}
+@media(max-width:420px){
+ .avatar-box.clay-hud-card{left:8px;top:calc(7px + var(--safe-top));gap:10px;min-height:88px;padding:8px 13px 8px 8px;border-radius:20px;max-width:calc(100vw - 56px)}
+ .clay-avatar-wrap{width:68px;height:68px;flex-basis:68px}
+ .clay-player-id{font-size:13px;letter-spacing:.6px}
+ .clay-player-id strong{font-size:14px}
+ .clay-player-status{font-size:10px}
+ .clay-level-badge{font-size:9px;padding:3px 10px}
+}
+
 </style>
 </head>
 <body>
