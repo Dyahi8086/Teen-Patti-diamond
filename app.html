@@ -436,7 +436,7 @@ body{padding:0;background:#032619 url("./assets/images/lobby-bg.webp") center ce
  .clay-avatar-wrap{width:64px;height:64px;flex-basis:64px}
 }
 
-/* Thin silver-ring dark puffy profile HUD */
+/* Restored previous compact dark transparent profile HUD */
 .avatar-box.clay-hud-card{
   position:fixed!important;
   top:calc(9px + var(--safe-top))!important;
@@ -447,26 +447,28 @@ body{padding:0;background:#032619 url("./assets/images/lobby-bg.webp") center ce
   justify-content:center!important;
   gap:0!important;
   box-sizing:border-box!important;
-  width:110px!important;
-  height:110px!important;
-  min-width:110px!important;
-  min-height:110px!important;
-  padding:15px!important;
+  width:96px!important;
+  height:80px!important;
+  min-width:96px!important;
+  min-height:80px!important;
+  padding:8px!important;
   margin:0!important;
-  border:0!important;
-  border-radius:25px!important;
-  background:linear-gradient(135deg,#2a2a35 0%,#1a1a20 100%)!important;
+  border:1px solid rgba(220,220,220,.22)!important;
+  border-radius:21px!important;
+  background:rgba(40,40,40,.76)!important;
   color:#fff!important;
   overflow:visible!important;
-  box-shadow:8px 15px 25px rgba(0,0,0,.9),inset 5px 5px 10px rgba(255,255,255,.1),inset -5px -5px 10px rgba(0,0,0,.8)!important;
+  -webkit-backdrop-filter:blur(15px)!important;
+  backdrop-filter:blur(15px)!important;
+  box-shadow:0 10px 26px rgba(0,0,0,.48)!important;
   text-align:center!important;
 }
 .clay-avatar-wrap{
   position:relative!important;
   display:block!important;
-  flex:0 0 80px!important;
-  width:80px!important;
-  height:80px!important;
+  flex:0 0 64px!important;
+  width:64px!important;
+  height:64px!important;
   margin:0!important;
   border:0!important;
   border-radius:50%!important;
@@ -480,11 +482,11 @@ body{padding:0;background:#032619 url("./assets/images/lobby-bg.webp") center ce
   box-sizing:border-box!important;
   width:100%!important;
   height:100%!important;
-  border:1.5px solid #e0e0e0!important;
+  border:1px solid #dcdcdc!important;
   border-radius:50%!important;
   object-fit:cover!important;
   background:#333!important;
-  box-shadow:0 4px 8px rgba(0,0,0,.8),inset 0 -2px 4px rgba(0,0,0,.4),inset 0 2px 4px rgba(255,255,255,.9)!important;
+  box-shadow:0 4px 8px rgba(0,0,0,.55)!important;
 }
 .clay-avatar-wrap .avatar-img img{
   position:absolute!important;
@@ -501,14 +503,14 @@ body{padding:0;background:#032619 url("./assets/images/lobby-bg.webp") center ce
   .avatar-box.clay-hud-card{
     left:8px!important;
     top:calc(7px + var(--safe-top))!important;
-    width:110px!important;
-    height:110px!important;
-    min-width:110px!important;
-    min-height:110px!important;
-    padding:15px!important;
-    border-radius:25px!important;
+    width:96px!important;
+    height:80px!important;
+    min-width:96px!important;
+    min-height:80px!important;
+    padding:8px!important;
+    border-radius:21px!important;
   }
-  .clay-avatar-wrap{width:80px!important;height:80px!important;flex-basis:80px!important}
+  .clay-avatar-wrap{width:64px!important;height:64px!important;flex-basis:64px!important}
 }
 
 </style>
