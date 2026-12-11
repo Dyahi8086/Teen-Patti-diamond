@@ -3273,6 +3273,7 @@ html body header.top-bar .top-right-group{display:flex!important;flex:0 0 auto!i
           document.getElementById('ppAvatar').src=src;
           document.getElementById('ppAvatar').parentElement.classList.remove('pp-fallback');
           localStorage.setItem('tpd_profile_avatar',src);
+          window.dispatchEvent(new CustomEvent('tpd-avatar-selected',{detail:{file,src}}));
           hide();
         });
         grid.appendChild(choice);
@@ -3305,7 +3306,12 @@ html body header.top-bar .top-right-group{display:flex!important;flex:0 0 auto!i
     function claimFreeChips(){chips+=50000;updateCurrency();modal('🎁 Reward Claimed!','You received +50,000 free practice chips. Have fun!')}
     function claimDailySpin(){const today=new Date().toDateString();if(localStorage.getItem('tpd_last_spin')===today){modal('🎡 Daily Spin','You have already claimed today’s spin. Come back tomorrow!');return}const prizes=[25000,50000,100000];const won=prizes[Math.floor(Math.random()*prizes.length)];chips+=won;localStorage.setItem('tpd_last_spin',today);updateCurrency();modal('🎉 Spin Reward',`You won +${won.toLocaleString('en-IN')} practice chips!`)}
     function openSoon(name){modal(name,'This feature is coming in a future update. No real-money play or cash prizes.')}
-    async function initPlayer(){if(!auth){location.replace('./login.html?v=40');return}try{const {data,error}=await auth.auth.getSession();if(error||!data.session){location.replace('./login.html?v=40');return}const user=data.session.user;let name=user.is_anonymous?'Guest Player':(user.user_metadata?.full_name||user.user_metadata?.name||user.email?.split('@')[0]||'Player');try{const {data:profile}=await auth.from('profiles').select('display_name').eq('id',user.id).maybeSingle();if(profile?.display_name)name=profile.display_name}catch(e){console.warn('Profile lookup unavailable',e)}$('playerName').textContent=name;const savedPlayerId=user.user_metadata?.player_id;let numericId=String(savedPlayerId||'');if(!/^[0-9]{6,12}$/.test(numericId)){let hash=0;for(const ch of String(user.id||''))hash=(hash*31+ch.charCodeAt(0))>>>0;numericId=String(100000000+(hash%900000000))}$('playerId').textContent=numericId;const xp=Math.min(readNumber('tpd_xp',0),1000);$('playerXp').textContent=xp.toLocaleString('en-IN')+' / 1,000';$('playerXpFill').style.width=(xp/10)+'%';const vipLevel=Math.max(1,Math.floor(readNumber('tpd_diamond_vip_level',1)));$('diamondVipLevel').textContent='💎 DIAMOND VIP · LV '+vipLevel;$('copyIdBtn').addEventListener('click',()=>{const id=$('playerId').textContent;if(navigator.clipboard?.writeText)navigator.clipboard.writeText(id).then(()=>modal('Player ID Copied',id)).catch(()=>modal('Player ID',id));else modal('Player ID',id)})}catch(e){console.error('Session check failed',e);location.replace('./login.html?v=40')}}
+    const AVATAR_FILES=['1000049125-512x512.png','1000049126-512x512.png','1000049370-512x512.png','1000049372-512x512.png','1000049373-512x512.png','1000049624-512x512.png'];
+    function validAvatarPath(value){const file=String(value||'').split('/').pop();return AVATAR_FILES.includes(file)?'./assets/images/'+file:null}
+    function paintSavedAvatar(value){const src=validAvatarPath(value);if(!src)return false;localStorage.setItem('tpd_profile_avatar',src);$('profileAvatarImage').src=src;$('profileAvatarTap').classList.remove('avatar-fallback');$('ppAvatar').src=src;$('ppAvatar').parentElement.classList.remove('pp-fallback');return true}
+    async function saveAvatarToSupabase(file){if(!auth)return;try{const {data,error}=await auth.auth.getSession();if(error||!data.session||data.session.user.is_anonymous)return;const {error:updateError}=await auth.auth.updateUser({data:{avatar_file:file,avatar_url:'./assets/images/'+file}});if(updateError)throw updateError}catch(error){console.warn('Avatar cloud metadata save failed; local fallback remains saved',error)}}
+    window.addEventListener('tpd-avatar-selected',event=>{const file=event.detail?.file;if(AVATAR_FILES.includes(file))saveAvatarToSupabase(file)});
+    async function initPlayer(){if(!auth){location.replace('./login.html?v=40');return}try{const {data,error}=await auth.auth.getSession();if(error||!data.session){location.replace('./login.html?v=40');return}const user=data.session.user;let name=user.is_anonymous?'Guest Player':(user.user_metadata?.full_name||user.user_metadata?.name||user.email?.split('@')[0]||'Player');try{const {data:profile}=await auth.from('profiles').select('display_name').eq('id',user.id).maybeSingle();if(profile?.display_name)name=profile.display_name}catch(e){console.warn('Profile lookup unavailable',e)}$('playerName').textContent=name;const savedPlayerId=user.user_metadata?.player_id;let numericId=String(savedPlayerId||'');if(!/^[0-9]{6,12}$/.test(numericId)){let hash=0;for(const ch of String(user.id||''))hash=(hash*31+ch.charCodeAt(0))>>>0;numericId=String(100000000+(hash%900000000))}$('playerId').textContent=numericId;const xp=Math.min(readNumber('tpd_xp',0),1000);$('playerXp').textContent=xp.toLocaleString('en-IN')+' / 1,000';$('playerXpFill').style.width=(xp/10)+'%';const vipLevel=Math.max(1,Math.floor(readNumber('tpd_diamond_vip_level',1)));$('diamondVipLevel').textContent='💎 DIAMOND VIP · LV '+vipLevel;const localAvatar=validAvatarPath(localStorage.getItem('tpd_profile_avatar'));const cloudAvatar=validAvatarPath(user.user_metadata?.avatar_file||user.user_metadata?.avatar_url);if(localAvatar)paintSavedAvatar(localAvatar);else if(cloudAvatar)paintSavedAvatar(cloudAvatar);$('copyIdBtn').addEventListener('click',()=>{const id=$('playerId').textContent;if(navigator.clipboard?.writeText)navigator.clipboard.writeText(id).then(()=>modal('Player ID Copied',id)).catch(()=>modal('Player ID',id));else modal('Player ID',id)})}catch(e){console.error('Session check failed',e);location.replace('./login.html?v=40')}}
 
     const profileAvatarImage=$('profileAvatarImage');
     profileAvatarImage.addEventListener('error',()=>{$('profileAvatarTap').classList.add('avatar-fallback')});
@@ -3317,7 +3323,8 @@ html body header.top-bar .top-right-group{display:flex!important;flex:0 0 auto!i
       openPlayerProfile();
     });
     async function restoreAvatarFromDeviceStore(){
-      const allowed=['1000049125-512x512.png','1000049126-512x512.png','1000049370-512x512.png','1000049373-512x512.png','1000049624-512x512.png'];
+      const allowed=['1000049125-512x512.png','1000049126-512x512.png','1000049370-512x512.png','1000049372-512x512.png','1000049373-512x512.png','1000049624-512x512.png'];
+      if(validAvatarPath(localStorage.getItem('tpd_profile_avatar')))return;
       try{
         if(!window.indexedDB)return;
         const db=await new Promise((resolve,reject)=>{
@@ -3348,8 +3355,8 @@ html body header.top-bar .top-right-group{display:flex!important;flex:0 0 auto!i
       const id=$('playerId')?.textContent||'—';
       const xp=Math.min(readNumber('tpd_xp',0),1000);
       const vip=Math.max(1,Math.floor(readNumber('tpd_diamond_vip_level',1)));
-      const savedAvatar=localStorage.getItem('tpd_profile_avatar');
-      const validAvatar=savedAvatar&&/^\.\/assets\/images\/(1000049125|1000049126|1000049370|1000049372|1000049373|1000049624)\-512x512\.png$/.test(savedAvatar);
+      const savedAvatar=validAvatarPath(localStorage.getItem('tpd_profile_avatar'));
+      const validAvatar=!!savedAvatar;
       $('ppName').textContent=name;$('ppId').textContent=id;
       if(validAvatar){$('profileAvatarImage').src=savedAvatar;$('profileAvatarTap').classList.remove('avatar-fallback');$('ppAvatar').src=savedAvatar;$('ppAvatar').parentElement.classList.remove('pp-fallback')}
       else{$('profileAvatarImage').removeAttribute('src');$('profileAvatarTap').classList.add('avatar-fallback');$('ppAvatar').removeAttribute('src');$('ppAvatar').parentElement.classList.add('pp-fallback')}
