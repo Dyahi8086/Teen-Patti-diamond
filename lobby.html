@@ -3316,7 +3316,34 @@ html body header.top-bar .top-right-group{display:flex!important;flex:0 0 auto!i
       if(e.target.closest('button'))return;
       openPlayerProfile();
     });
-    function syncPlayerProfile(){
+    async function restoreAvatarFromDeviceStore(){
+      const allowed=['1000049125-512x512.png','1000049126-512x512.png','1000049370-512x512.png','1000049372-512x512.png','1000049373-512x512.png','1000049624-512x512.png'];
+      try{
+        if(!window.indexedDB)return;
+        const db=await new Promise((resolve,reject)=>{
+          const request=indexedDB.open('tpd-avatar-store',1);
+          request.onupgradeneeded=()=>{if(!request.result.objectStoreNames.contains('settings'))request.result.createObjectStore('settings')};
+          request.onsuccess=()=>resolve(request.result);
+          request.onerror=()=>reject(request.error);
+          request.onblocked=()=>reject(new Error('Avatar database is blocked'));
+        });
+        try{
+          const file=await new Promise((resolve,reject)=>{
+            const tx=db.transaction('settings','readonly');
+            const request=tx.objectStore('settings').get('selectedAvatar');
+            let value=null;
+            request.onsuccess=()=>{value=request.result};
+            request.onerror=()=>reject(request.error);
+            tx.oncomplete=()=>resolve(value);
+            tx.onerror=()=>reject(tx.error||new Error('Avatar read failed'));
+            tx.onabort=()=>reject(tx.error||new Error('Avatar read aborted'));
+          });
+          if(allowed.includes(file))localStorage.setItem('tpd_profile_avatar','./assets/images/'+file);
+        }finally{db.close()}
+      }catch(error){console.warn('Avatar restore from device storage failed',error)}
+    }
+    async function syncPlayerProfile(){
+      await restoreAvatarFromDeviceStore();
       const name=$('playerName')?.textContent||'Player';
       const id=$('playerId')?.textContent||'—';
       const xp=Math.min(readNumber('tpd_xp',0),1000);
