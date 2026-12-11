@@ -632,7 +632,7 @@ async function init(){
  updateBalances();paintProfile();
  if(!auth){location.replace('./login.html?v=40');return}
  try{const {data,error}=await auth.auth.getSession();if(error||!data.session){location.replace('./login.html?v=40');return}
- const user=data.session.user;const savedAvatar=user.user_metadata?.avatar_file;if(typeof savedAvatar==='string'&&/^(1000049125-512x512|1000049126-512x512|1000049370-512x512|1000049372-512x512|1000049373-512x512|1000049624-512x512)\.png$/.test(savedAvatar)){localStorage.setItem('tpd_profile_avatar','./assets/images/'+savedAvatar)}playerName=user.is_anonymous?'Guest Player':(user.user_metadata?.full_name||user.user_metadata?.name||user.email?.split('@')[0]||'Player');
+ const user=data.session.user;const savedAvatar=user.user_metadata?.avatar_file;const deviceAvatar=localStorage.getItem('tpd_profile_avatar');if(!deviceAvatar&&typeof savedAvatar==='string'&&/^(1000049125-512x512|1000049126-512x512|1000049370-512x512|1000049372-512x512|1000049373-512x512|1000049624-512x512)\.png$/.test(savedAvatar)){await saveAvatarDurably(savedAvatar)}playerName=user.is_anonymous?'Guest Player':(user.user_metadata?.full_name||user.user_metadata?.name||user.email?.split('@')[0]||'Player');
  try{const {data:p}=await auth.from('profiles').select('display_name').eq('id',user.id).maybeSingle();if(p?.display_name)playerName=p.display_name}catch(e){console.warn(e)}
  playerId=String(user.user_metadata?.player_id||'');if(!/^[0-9]{6,12}$/.test(playerId)){let h=0;for(const c of String(user.id||''))h=(h*31+c.charCodeAt(0))>>>0;playerId=String(100000000+(h%900000000))}
  paintProfile();
