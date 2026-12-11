@@ -1,8 +1,9 @@
-const CACHE_NAME = 'teen-patti-diamond-v78';
+const CACHE_NAME = 'teen-patti-diamond-v79';
 const APP_SHELL = [
   './', './index.html', './login.html', './lobby.html', './app.html', './game.html', './manifest.json', './supabase-config.js',
   './icon-192.svg', './icon-512.svg',
   './teen-patti-diamond-logo.png', './bg-diamond.png',
+  './assets/images/frm1.png',
   './assets/images/1000049125-512x512.png',
   './assets/images/1000049126-512x512.png',
   './assets/images/1000049370-512x512.png',
@@ -10,6 +11,12 @@ const APP_SHELL = [
   './assets/images/1000049373-512x512.png',
   './assets/images/1000049624-512x512.png'
 ];
+
+self.addEventListener('message', event => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
+});
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
