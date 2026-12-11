@@ -6,6 +6,7 @@ const APP_SHELL = [
   './assets/images/1000049125-512x512.png',
   './assets/images/1000049126-512x512.png',
   './assets/images/1000049370-512x512.png',
+  './assets/images/1000049372-512x512.png',
   './assets/images/1000049373-512x512.png',
   './assets/images/1000049624-512x512.png'
 ];
